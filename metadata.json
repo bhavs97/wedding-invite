@@ -1,0 +1,6 @@
+{
+  "name": "Dynamic Wedding Invite",
+  "description": "Personalized multipage wedding invitation with fuzzy guest search, subtle animations, ambient music, and Google Sheets master list sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
