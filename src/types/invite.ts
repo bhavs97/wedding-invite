@@ -33,8 +33,15 @@ export interface GuestRecord {
   eventNotes?: Record<string, string>;
 }
 
+export type InviteSide = 'bhavya' | 'rajvi';
+
 export interface CoupleMeta {
+  side?: InviteSide;
+  primaryName: string;
+  partnerName: string;
   names: string;
+  dateLabel: string;
+  locationLabel: string;
   headline: string;
   subline: string;
   closingNote: string;
@@ -58,6 +65,6 @@ export interface MatchCandidate {
 }
 
 export type MatchResult =
-  | { kind: 'single'; guest: GuestRecord; score: number }
+  | { kind: 'single'; guest: GuestRecord; score: number; matchedOn?: string }
   | { kind: 'ambiguous'; candidates: MatchCandidate[] }
   | { kind: 'none' };

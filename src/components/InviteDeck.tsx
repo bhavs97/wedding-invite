@@ -232,7 +232,10 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
   };
 
   const renderPageContent = (idx: number) => {
-    const greetingText = guest.greetingLine?.trim() || `Dear ${guest.displayName},`;
+    const cleanPrimaryName = guest.displayName.includes('/')
+      ? guest.displayName.split('/')[0].trim()
+      : guest.displayName;
+    const greetingText = guest.greetingLine?.trim() || `Dear ${cleanPrimaryName},`;
 
     // Page 0: Personalized Greeting Cover Leaf
     if (idx === 0) {
@@ -241,9 +244,9 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
           <HumMonogram className="mb-3" />
 
           <div className="flex items-center justify-center gap-2 font-serif-caps text-[13px] tracking-[0.2em] text-[var(--accent)] mb-6">
-            <span>Bhavya</span>
+            <span>{meta.primaryName}</span>
             <span className="text-[10px] text-[var(--gold-text)]">&amp;</span>
-            <span>Rajvi</span>
+            <span>{meta.partnerName}</span>
           </div>
 
           <div
@@ -303,7 +306,7 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
             className="font-serif-caps font-medium text-[var(--accent)] tracking-[0.12em] leading-[1.2] mb-5"
             style={{ fontSize: 'clamp(1.25rem, 3.6vw, 1.55rem)' }}
           >
-            Bhavya &amp; Rajvi
+            {meta.primaryName} &amp; {meta.partnerName}
           </h2>
 
           <ul className="w-full border-t border-[var(--border)] text-left mb-6">

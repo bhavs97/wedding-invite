@@ -40,17 +40,22 @@ export function DisambiguateView({
               Select your name for &ldquo;{query.trim()}&rdquo;
             </p>
 
-            <div className="w-full border-t border-[var(--border)]">
+            <div className="w-full max-h-[310px] overflow-y-auto border-t border-[var(--border)]">
               {candidates.map(({ guest }) => (
                 <button
                   key={guest.id}
                   type="button"
                   onClick={() => onSelect(guest)}
-                  className="w-full min-h-[56px] py-3 px-2 flex items-center justify-between gap-3 border-b border-[var(--border)] text-left group hover:bg-[var(--accent-soft)]/55 transition-colors cursor-pointer"
+                  className="w-full min-h-[50px] py-2.5 px-2 flex items-center justify-between gap-3 border-b border-[var(--border)] text-left group hover:bg-[var(--accent-soft)]/55 transition-colors cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <div className="font-display text-[22px] text-[var(--foreground)] leading-snug">
-                      {guest.displayName}
+                    <div className="font-display text-[21px] text-[var(--foreground)] leading-snug">
+                      {guest.displayName.includes('/')
+                        ? (() => {
+                            const [primary, ...rest] = guest.displayName.split('/').map((s) => s.trim()).filter(Boolean);
+                            return rest.length > 0 ? `${primary} (${rest.join(', ')})` : primary;
+                          })()
+                        : guest.displayName}
                     </div>
                     {guest.familyName && (
                       <div className="text-[11px] text-[var(--muted)]">

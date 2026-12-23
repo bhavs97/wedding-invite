@@ -31,17 +31,39 @@ export function FloralSprig({ className = 'w-28' }: { className?: string }) {
   );
 }
 
-export function HumMonogram({ className = '' }: { className?: string }) {
+const JUNE_THEORY_QUOTES = [
+  'They say whatever finds you in June was never meant to be temporary — we met in June, and never stopped.',
+  'Some months pass; June rewrites the story. Two paths crossed and quietly found their forever.',
+  'The quiet belief that what begins in June is meant to stay — that month gave us each other.',
+  'We met in June, when everything felt unhurried and certain — and somehow, it still does.',
+  'Proof that the best stories need no grand plan — just a chance meeting in June.',
+  'In the theory of June, every coincidence leans toward love. It brought us here.',
+];
+
+const SESSION_JUNE_QUOTE =
+  JUNE_THEORY_QUOTES[Math.floor(Math.random() * JUNE_THEORY_QUOTES.length)];
+
+export function HumMonogram({
+  className = '',
+  showQuote = false,
+}: {
+  className?: string;
+  showQuote?: boolean;
+}) {
   return (
-    <div className={`relative inline-flex items-center justify-center ${className}`}>
+    <div className={`relative inline-flex flex-col items-center justify-center ${className}`}>
       <span
-        lang="hi"
-        aria-label="Hum — We"
-        className="font-hindi gold-emblem-text leading-none select-none"
-        style={{ fontSize: 'clamp(3.2rem, 8vw, 4.5rem)' }}
+        aria-label="#TheJuneTheory"
+        className="font-display italic font-semibold gold-emblem-text leading-none tracking-[0.03em] select-none whitespace-nowrap"
+        style={{ fontSize: 'clamp(1.6rem, 4.4vw, 2.05rem)' }}
       >
-        हम
+        #TheJuneTheory
       </span>
+      {showQuote && (
+        <p className="mt-2 font-display italic text-[13px] leading-[1.45] text-[var(--muted)] max-w-[245px]">
+          &ldquo;{SESSION_JUNE_QUOTE}&rdquo;
+        </p>
+      )}
     </div>
   );
 }

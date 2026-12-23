@@ -1,0 +1,367 @@
+{
+  "source": "static_finalized",
+  "sourceName": "Wedding Invite List — Bride Side (Rajvi)",
+  "spreadsheetId": "1MlF4aY_VFY8UEtHAR_cyBWSSW5PC43tmLorp5PFFCnc",
+  "sheetTabName": "Dynamic invite sheet",
+  "syncedAt": "2026-12-23T09:47:36.682448Z",
+  "meta": {
+    "side": "rajvi",
+    "primaryName": "Rajvi",
+    "partnerName": "Bhavya",
+    "names": "Rajvi & Bhavya",
+    "dateLabel": "1st – 4th Mar, 2027",
+    "locationLabel": "WADA · MUMBAI",
+    "headline": "With the blessings of our families",
+    "subline": "Sometimes, the simplest gatherings hold the deepest joy. We warmly invite you and your loved ones to celebrate with us.",
+    "closingNote": "Made with love and understated elegance. We look forward to celebrating these special moments together."
+  },
+  "events": [
+    {
+      "id": "1st-mar-haldi-sangeet",
+      "title": "Haldi & Sangeet",
+      "dateLabel": "1st March, 2027",
+      "timeLabel": "",
+      "venue": "Nirvanamay Farms, Wada",
+      "address": "Wada, Palghar, Maharashtra",
+      "mapUrl": "https://share.google/60Qvh6Xln8hSoty19",
+      "order": 1
+    },
+    {
+      "id": "2nd-mar-wedding",
+      "title": "Wedding Ceremony",
+      "dateLabel": "2nd March, 2027",
+      "timeLabel": "",
+      "venue": "Nirvanamay Farms, Wada",
+      "address": "Wada, Palghar, Maharashtra",
+      "mapUrl": "https://share.google/60Qvh6Xln8hSoty19",
+      "order": 2
+    },
+    {
+      "id": "4th-mar-reception",
+      "title": "Reception",
+      "dateLabel": "4th March, 2027",
+      "timeLabel": "",
+      "venue": "Flags, Andheri West",
+      "address": "Kavi Ram Basakhetre Rd, Lokhandwala Complex, Andheri West, Mumbai, Maharashtra 400053",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Flags+Andheri+Kavi+Ram+Basakhetre+Rd+Lokhandwala+Complex+Andheri+West+Mumbai+400053",
+      "order": 3
+    }
+  ],
+  "guests": [
+    {
+      "id": "r-1-alpa-doshi",
+      "displayName": "Alpa Doshi",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-2-bimal",
+      "displayName": "Bimal",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-3-yash",
+      "displayName": "Yash",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-4-soni",
+      "displayName": "Soni",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-5-rajat",
+      "displayName": "Rajat",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-6-ripul",
+      "displayName": "Ripul",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-7-harita",
+      "displayName": "Harita",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-8-heet",
+      "displayName": "Heet",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-9-girishbhai",
+      "displayName": "Girishbhai",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-10-madhuben",
+      "displayName": "Madhuben",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-11-rajeshbhai-shah",
+      "displayName": "Rajeshbhai Shah",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-12-snehalben",
+      "displayName": "Snehalben",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-13-vidhi",
+      "displayName": "Vidhi",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-14-sonal",
+      "displayName": "Sonal",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-15-akshat",
+      "displayName": "Akshat",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-16-smit",
+      "displayName": "Smit",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-17-muskan",
+      "displayName": "Muskan",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-18-samaben",
+      "displayName": "Samaben",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-19-kanjibhai",
+      "displayName": "Kanjibhai",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-20-prachi",
+      "displayName": "Prachi",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-21-disha-shah",
+      "displayName": "Disha Shah",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-22-prajakta",
+      "displayName": "Prajakta",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-23-meet",
+      "displayName": "Meet",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-24-harshika",
+      "displayName": "Harshika",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-25-jinal",
+      "displayName": "Jinal",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-26-sambhav",
+      "displayName": "Sambhav",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-27-liza",
+      "displayName": "Liza",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-28-deep",
+      "displayName": "Deep",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-29-lilam",
+      "displayName": "Lilam",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-30-kiran",
+      "displayName": "Kiran",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-31-ashish",
+      "displayName": "Ashish",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-32-nisha",
+      "displayName": "Nisha",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-33-dhawneel",
+      "displayName": "Dhawneel",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-34-nidhi",
+      "displayName": "Nidhi",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    },
+    {
+      "id": "r-35-nikita-raut",
+      "displayName": "Nikita Raut",
+      "eventIds": [
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ]
+    }
+  ]
+}

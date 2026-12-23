@@ -1,15 +1,35 @@
 import { useEffect, useRef, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
+import type { CoupleMeta } from '../types/invite';
 import { HumMonogram, PatrikaLeaf } from './PatrikaShell';
 
 interface GuestLookupProps {
+  meta: CoupleMeta;
   query: string;
   onQueryChange: (value: string) => void;
   onSubmit: (query: string) => void;
   noMatchQuery: string | null;
 }
 
+function renderDateLabel(label: string) {
+  const upper = label.toUpperCase();
+  const parts = upper.split(/(\b\d+(?:ST|ND|RD|TH)\b)/g);
+  return parts.map((part, idx) => {
+    const match = part.match(/^(\d+)(ST|ND|RD|TH)$/);
+    if (match) {
+      return (
+        <span key={idx}>
+          {match[1]}
+          <sup>{match[2]}</sup>
+        </span>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
 export function GuestLookup({
+  meta,
   query,
   onQueryChange,
   onSubmit,
@@ -33,14 +53,14 @@ export function GuestLookup({
       <div className="w-full max-w-[400px] sm:max-w-[420px] aspect-[9/15.2] min-h-[590px]">
         <PatrikaLeaf>
           <div className="flex flex-col items-center">
-            <HumMonogram className="animate-fade-up mb-5" />
+            <HumMonogram showQuote className="animate-fade-up mb-5" />
 
             <div className="animate-fade-up-delay-1 flex flex-col items-center leading-tight">
               <h1
                 className="font-serif-caps font-medium tracking-[0.16em] text-[var(--accent)]"
                 style={{ fontSize: 'clamp(1.65rem, 4.5vw, 2.1rem)' }}
               >
-                Bhavya
+                {meta.primaryName}
               </h1>
               <span className="my-1 font-serif-caps text-[11px] tracking-[0.26em] text-[var(--gold-text)]">
                 AND
@@ -49,16 +69,16 @@ export function GuestLookup({
                 className="font-serif-caps font-medium tracking-[0.16em] text-[var(--accent)]"
                 style={{ fontSize: 'clamp(1.65rem, 4.5vw, 2.1rem)' }}
               >
-                Rajvi
+                {meta.partnerName}
               </h1>
             </div>
 
             <div className="animate-fade-up-delay-1 mt-6 space-y-1">
               <p className="font-serif-caps text-[13px] tracking-[0.18em] text-[var(--gold-text)] tabular-nums">
-                26<sup>TH</sup> FEB &ndash; 4<sup>TH</sup> MAR, 2027
+                {renderDateLabel(meta.dateLabel)}
               </p>
               <p className="font-serif-caps text-xs tracking-[0.26em] text-[var(--gold-text)]">
-                MUMBAI &middot; WADA
+                {meta.locationLabel}
               </p>
             </div>
 

@@ -1,11 +1,16 @@
 {
   "source": "static_finalized",
-  "sourceName": "Wedding Invite List — Dynamic invite Sheet",
+  "sourceName": "Wedding Invite List — Groom Side (Bhavya)",
   "spreadsheetId": "1MlF4aY_VFY8UEtHAR_cyBWSSW5PC43tmLorp5PFFCnc",
-  "sheetTabName": "Dynamic invite Sheet",
-  "syncedAt": "2026-12-22T20:15:37.604Z",
+  "sheetTabName": "Dynamic invite sheet",
+  "syncedAt": "2026-12-23T09:47:36.682448Z",
   "meta": {
+    "side": "bhavya",
+    "primaryName": "Bhavya",
+    "partnerName": "Rajvi",
     "names": "Bhavya & Rajvi",
+    "dateLabel": "26th Feb – 4th Mar, 2027",
+    "locationLabel": "MUMBAI · WADA",
     "headline": "With the blessings of our families",
     "subline": "Sometimes, the simplest gatherings hold the deepest joy. We warmly invite you and your loved ones to celebrate with us.",
     "closingNote": "Made with love and understated elegance. We look forward to celebrating these special moments together."
@@ -54,7 +59,7 @@
   ],
   "guests": [
     {
-      "id": "g-1-neeta",
+      "id": "b-1-neeta",
       "displayName": "Neeta",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -64,7 +69,7 @@
       ]
     },
     {
-      "id": "g-2-rajesh",
+      "id": "b-2-rajesh",
       "displayName": "Rajesh",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -74,7 +79,7 @@
       ]
     },
     {
-      "id": "g-3-bhavi",
+      "id": "b-3-bhavi",
       "displayName": "Bhavi",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -84,7 +89,7 @@
       ]
     },
     {
-      "id": "g-4-aagam",
+      "id": "b-4-aagam",
       "displayName": "Aagam",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -92,213 +97,213 @@
       ]
     },
     {
-      "id": "g-5-brijesh",
+      "id": "b-5-brijesh",
       "displayName": "Brijesh",
-      "familyName": "Brijesh Shah",
-      "contextLabel": "Brijesh Shah Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
+      "familyName": "Brijesh Shah",
+      "contextLabel": "Brijesh Shah Family",
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-6-pratiksha",
+      "id": "b-6-pratiksha",
       "displayName": "Pratiksha",
-      "familyName": "Brijesh Shah",
-      "contextLabel": "Brijesh Shah Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
+      "familyName": "Brijesh Shah",
+      "contextLabel": "Brijesh Shah Family",
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-7-khushi",
+      "id": "b-7-khushi",
       "displayName": "Khushi",
+      "eventIds": [
+        "26th-feb-pre-wedding",
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ],
       "familyName": "Brijesh Shah",
       "contextLabel": "Brijesh Shah Family",
-      "eventIds": [
-        "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
-        "2nd-mar-wedding",
-        "4th-mar-reception"
-      ],
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-8-jyoti-doshi",
+      "id": "b-8-jyoti-doshi",
       "displayName": "Jyoti Doshi",
-      "familyName": "Dilip Doshi",
-      "contextLabel": "Dilip Doshi Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
+      "familyName": "Dilip Doshi",
+      "contextLabel": "Dilip Doshi Family",
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-9-hetal-doshi",
+      "id": "b-9-hetal-doshi",
       "displayName": "Hetal Doshi",
-      "familyName": "Dilip Doshi",
-      "contextLabel": "Dilip Doshi Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
+      "familyName": "Dilip Doshi",
+      "contextLabel": "Dilip Doshi Family",
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-10-hardik",
+      "id": "b-10-hardik",
       "displayName": "Hardik",
-      "familyName": "Dilip Doshi",
-      "contextLabel": "Dilip Doshi Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
+      "familyName": "Dilip Doshi",
+      "contextLabel": "Dilip Doshi Family",
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-11-nihar",
+      "id": "b-11-nihar",
       "displayName": "Nihar",
-      "familyName": "Dilip Doshi",
-      "contextLabel": "Dilip Doshi Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
+      "familyName": "Dilip Doshi",
+      "contextLabel": "Dilip Doshi Family",
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-12-hetvi-doshi",
+      "id": "b-12-hetvi-doshi",
       "displayName": "Hetvi Doshi",
+      "eventIds": [
+        "26th-feb-pre-wedding",
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ],
       "familyName": "Dilip Doshi",
       "contextLabel": "Dilip Doshi Family",
-      "eventIds": [
-        "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
-        "2nd-mar-wedding",
-        "4th-mar-reception"
-      ],
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-13-ajay-doshi",
+      "id": "b-13-ajay-doshi",
       "displayName": "Ajay Doshi",
-      "familyName": "Ajay Doshi",
-      "contextLabel": "Ajay Doshi Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
+      "familyName": "Ajay Doshi",
+      "contextLabel": "Ajay Doshi Family",
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-14-manisha",
+      "id": "b-14-manisha",
       "displayName": "Manisha",
-      "familyName": "Ajay Doshi",
-      "contextLabel": "Ajay Doshi Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
+      "familyName": "Ajay Doshi",
+      "contextLabel": "Ajay Doshi Family",
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-15-pruthvi",
+      "id": "b-15-pruthvi",
       "displayName": "Pruthvi",
-      "familyName": "Ajay Doshi",
-      "contextLabel": "Ajay Doshi Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
+      "familyName": "Ajay Doshi",
+      "contextLabel": "Ajay Doshi Family",
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-16-bhuvas",
+      "id": "b-16-bhuvas",
       "displayName": "Bhuvas",
-      "familyName": "Ajay Doshi",
-      "contextLabel": "Ajay Doshi Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
+      "familyName": "Ajay Doshi",
+      "contextLabel": "Ajay Doshi Family",
       "eventNotes": {
         "1st-mar-haldi-sangeet": "Family Any 2",
         "2nd-mar-wedding": "Family Any 2"
       }
     },
     {
-      "id": "g-17-anjana-anju",
+      "id": "b-17-anjana-anju",
       "displayName": "Anjana/Anju",
+      "eventIds": [
+        "26th-feb-pre-wedding",
+        "1st-mar-haldi-sangeet",
+        "2nd-mar-wedding",
+        "4th-mar-reception"
+      ],
       "aliases": [
         "Anjana",
         "Anju"
-      ],
-      "eventIds": [
-        "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
-        "2nd-mar-wedding",
-        "4th-mar-reception"
       ]
     },
     {
-      "id": "g-18-deepak",
+      "id": "b-18-deepak",
       "displayName": "Deepak",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -306,7 +311,7 @@
       ]
     },
     {
-      "id": "g-19-ajay-vora",
+      "id": "b-19-ajay-vora",
       "displayName": "Ajay Vora",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -314,7 +319,7 @@
       ]
     },
     {
-      "id": "g-20-shital",
+      "id": "b-20-shital",
       "displayName": "Shital",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -324,7 +329,7 @@
       ]
     },
     {
-      "id": "g-21-naresh",
+      "id": "b-21-naresh",
       "displayName": "Naresh",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -332,7 +337,7 @@
       ]
     },
     {
-      "id": "g-22-jinisha",
+      "id": "b-22-jinisha",
       "displayName": "Jinisha",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -342,7 +347,7 @@
       ]
     },
     {
-      "id": "g-23-paras",
+      "id": "b-23-paras",
       "displayName": "Paras",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -350,7 +355,7 @@
       ]
     },
     {
-      "id": "g-24-unnati",
+      "id": "b-24-unnati",
       "displayName": "Unnati",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -358,7 +363,7 @@
       ]
     },
     {
-      "id": "g-25-naitik",
+      "id": "b-25-naitik",
       "displayName": "Naitik",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -366,7 +371,7 @@
       ]
     },
     {
-      "id": "g-26-tejal",
+      "id": "b-26-tejal",
       "displayName": "Tejal",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -376,7 +381,7 @@
       ]
     },
     {
-      "id": "g-27-tejas",
+      "id": "b-27-tejas",
       "displayName": "Tejas",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -384,7 +389,7 @@
       ]
     },
     {
-      "id": "g-28-niddhish",
+      "id": "b-28-niddhish",
       "displayName": "Niddhish",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -392,7 +397,7 @@
       ]
     },
     {
-      "id": "g-29-jayshree",
+      "id": "b-29-jayshree",
       "displayName": "Jayshree",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -402,7 +407,7 @@
       ]
     },
     {
-      "id": "g-30-ramesh",
+      "id": "b-30-ramesh",
       "displayName": "Ramesh",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -410,7 +415,7 @@
       ]
     },
     {
-      "id": "g-31-bhavin-sanghvi",
+      "id": "b-31-bhavin-sanghvi",
       "displayName": "Bhavin Sanghvi",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -418,7 +423,7 @@
       ]
     },
     {
-      "id": "g-32-hiren",
+      "id": "b-32-hiren",
       "displayName": "Hiren",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -426,15 +431,7 @@
       ]
     },
     {
-      "id": "g-33-himanshu",
-      "displayName": "Himanshu",
-      "eventIds": [
-        "26th-feb-pre-wedding",
-        "4th-mar-reception"
-      ]
-    },
-    {
-      "id": "g-34-poonam",
+      "id": "b-33-poonam",
       "displayName": "Poonam",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -442,7 +439,7 @@
       ]
     },
     {
-      "id": "g-35-hetal-sanghvi",
+      "id": "b-34-hetal-sanghvi",
       "displayName": "Hetal Sanghvi",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -450,7 +447,7 @@
       ]
     },
     {
-      "id": "g-36-chaitali",
+      "id": "b-35-chaitali",
       "displayName": "Chaitali",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -458,7 +455,7 @@
       ]
     },
     {
-      "id": "g-37-himanshu",
+      "id": "b-36-himanshu",
       "displayName": "Himanshu",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -466,7 +463,7 @@
       ]
     },
     {
-      "id": "g-38-dhara",
+      "id": "b-37-dhara",
       "displayName": "Dhara",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -474,7 +471,7 @@
       ]
     },
     {
-      "id": "g-39-vaibhav",
+      "id": "b-38-vaibhav",
       "displayName": "Vaibhav",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -482,7 +479,7 @@
       ]
     },
     {
-      "id": "g-40-bhumi",
+      "id": "b-39-bhumi",
       "displayName": "Bhumi",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -490,7 +487,7 @@
       ]
     },
     {
-      "id": "g-41-kaushal",
+      "id": "b-40-kaushal",
       "displayName": "Kaushal",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -498,7 +495,7 @@
       ]
     },
     {
-      "id": "g-42-hiral",
+      "id": "b-41-hiral",
       "displayName": "Hiral",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -508,7 +505,7 @@
       ]
     },
     {
-      "id": "g-43-priya",
+      "id": "b-42-priya",
       "displayName": "Priya",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -516,7 +513,7 @@
       ]
     },
     {
-      "id": "g-44-pradeep",
+      "id": "b-43-pradeep",
       "displayName": "Pradeep",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -524,7 +521,7 @@
       ]
     },
     {
-      "id": "g-45-aman-shah",
+      "id": "b-44-aman-shah",
       "displayName": "Aman Shah",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -532,7 +529,7 @@
       ]
     },
     {
-      "id": "g-46-anjan",
+      "id": "b-45-anjan",
       "displayName": "Anjan",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -542,7 +539,7 @@
       ]
     },
     {
-      "id": "g-47-paresh",
+      "id": "b-46-paresh",
       "displayName": "Paresh",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -550,7 +547,7 @@
       ]
     },
     {
-      "id": "g-48-piyush",
+      "id": "b-47-piyush",
       "displayName": "Piyush",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -560,129 +557,145 @@
       ]
     },
     {
-      "id": "g-49-nirmala-baby",
+      "id": "b-48-nirmala-baby",
       "displayName": "Nirmala/Baby",
-      "familyName": "Popat Gala",
+      "eventIds": [
+        "26th-feb-pre-wedding",
+        "4th-mar-reception"
+      ],
+      "familyName": "Popatbhai Gala",
+      "contextLabel": "Popatbhai Gala Family",
       "aliases": [
         "Nirmala",
         "Baby"
+      ]
+    },
+    {
+      "id": "b-49-dipesh-pappu",
+      "displayName": "Dipesh/Pappu",
+      "eventIds": [
+        "26th-feb-pre-wedding",
+        "4th-mar-reception"
       ],
-      "contextLabel": "Popat Gala Family",
-      "eventIds": [
-        "26th-feb-pre-wedding",
-        "4th-mar-reception"
+      "familyName": "Popatbhai Gala",
+      "contextLabel": "Popatbhai Gala Family",
+      "aliases": [
+        "Dipesh",
+        "Pappu"
       ]
     },
     {
-      "id": "g-50-dipesh",
-      "displayName": "Dipesh",
-      "familyName": "Popat Gala",
-      "contextLabel": "Popat Gala Family",
-      "eventIds": [
-        "26th-feb-pre-wedding",
-        "4th-mar-reception"
-      ]
-    },
-    {
-      "id": "g-51-pankaj-gala",
+      "id": "b-50-pankaj-gala",
       "displayName": "Pankaj Gala",
-      "familyName": "Popat Gala",
-      "contextLabel": "Popat Gala Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "4th-mar-reception"
-      ]
+      ],
+      "familyName": "Popatbhai Gala",
+      "contextLabel": "Popatbhai Gala Family"
     },
     {
-      "id": "g-52-hetal-gala",
+      "id": "b-51-hetal-gala",
       "displayName": "Hetal Gala",
-      "familyName": "Popat Gala",
-      "contextLabel": "Popat Gala Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "4th-mar-reception"
-      ]
+      ],
+      "familyName": "Popatbhai Gala",
+      "contextLabel": "Popatbhai Gala Family"
     },
     {
-      "id": "g-53-bhoomi",
-      "displayName": "Bhoomi",
-      "familyName": "Popat Gala",
-      "contextLabel": "Popat Gala Family",
+      "id": "b-52-bhoomi-gala",
+      "displayName": "Bhoomi Gala",
       "eventIds": [
         "26th-feb-pre-wedding",
         "4th-mar-reception"
-      ]
+      ],
+      "familyName": "Popatbhai Gala",
+      "contextLabel": "Popatbhai Gala Family"
     },
     {
-      "id": "g-54-kajal",
-      "displayName": "Kajal",
-      "familyName": "Popat Gala",
-      "contextLabel": "Popat Gala Family",
+      "id": "b-53-kajal-gala",
+      "displayName": "Kajal Gala",
       "eventIds": [
         "26th-feb-pre-wedding",
         "4th-mar-reception"
-      ]
+      ],
+      "familyName": "Popatbhai Gala",
+      "contextLabel": "Popatbhai Gala Family"
     },
     {
-      "id": "g-55-jinay",
+      "id": "b-54-jinay",
       "displayName": "Jinay",
-      "familyName": "Popat Gala",
-      "contextLabel": "Popat Gala Family",
       "eventIds": [
         "26th-feb-pre-wedding",
         "4th-mar-reception"
-      ]
+      ],
+      "familyName": "Popatbhai Gala",
+      "contextLabel": "Popatbhai Gala Family"
     },
     {
-      "id": "g-56-meeta",
+      "id": "b-55-meeta",
       "displayName": "Meeta",
       "eventIds": [
         "26th-feb-pre-wedding",
         "4th-mar-reception"
-      ]
+      ],
+      "familyName": "Pankaj Chheda",
+      "contextLabel": "Pankaj Chheda Family"
     },
     {
-      "id": "g-57-disha-gosar",
-      "displayName": "Disha Gosar",
+      "id": "b-56-nikita",
+      "displayName": "Nikita",
       "eventIds": [
         "26th-feb-pre-wedding",
         "4th-mar-reception"
-      ]
+      ],
+      "familyName": "Pankaj Chheda",
+      "contextLabel": "Pankaj Chheda Family"
     },
     {
-      "id": "g-58-umang",
-      "displayName": "Umang",
-      "eventIds": [
-        "26th-feb-pre-wedding",
-        "4th-mar-reception"
-      ]
-    },
-    {
-      "id": "g-59-hem",
-      "displayName": "Hem",
-      "eventIds": [
-        "26th-feb-pre-wedding",
-        "4th-mar-reception"
-      ]
-    },
-    {
-      "id": "g-60-hem-1",
-      "displayName": "Hem+1",
-      "eventIds": [
-        "26th-feb-pre-wedding",
-        "4th-mar-reception"
-      ]
-    },
-    {
-      "id": "g-61-pankaj-chheda",
+      "id": "b-57-pankaj-chheda",
       "displayName": "Pankaj Chheda",
       "eventIds": [
         "26th-feb-pre-wedding",
         "4th-mar-reception"
-      ]
+      ],
+      "familyName": "Pankaj Chheda",
+      "contextLabel": "Pankaj Chheda Family"
     },
     {
-      "id": "g-62-ramila",
+      "id": "b-58-hem",
+      "displayName": "Hem",
+      "eventIds": [
+        "26th-feb-pre-wedding",
+        "4th-mar-reception"
+      ],
+      "familyName": "Pankaj Chheda",
+      "contextLabel": "Pankaj Chheda Family"
+    },
+    {
+      "id": "b-59-umang-gosar",
+      "displayName": "Umang Gosar",
+      "eventIds": [
+        "26th-feb-pre-wedding",
+        "4th-mar-reception"
+      ],
+      "familyName": "Disha & Umang Gosar",
+      "contextLabel": "Disha & Umang Gosar Family"
+    },
+    {
+      "id": "b-60-disha-gosar",
+      "displayName": "Disha Gosar",
+      "eventIds": [
+        "26th-feb-pre-wedding",
+        "4th-mar-reception"
+      ],
+      "familyName": "Disha & Umang Gosar",
+      "contextLabel": "Disha & Umang Gosar Family"
+    },
+    {
+      "id": "b-61-ramila",
       "displayName": "Ramila",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -692,7 +705,7 @@
       ]
     },
     {
-      "id": "g-63-akshit",
+      "id": "b-62-akshit",
       "displayName": "Akshit",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -702,8 +715,8 @@
       ]
     },
     {
-      "id": "g-64-vasanti",
-      "displayName": "Vasanti",
+      "id": "b-63-vasantiben",
+      "displayName": "Vasantiben",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
@@ -712,8 +725,8 @@
       ]
     },
     {
-      "id": "g-65-mansukh",
-      "displayName": "Mansukh",
+      "id": "b-64-mansukhbhai",
+      "displayName": "Mansukhbhai",
       "eventIds": [
         "26th-feb-pre-wedding",
         "1st-mar-haldi-sangeet",
@@ -722,7 +735,7 @@
       ]
     },
     {
-      "id": "g-66-alpa",
+      "id": "b-65-alpa",
       "displayName": "Alpa",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -730,7 +743,7 @@
       ]
     },
     {
-      "id": "g-67-poonam-rambhia",
+      "id": "b-66-poonam-rambhia",
       "displayName": "Poonam Rambhia",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -738,7 +751,7 @@
       ]
     },
     {
-      "id": "g-68-rupal",
+      "id": "b-67-rupal",
       "displayName": "Rupal",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -746,7 +759,7 @@
       ]
     },
     {
-      "id": "g-69-roshan",
+      "id": "b-68-roshan",
       "displayName": "Roshan",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -754,7 +767,7 @@
       ]
     },
     {
-      "id": "g-70-hemal",
+      "id": "b-69-hemal",
       "displayName": "Hemal",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -762,7 +775,7 @@
       ]
     },
     {
-      "id": "g-71-hetvi-pandya",
+      "id": "b-70-hetvi-pandya",
       "displayName": "Hetvi Pandya",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -770,7 +783,7 @@
       ]
     },
     {
-      "id": "g-72-tvisha",
+      "id": "b-71-tvisha",
       "displayName": "Tvisha",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -778,7 +791,7 @@
       ]
     },
     {
-      "id": "g-73-kavya",
+      "id": "b-72-kavya",
       "displayName": "Kavya",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -786,7 +799,7 @@
       ]
     },
     {
-      "id": "g-74-kanishk",
+      "id": "b-73-kanishk",
       "displayName": "Kanishk",
       "eventIds": [
         "26th-feb-pre-wedding",
@@ -794,7 +807,7 @@
       ]
     },
     {
-      "id": "g-75-mansi",
+      "id": "b-74-mansi",
       "displayName": "Mansi",
       "eventIds": [
         "1st-mar-haldi-sangeet",
@@ -803,7 +816,7 @@
       ]
     },
     {
-      "id": "g-76-tarjani",
+      "id": "b-75-tarjani",
       "displayName": "Tarjani",
       "eventIds": [
         "1st-mar-haldi-sangeet",
@@ -812,7 +825,7 @@
       ]
     },
     {
-      "id": "g-77-bhavin-soni",
+      "id": "b-76-bhavin-soni",
       "displayName": "Bhavin Soni",
       "eventIds": [
         "1st-mar-haldi-sangeet",
@@ -821,7 +834,7 @@
       ]
     },
     {
-      "id": "g-78-disha-kothari",
+      "id": "b-77-disha-kothari",
       "displayName": "Disha Kothari",
       "eventIds": [
         "1st-mar-haldi-sangeet",
@@ -830,7 +843,7 @@
       ]
     },
     {
-      "id": "g-79-aman-sheth",
+      "id": "b-78-aman-sheth",
       "displayName": "Aman Sheth",
       "eventIds": [
         "2nd-mar-wedding",
@@ -838,7 +851,7 @@
       ]
     },
     {
-      "id": "g-80-abhishek",
+      "id": "b-79-abhishek",
       "displayName": "Abhishek",
       "eventIds": [
         "2nd-mar-wedding",
@@ -846,15 +859,15 @@
       ]
     },
     {
-      "id": "g-81-smeet",
-      "displayName": "Smeet",
+      "id": "b-80-smeet-rupapara",
+      "displayName": "Smeet Rupapara",
       "eventIds": [
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
     },
     {
-      "id": "g-82-vishal",
+      "id": "b-81-vishal",
       "displayName": "Vishal",
       "eventIds": [
         "1st-mar-haldi-sangeet",
@@ -863,7 +876,7 @@
       ]
     },
     {
-      "id": "g-83-rahul",
+      "id": "b-82-rahul",
       "displayName": "Rahul",
       "eventIds": [
         "1st-mar-haldi-sangeet",
@@ -872,7 +885,7 @@
       ]
     },
     {
-      "id": "g-84-mitesh",
+      "id": "b-83-mitesh",
       "displayName": "Mitesh",
       "eventIds": [
         "1st-mar-haldi-sangeet",
@@ -881,7 +894,7 @@
       ]
     },
     {
-      "id": "g-85-kaviraj",
+      "id": "b-84-kaviraj",
       "displayName": "Kaviraj",
       "eventIds": [
         "1st-mar-haldi-sangeet",
@@ -890,7 +903,7 @@
       ]
     },
     {
-      "id": "g-86-riya",
+      "id": "b-85-riya",
       "displayName": "Riya",
       "eventIds": [
         "1st-mar-haldi-sangeet",
@@ -899,7 +912,7 @@
       ]
     },
     {
-      "id": "g-87-darshi",
+      "id": "b-86-darshi",
       "displayName": "Darshi",
       "eventIds": [
         "2nd-mar-wedding",
@@ -907,21 +920,21 @@
       ]
     },
     {
-      "id": "g-88-prithvi",
+      "id": "b-87-prithvi",
       "displayName": "Prithvi",
       "eventIds": [
         "2nd-mar-wedding"
       ]
     },
     {
-      "id": "g-89-ishika",
+      "id": "b-88-ishika",
       "displayName": "Ishika",
       "eventIds": [
         "2nd-mar-wedding"
       ]
     },
     {
-      "id": "g-90-sahil",
+      "id": "b-89-sahil",
       "displayName": "Sahil",
       "eventIds": [
         "2nd-mar-wedding",
@@ -929,7 +942,7 @@
       ]
     },
     {
-      "id": "g-91-janavi",
+      "id": "b-90-janavi",
       "displayName": "Janavi",
       "eventIds": [
         "2nd-mar-wedding",
@@ -937,7 +950,7 @@
       ]
     },
     {
-      "id": "g-92-darshit",
+      "id": "b-91-darshit",
       "displayName": "Darshit",
       "eventIds": [
         "2nd-mar-wedding",
@@ -945,7 +958,7 @@
       ]
     },
     {
-      "id": "g-93-saprem",
+      "id": "b-92-saprem",
       "displayName": "Saprem",
       "eventIds": [
         "2nd-mar-wedding",
@@ -953,7 +966,7 @@
       ]
     },
     {
-      "id": "g-94-aishwarya",
+      "id": "b-93-aishwarya",
       "displayName": "Aishwarya",
       "eventIds": [
         "1st-mar-haldi-sangeet",
