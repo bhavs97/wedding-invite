@@ -41,15 +41,23 @@ function renderDateLabel(label: string) {
   });
 }
 
-function DoorHalfArtwork({ side }: { side: 'left' | 'right' }) {
+function DoorHalfArtwork({
+  side,
+  isOpening,
+}: {
+  side: 'left' | 'right';
+  isOpening: boolean;
+}) {
   const isLeft = side === 'left';
   return (
     <div
       aria-hidden="true"
-      className={`relative w-full h-full overflow-hidden ${
-        isLeft
-          ? 'border-r border-[var(--border-gold)]/70 shadow-[10px_0_32px_-10px_rgba(48,30,34,0.4)]'
-          : 'border-l border-[var(--border-gold)]/70 shadow-[-10px_0_32px_-10px_rgba(48,30,34,0.4)]'
+      className={`relative w-full h-full overflow-hidden transition-shadow duration-300 ${
+        isOpening
+          ? isLeft
+            ? 'border-r border-[var(--border-gold)]/35 shadow-[8px_0_24px_-12px_rgba(48,30,34,0.28)]'
+            : 'border-l border-[var(--border-gold)]/35 shadow-[-8px_0_24px_-12px_rgba(48,30,34,0.28)]'
+          : ''
       }`}
     >
       {/* Seamless dusty-blush diamond trellis gatefold cardstock filling half the viewport */}
@@ -98,7 +106,7 @@ function DoorHalfArtwork({ side }: { side: 'left' | 'right' }) {
 
         {/* Fine antique-gold outer frame hairline around the arch window */}
         <div
-          className={`absolute inset-0 border-y border-[var(--border-gold)]/75 ${
+          className={`absolute inset-0 border-y border-[var(--border-gold)]/70 ${
             isLeft ? 'border-l' : 'border-r'
           }`}
         />
@@ -108,14 +116,7 @@ function DoorHalfArtwork({ side }: { side: 'left' | 'right' }) {
       <div
         className={`pointer-events-none absolute inset-y-3 sm:inset-y-4 ${
           isLeft ? 'left-3 sm:left-4 right-0 border-y border-l' : 'right-3 sm:right-4 left-0 border-y border-r'
-        } border-[var(--border-gold)]/40`}
-      />
-
-      {/* Tiny antique-gold diamond clasp centered on the parting seam */}
-      <div
-        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${
-          isLeft ? '-right-2' : '-left-2'
-        } w-4 h-4 rotate-45 border border-[var(--border-gold)] bg-[#f4e3ae] shadow-sm`}
+        } border-[var(--border-gold)]/35`}
       />
     </div>
   );
@@ -187,7 +188,7 @@ export function GatefoldIntro({
           pointerEvents: 'none',
         }}
       >
-        <DoorHalfArtwork side="left" />
+        <DoorHalfArtwork side="left" isOpening={isOpening} />
       </div>
 
       {/* Right half of the screen — swings open outward in 3D */}
@@ -198,7 +199,7 @@ export function GatefoldIntro({
           pointerEvents: 'none',
         }}
       >
-        <DoorHalfArtwork side="right" />
+        <DoorHalfArtwork side="right" isOpening={isOpening} />
       </div>
 
       {/* Interactive content locked to the EXACT same --arch-w / --arch-h box as the doors */}
@@ -253,10 +254,8 @@ export function GatefoldIntro({
                 </h1>
               </div>
 
-              <OrnateDivider className="animate-fade-up-delay-1 my-3 sm:my-4" />
-
               {/* Shared #TheJuneTheory note flowing directly on the card */}
-              <div className="animate-fade-up-delay-2 flex flex-col items-center">
+              <div className="animate-fade-up-delay-2 mt-4 sm:mt-5 flex flex-col items-center">
                 <span className="font-display italic font-semibold gold-emblem-text text-[15px] sm:text-[17px] tracking-[0.03em] leading-none">
                   #TheJuneTheory
                 </span>
