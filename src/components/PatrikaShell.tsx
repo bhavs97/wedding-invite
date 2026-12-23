@@ -1,49 +1,50 @@
 import type { ReactNode } from 'react';
-import patrikaFrameUrl from '../assets/images/patrika_botanical_frame_1797973338860.jpg';
-import patrikaBackdropUrl from '../assets/images/patrika_outer_backdrop_1797973339263.jpg';
-import floralSprigUrl from '../assets/images/patrika_floral_sprig_1797973339907.jpg';
+import jharokhaInnerUrl from '../assets/images/jharokha_arch_inner_1798029451507.jpg';
+import jharokhaLotusCoverUrl from '../assets/images/jharokha_lotus_cover_1798029999954.jpg';
+import jharokhaDoorUrl from '../assets/images/jharokha_door_panel_1798029452168.jpg';
+import rbMonogramUrl from '../assets/images/rb_monogram.png';
+
+export { jharokhaLotusCoverUrl, jharokhaDoorUrl };
+
+/**
+ * Shared quote explaining #TheJuneTheory — stays identical across both Bhavya and Rajvi links.
+ */
+export const JUNE_THEORY_QUOTE =
+  'They call it the June Theory — when one unexpected June quietly shifts your whole life. Ours began the day we met, and everything meaningful in our story started there.';
 
 export function AmbientBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[var(--background)]"
-    >
+      className="fixed inset-0 z-0 pointer-events-none jharokha-ambient"
+    />
+  );
+}
+
+/**
+ * User's RB watercolor floral monogram as a true transparent PNG (with zero bottom names text).
+ */
+export function BrandMonogram({
+  className = '',
+  sizeClass = 'w-24 sm:w-28',
+}: {
+  className?: string;
+  sizeClass?: string;
+}) {
+  return (
+    <div className={`inline-flex items-center justify-center ${className}`}>
       <img
-        src={patrikaBackdropUrl}
-        alt=""
+        src={rbMonogramUrl}
+        alt="RB monogram"
         referrerPolicy="no-referrer"
-        className="w-full h-full object-cover opacity-90"
+        draggable={false}
+        className={`${sizeClass} h-auto object-contain select-none pointer-events-none`}
       />
     </div>
   );
 }
 
-export function FloralSprig({ className = 'w-28' }: { className?: string }) {
-  return (
-    <img
-      src={floralSprigUrl}
-      alt=""
-      aria-hidden="true"
-      referrerPolicy="no-referrer"
-      className={`mx-auto h-auto object-contain mix-blend-multiply opacity-90 select-none pointer-events-none ${className}`}
-    />
-  );
-}
-
-const JUNE_THEORY_QUOTES = [
-  'They say whatever finds you in June was never meant to be temporary — we met in June, and never stopped.',
-  'Some months pass; June rewrites the story. Two paths crossed and quietly found their forever.',
-  'The quiet belief that what begins in June is meant to stay — that month gave us each other.',
-  'We met in June, when everything felt unhurried and certain — and somehow, it still does.',
-  'Proof that the best stories need no grand plan — just a chance meeting in June.',
-  'In the theory of June, every coincidence leans toward love. It brought us here.',
-];
-
-const SESSION_JUNE_QUOTE =
-  JUNE_THEORY_QUOTES[Math.floor(Math.random() * JUNE_THEORY_QUOTES.length)];
-
-export function HumMonogram({
+export function JuneTheoryMark({
   className = '',
   showQuote = false,
 }: {
@@ -55,15 +56,28 @@ export function HumMonogram({
       <span
         aria-label="#TheJuneTheory"
         className="font-display italic font-semibold gold-emblem-text leading-none tracking-[0.03em] select-none whitespace-nowrap"
-        style={{ fontSize: 'clamp(1.6rem, 4.4vw, 2.05rem)' }}
+        style={{ fontSize: 'clamp(1.25rem, 3.4vw, 1.5rem)' }}
       >
         #TheJuneTheory
       </span>
       {showQuote && (
-        <p className="mt-2 font-display italic text-[13px] leading-[1.45] text-[var(--muted)] max-w-[245px]">
-          &ldquo;{SESSION_JUNE_QUOTE}&rdquo;
+        <p className="mt-1.5 font-display italic text-[12.5px] sm:text-[13px] leading-[1.42] text-[var(--foreground)]/85 max-w-[270px] text-balance">
+          &ldquo;{JUNE_THEORY_QUOTE}&rdquo;
         </p>
       )}
+    </div>
+  );
+}
+
+export function OrnateDivider({ className = '' }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`flex items-center justify-center gap-2 w-24 mx-auto ${className}`}
+    >
+      <span className="h-px flex-1 bg-[var(--border-gold)]/70" />
+      <span className="w-1.5 h-1.5 rotate-45 border border-[var(--border-gold)] bg-transparent shrink-0" />
+      <span className="h-px flex-1 bg-[var(--border-gold)]/70" />
     </div>
   );
 }
@@ -72,20 +86,24 @@ interface PatrikaLeafProps {
   children: ReactNode;
   showCornerHint?: boolean;
   className?: string;
+  contentClassName?: string;
 }
 
+/**
+ * Interior invitation leaf framed by the custom Rajasthani jharokha lotus-damask arch.
+ */
 export function PatrikaLeaf({
   children,
   showCornerHint = false,
   className = '',
+  contentClassName = '',
 }: PatrikaLeafProps) {
   return (
     <div
-      className={`patrika-leaf relative w-full h-full flex flex-col justify-center overflow-hidden ${className}`}
+      className={`patrika-leaf relative w-full h-full flex flex-col overflow-hidden ${className}`}
     >
-      {/* Watercolor botanical Patrika border image */}
       <img
-        src={patrikaFrameUrl}
+        src={jharokhaInnerUrl}
         alt=""
         aria-hidden="true"
         referrerPolicy="no-referrer"
@@ -93,8 +111,10 @@ export function PatrikaLeaf({
         draggable={false}
       />
 
-      {/* Safe inner content area kept clear of corner florals and zari borders */}
-      <div className="relative z-10 w-full px-12 py-14 sm:px-14 sm:py-16 text-center">
+      {/* Safe inner zone inside the scalloped gold arch, below lanterns and above foliage */}
+      <div
+        className={`relative z-10 w-full h-full flex flex-col items-center justify-center text-center px-[14%] pt-[26%] pb-[12%] ${contentClassName}`}
+      >
         {children}
       </div>
 
@@ -105,7 +125,7 @@ export function PatrikaLeaf({
           className="animate-corner-hint pointer-events-none absolute bottom-0 right-0 w-10 h-10 z-20"
           style={{
             background:
-              'linear-gradient(135deg, transparent 48%, rgba(186,155,88,0.38) 49%, rgba(252,251,248,0.96) 54%, rgba(214,200,174,0.88) 100%)',
+              'linear-gradient(135deg, transparent 48%, rgba(193,160,90,0.42) 49%, rgba(252,250,246,0.96) 54%, rgba(214,200,174,0.88) 100%)',
           }}
         />
       )}

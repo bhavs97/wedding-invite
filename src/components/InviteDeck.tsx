@@ -7,12 +7,19 @@ import {
 } from 'react';
 import { ArrowLeft, ChevronRight, MapPin } from 'lucide-react';
 import type { CoupleMeta, GuestRecord, WeddingEvent } from '../types/invite';
-import { FloralSprig, HumMonogram, PatrikaLeaf } from './PatrikaShell';
+import { getPersonalIntroMessage } from '../lib/introMessages';
+import {
+  BrandMonogram,
+  JuneTheoryMark,
+  OrnateDivider,
+  PatrikaLeaf,
+} from './PatrikaShell';
 
 interface InviteDeckProps {
   meta: CoupleMeta;
   guest: GuestRecord;
   events: WeddingEvent[];
+  locked?: boolean;
   onBack: () => void;
 }
 
@@ -24,7 +31,13 @@ interface TurnState {
 
 const FLIP_DURATION_MS = 620;
 
-export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
+export function InviteDeck({
+  meta,
+  guest,
+  events,
+  locked = false,
+  onBack,
+}: InviteDeckProps) {
   const totalPages = events.length > 0 ? events.length + 2 : 1;
   const [pageIndex, setPageIndex] = useState(0);
   const [hasTurnedOnce, setHasTurnedOnce] = useState(false);
@@ -57,6 +70,7 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
 
   const commitTurn = useCallback(
     (dir: 'forward' | 'backward') => {
+      if (locked) return;
       if (dir === 'forward' && pageIndex >= totalPages - 1) return;
       if (dir === 'backward' && pageIndex <= 0) return;
 
@@ -98,7 +112,7 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
         settleTimerRef.current = null;
       }, FLIP_DURATION_MS);
     },
-    [pageIndex, totalPages]
+    [pageIndex, totalPages, locked]
   );
 
   const cancelTurn = useCallback(() => {
@@ -120,7 +134,7 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (turn?.animating) return;
+      if (locked || turn?.animating) return;
       if (e.key === 'ArrowRight' || e.key === ' ') {
         e.preventDefault();
         commitTurn('forward');
@@ -131,10 +145,10 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [commitTurn, turn]);
+  }, [commitTurn, turn, locked]);
 
   const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (turn?.animating || e.button !== 0) return;
+    if (locked || turn?.animating || e.button !== 0) return;
     if ((e.target as HTMLElement).closest('a, button')) return;
     const rect = bookRef.current?.getBoundingClientRect();
     if (!rect) return;
@@ -240,28 +254,27 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
     // Page 0: Personalized Greeting Cover Leaf
     if (idx === 0) {
       return (
-        <div className="flex flex-col items-center">
-          <HumMonogram className="mb-3" />
+        <div className="flex flex-col items-center w-full">
+          <BrandMonogram className="mb-1.5" sizeClass="w-24 sm:w-28" />
 
-          <div className="flex items-center justify-center gap-2 font-serif-caps text-[13px] tracking-[0.2em] text-[var(--accent)] mb-6">
+          <JuneTheoryMark className="mb-3" />
+
+          <div className="flex items-center justify-center gap-2 font-serif-caps text-[11.5px] tracking-[0.18em] text-[var(--accent)]">
             <span>{meta.primaryName}</span>
-            <span className="text-[10px] text-[var(--gold-text)]">&amp;</span>
+            <span className="text-[9.5px] text-[var(--gold-text)]">&amp;</span>
             <span>{meta.partnerName}</span>
           </div>
 
-          <div
-            aria-hidden="true"
-            className="h-px w-12 bg-[var(--border-gold)]/70 mb-6"
-          />
+          <OrnateDivider className="my-3.5" />
 
-          <p className="font-serif-caps text-[10px] tracking-[0.22em] text-[var(--gold-text)] uppercase mb-3">
+          <p className="font-serif-caps text-[9.5px] tracking-[0.22em] text-[var(--gold-text)] uppercase mb-2">
             {meta.headline}
           </p>
 
           <h1
-            className="font-display font-medium text-[var(--foreground)] leading-[1.12] mb-1.5"
+            className="font-display font-semibold text-[var(--accent)] leading-[1.1]"
             style={{
-              fontSize: 'clamp(1.95rem, 4.8vw, 2.55rem)',
+              fontSize: 'clamp(1.85rem, 4.6vw, 2.4rem)',
               textWrap: 'balance',
             }}
           >
@@ -269,18 +282,18 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
           </h1>
 
           {guest.familyName && (
-            <p className="text-[11px] tracking-[0.16em] uppercase text-[var(--sage)] mb-4">
+            <p className="text-[10.5px] tracking-[0.16em] uppercase text-[var(--sage)] mt-1">
               {guest.familyName} Family
             </p>
           )}
 
-          <p className="mt-3 text-[13px] sm:text-sm text-[var(--muted)] leading-[1.8] max-w-[260px]">
-            {meta.subline}
+          <p className="mt-3 text-[12.5px] sm:text-[13px] text-[var(--muted)] leading-[1.65] max-w-[255px]">
+            {getPersonalIntroMessage(guest)}
           </p>
 
           {events.length > 0 && (
             <div
-              className={`mt-8 inline-flex items-center gap-1.5 font-serif-caps text-[10px] tracking-[0.2em] uppercase text-[var(--gold-text)] ${
+              className={`mt-5 inline-flex items-center gap-1.5 font-serif-caps text-[9.5px] tracking-[0.2em] uppercase text-[var(--gold-text)] ${
                 !hasTurnedOnce ? 'animate-cue-drift' : 'opacity-70'
               }`}
             >
@@ -292,43 +305,45 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
       );
     }
 
-    // Final Page: Summary of invited dates & closing blessings
+    // Final Page: Balanced, well-padded Schedule Summary inside the jharokha arch
     if (events.length > 0 && idx === totalPages - 1) {
       return (
-        <div className="flex flex-col items-center">
-          <FloralSprig className="w-24 mb-2" />
+        <div className="flex flex-col items-center justify-between w-full h-full">
+          <div className="flex flex-col items-center w-full">
+            <p className="font-serif-caps text-[9.5px] tracking-[0.24em] text-[var(--gold-text)] uppercase mb-1">
+              Schedule at a Glance
+            </p>
 
-          <p className="font-serif-caps text-[10px] tracking-[0.24em] text-[var(--gold-text)] uppercase mb-1.5">
-            Schedule at a Glance
-          </p>
+            <h2
+              className="font-serif-caps font-medium text-[var(--accent)] tracking-[0.12em] leading-[1.2]"
+              style={{ fontSize: 'clamp(1.15rem, 3.2vw, 1.38rem)' }}
+            >
+              {meta.primaryName} &amp; {meta.partnerName}
+            </h2>
 
-          <h2
-            className="font-serif-caps font-medium text-[var(--accent)] tracking-[0.12em] leading-[1.2] mb-5"
-            style={{ fontSize: 'clamp(1.25rem, 3.6vw, 1.55rem)' }}
-          >
-            {meta.primaryName} &amp; {meta.partnerName}
-          </h2>
+            <OrnateDivider className="my-3" />
+          </div>
 
-          <ul className="w-full border-t border-[var(--border)] text-left mb-6">
+          <ul className="w-full max-w-[285px] border-t border-[var(--border)] text-left my-auto">
             {events.map((ev) => (
               <li
                 key={ev.id}
                 className="border-b border-[var(--border)] py-2.5 flex items-baseline justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <div className="font-display text-[19px] text-[var(--foreground)] leading-snug">
+                  <div className="font-display text-[17.5px] font-medium text-[var(--foreground)] leading-tight">
                     {ev.title}
                   </div>
-                  <div className="text-[11px] text-[var(--muted)] leading-snug">
+                  <div className="text-[10.5px] text-[var(--muted)] leading-snug mt-0.5 truncate">
                     {ev.venue}
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="text-[11px] font-medium text-[var(--gold-text)] tabular-nums">
+                  <div className="text-[10.5px] font-medium text-[var(--gold-text)] tabular-nums whitespace-nowrap">
                     {ev.dateLabel.replace(', 2027', '')}
                   </div>
                   {guest.eventNotes?.[ev.id] && (
-                    <div className="text-[10px] text-[var(--accent)] mt-0.5 uppercase tracking-[0.06em]">
+                    <div className="text-[9.5px] text-[var(--accent)] mt-0.5 uppercase tracking-[0.06em] whitespace-nowrap">
                       {guest.eventNotes[ev.id]}
                     </div>
                   )}
@@ -337,9 +352,11 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
             ))}
           </ul>
 
-          <p className="text-xs text-[var(--muted)] leading-relaxed max-w-[250px]">
-            {meta.closingNote}
-          </p>
+          <div className="pt-3 flex flex-col items-center">
+            <p className="text-[11px] sm:text-[11.5px] text-[var(--muted)] leading-relaxed max-w-[250px] text-balance">
+              {meta.closingNote}
+            </p>
+          </div>
         </div>
       );
     }
@@ -349,32 +366,27 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
     if (!ev) return null;
 
     return (
-      <div className="flex flex-col items-center">
-        <FloralSprig className="w-28 mb-2" />
-
-        <p className="font-serif-caps text-[10px] tracking-[0.26em] text-[var(--gold-text)] tabular-nums mb-3">
+      <div className="flex flex-col items-center w-full">
+        <p className="font-serif-caps text-[10px] tracking-[0.26em] text-[var(--gold-text)] tabular-nums mb-2">
           {String(idx).padStart(2, '0')} &middot; {String(events.length).padStart(2, '0')}
         </p>
 
         <h2
-          className="font-serif-caps font-medium text-[var(--accent)] tracking-[0.1em] leading-[1.22] mb-4"
+          className="font-serif-caps font-medium text-[var(--accent)] tracking-[0.1em] leading-[1.2]"
           style={{
-            fontSize: 'clamp(1.35rem, 4vw, 1.75rem)',
+            fontSize: 'clamp(1.25rem, 3.8vw, 1.65rem)',
             textWrap: 'balance',
           }}
         >
           {ev.title}
         </h2>
 
-        <div
-          aria-hidden="true"
-          className="h-px w-12 bg-[var(--border-gold)]/70 mb-5"
-        />
+        <OrnateDivider className="my-4" />
 
-        <dl className="space-y-4 w-full">
+        <dl className="space-y-3.5 w-full">
           <div>
             <dt className="sr-only">Date</dt>
-            <dd className="font-display text-2xl text-[var(--foreground)] tabular-nums leading-snug">
+            <dd className="font-display text-[24px] sm:text-[26px] text-[var(--foreground)] tabular-nums leading-snug">
               {ev.dateLabel}
             </dd>
             {ev.timeLabel && (
@@ -386,11 +398,11 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
 
           <div className="pt-1">
             <dt className="sr-only">Venue</dt>
-            <dd className="font-serif-caps text-[12px] tracking-[0.14em] uppercase text-[var(--sage)] font-medium">
+            <dd className="font-serif-caps text-[11.5px] tracking-[0.14em] uppercase text-[var(--sage)] font-medium">
               {ev.venue}
             </dd>
             {ev.address && (
-              <dd className="mt-1.5 text-xs text-[var(--muted)] leading-relaxed max-w-[260px] mx-auto">
+              <dd className="mt-1.5 text-[11.5px] sm:text-xs text-[var(--muted)] leading-relaxed max-w-[250px] mx-auto">
                 {ev.address}
               </dd>
             )}
@@ -404,7 +416,7 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
             rel="noopener noreferrer"
             onPointerDown={(e) => e.stopPropagation()}
             onPointerUp={(e) => e.stopPropagation()}
-            className="mt-5 min-h-[38px] inline-flex items-center gap-1.5 px-3 text-[11px] font-serif-caps tracking-[0.16em] uppercase text-[var(--gold-text)] hover:text-[var(--accent)] border-b border-[var(--border-gold)]/60 hover:border-[var(--accent)] transition-colors whitespace-nowrap"
+            className="mt-5 min-h-[38px] inline-flex items-center gap-1.5 px-3 text-[10.5px] font-serif-caps tracking-[0.16em] uppercase text-[var(--gold-text)] hover:text-[var(--accent)] border-b border-[var(--border-gold)]/65 hover:border-[var(--accent)] transition-colors whitespace-nowrap"
           >
             <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
             <span>View Location</span>
@@ -412,13 +424,13 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
         )}
 
         {guest.eventNotes?.[ev.id] && (
-          <p className="mt-6 border-y border-[var(--border-gold)]/70 py-1.5 px-5 font-serif-caps text-[10px] tracking-[0.2em] uppercase text-[var(--accent)]">
+          <p className="mt-5 border-y border-[var(--border-gold)]/70 py-1.5 px-5 font-serif-caps text-[10px] tracking-[0.2em] uppercase text-[var(--accent)]">
             {guest.eventNotes[ev.id]}
           </p>
         )}
 
         {ev.note && (
-          <p className="mt-5 text-xs text-[var(--muted)] leading-relaxed max-w-[250px]">
+          <p className="mt-4 text-xs text-[var(--muted)] leading-relaxed max-w-[245px]">
             {ev.note}
           </p>
         )}
@@ -444,7 +456,7 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
   const turnProgress = turn ? Math.min(1, Math.max(0, Math.abs(turn.angle) / 180)) : 0;
 
   return (
-    <main className="relative z-10 min-h-[100svh] flex flex-col items-center justify-center px-5 py-12 select-none">
+    <main className="relative z-10 min-h-[100svh] flex flex-col items-center justify-center px-4 py-8 sm:py-10 select-none">
       {/* Quiet top-left Back button */}
       <button
         type="button"
@@ -463,8 +475,10 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="relative w-full max-w-[400px] sm:max-w-[420px] aspect-[9/15.2] min-h-[590px] cursor-grab active:cursor-grabbing"
+        className="relative cursor-grab active:cursor-grabbing"
         style={{
+          width: 'var(--arch-w)',
+          height: 'var(--arch-h)',
           perspective: '1800px',
           touchAction: 'pan-y',
         }}
@@ -476,7 +490,7 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
         {remainingSheetsAfter >= 2 && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[#eee6d6] border border-[var(--border)]"
+            className="pointer-events-none absolute inset-0 bg-[#e9e0de] border border-[var(--border)]"
             style={{
               transform: 'translate3d(9px, 5px, 0)',
               zIndex: 0,
@@ -486,7 +500,7 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
         {remainingSheetsAfter >= 1 && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[#f6efe2] border border-[var(--border-gold)]/60"
+            className="pointer-events-none absolute inset-0 bg-[#f4eeeb] border border-[var(--border-gold)]/60"
             style={{
               transform: 'translate3d(4px, 2.5px, 0)',
               zIndex: 1,
@@ -496,7 +510,16 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
 
         {/* Underlying flat leaf */}
         <div className="absolute inset-0" style={{ zIndex: 2 }}>
-          <PatrikaLeaf showCornerHint={pageIndex === 0 && !turn && !hasTurnedOnce && totalPages > 1}>
+          <PatrikaLeaf
+            showCornerHint={
+              !locked && pageIndex === 0 && !turn && !hasTurnedOnce && totalPages > 1
+            }
+            contentClassName={
+              events.length > 0 && underIndex === totalPages - 1
+                ? 'pt-[24%] pb-[13%] px-[13%]'
+                : ''
+            }
+          >
             {renderPageContent(underIndex)}
           </PatrikaLeaf>
 
@@ -506,7 +529,7 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(to right, rgba(58,40,22,0.2) 0%, rgba(58,40,22,0.05) 30%, transparent 65%)',
+                  'linear-gradient(to right, rgba(58,38,42,0.2) 0%, rgba(58,38,42,0.05) 30%, transparent 65%)',
                 opacity:
                   turn.dir === 'forward'
                     ? (1 - turnProgress) * 0.85
@@ -531,13 +554,21 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
             }}
           >
             <div className="absolute inset-0" style={{ backfaceVisibility: 'hidden' }}>
-              <PatrikaLeaf>{renderPageContent(turningIndex)}</PatrikaLeaf>
+              <PatrikaLeaf
+                contentClassName={
+                  events.length > 0 && turningIndex === totalPages - 1
+                    ? 'pt-[24%] pb-[13%] px-[13%]'
+                    : ''
+                }
+              >
+                {renderPageContent(turningIndex)}
+              </PatrikaLeaf>
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    'linear-gradient(to left, rgba(64,44,24,0.14) 0%, rgba(255,255,255,0.2) 40%, rgba(64,44,24,0.07) 100%)',
+                    'linear-gradient(to left, rgba(64,40,44,0.14) 0%, rgba(255,255,255,0.2) 40%, rgba(64,40,44,0.07) 100%)',
                   opacity: Math.sin(turnProgress * Math.PI) * 0.72,
                 }}
               />
@@ -559,11 +590,11 @@ export function InviteDeck({ meta, guest, events, onBack }: InviteDeckProps) {
         )}
       </div>
 
-      {/* Quiet folio counter beneath the Patrika */}
+      {/* Quiet folio counter beneath the card without shifting vertical center */}
       {totalPages > 1 && (
         <p
           aria-live="polite"
-          className="mt-7 font-serif-caps text-[11px] tracking-[0.26em] text-[var(--gold-text)] tabular-nums"
+          className="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 font-serif-caps text-[10.5px] tracking-[0.26em] text-[var(--gold-text)] tabular-nums pointer-events-none"
         >
           {pageIndex + 1} / {totalPages}
         </p>

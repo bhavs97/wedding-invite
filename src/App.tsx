@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import type {
   GuestRecord,
@@ -8,12 +8,11 @@ import type {
 } from './types/invite';
 import { matchGuestName } from './lib/fuzzyMatch';
 import { ambientAudio } from './lib/audioEngine';
-import { AmbientBackdrop, HumMonogram, PatrikaLeaf } from './components/PatrikaShell';
-import { GuestLookup } from './components/GuestLookup';
-import { DisambiguateView } from './components/DisambiguateView';
+import { AmbientBackdrop } from './components/PatrikaShell';
+import { GatefoldIntro } from './components/GatefoldIntro';
 import { InviteDeck } from './components/InviteDeck';
 
-type ViewMode = 'lookup' | 'disambiguate' | 'invite';
+type ViewMode = 'lookup' | 'disambiguate' | 'opening' | 'invite';
 
 declare global {
   interface Window {
@@ -100,6 +99,10 @@ export default function App() {
     }
   };
 
+  const handleGatefoldOpenComplete = useCallback(() => {
+    setView('invite');
+  }, []);
+
   const invitedEvents = useMemo(() => {
     if (!snapshot || !selectedGuest) return [];
     const allowed = new Set(selectedGuest.eventIds);
@@ -107,6 +110,13 @@ export default function App() {
       .filter((ev) => allowed.has(ev.id))
       .sort((a, b) => a.order - b.order);
   }, [snapshot, selectedGuest]);
+
+  const openGuestInvite = (guest: GuestRecord) => {
+    setSelectedGuest(guest);
+    setNoMatchQuery(null);
+    setCandidates([]);
+    setView('opening');
+  };
 
   const handleLookupSubmit = (rawQuery: string) => {
     if (!snapshot) return;
@@ -116,10 +126,7 @@ export default function App() {
 
     const result = matchGuestName(trimmed, snapshot.guests);
     if (result.kind === 'single') {
-      setNoMatchQuery(null);
-      setCandidates([]);
-      setSelectedGuest(result.guest);
-      setView('invite');
+      openGuestInvite(result.guest);
     } else if (result.kind === 'ambiguous') {
       setNoMatchQuery(null);
       setCandidates(result.candidates);
@@ -132,10 +139,11 @@ export default function App() {
 
   const handleSelectCandidate = (guest: GuestRecord) => {
     void startMusicIfAllowed();
-    setSelectedGuest(guest);
-    setNoMatchQuery(null);
-    setView('invite');
+    openGuestInvite(guest);
   };
+
+  const showGatefold =
+    !side || view === 'lookup' || view === 'disambiguate' || view === 'opening';
 
   return (
     <div className="min-h-[100svh] bg-[var(--background)] text-[var(--foreground)] relative overflow-hidden">
@@ -143,7 +151,7 @@ export default function App() {
 
       {/* Minimal corner music toggle (shown only on valid invite pages) */}
       {side && (
-        <div className="fixed top-4 right-4 z-40">
+        <div className="fixed top-4 right-4 z-50">
           <button
             type="button"
             onClick={handleToggleMusic}
@@ -160,27 +168,27 @@ export default function App() {
         </div>
       )}
 
-      {!side && (
-        <main className="relative z-10 min-h-[100svh] flex flex-col items-center justify-center px-5 py-12">
-          <div className="w-full max-w-[400px] sm:max-w-[420px] aspect-[9/15.2] min-h-[590px]">
-            <PatrikaLeaf>
-              <div className="flex flex-col items-center">
-                <HumMonogram className="animate-fade-up mb-6" />
-                <p className="animate-fade-up-delay-1 font-serif-caps text-[10px] tracking-[0.24em] text-[var(--gold-text)] uppercase mb-3">
-                  Personal Invitation
-                </p>
-                <p className="animate-fade-up-delay-2 text-sm text-[var(--muted)] leading-relaxed max-w-[240px]">
-                  Please open the personal invitation link shared with you.
-                </p>
-              </div>
-            </PatrikaLeaf>
-          </div>
-        </main>
+      {/* Personalized InviteDeck sits directly behind the two full-screen palace doors */}
+      {side && snapshot && selectedGuest && (view === 'opening' || view === 'invite') && (
+        <InviteDeck
+          meta={snapshot.meta}
+          guest={selectedGuest}
+          events={invitedEvents}
+          locked={view === 'opening'}
+          onBack={() => {
+            setView('lookup');
+            setSelectedGuest(null);
+            setCandidates([]);
+            setNoMatchQuery(null);
+          }}
+        />
       )}
 
-      {side && snapshot && view === 'lookup' && (
-        <GuestLookup
-          meta={snapshot.meta}
+      {/* Full-screen Rajasthani gatefold intro splitting into 2 halves that swing open in 3D */}
+      {showGatefold && (!side || snapshot) && (
+        <GatefoldIntro
+          meta={snapshot?.meta}
+          mode={!side ? 'neutral' : view === 'disambiguate' ? 'disambiguate' : 'lookup'}
           query={query}
           onQueryChange={(val) => {
             setQuery(val);
@@ -188,29 +196,11 @@ export default function App() {
           }}
           onSubmit={handleLookupSubmit}
           noMatchQuery={noMatchQuery}
-        />
-      )}
-
-      {side && snapshot && view === 'disambiguate' && (
-        <DisambiguateView
-          query={query}
           candidates={candidates}
-          onSelect={handleSelectCandidate}
-          onBack={() => setView('lookup')}
-        />
-      )}
-
-      {side && snapshot && view === 'invite' && selectedGuest && (
-        <InviteDeck
-          meta={snapshot.meta}
-          guest={selectedGuest}
-          events={invitedEvents}
-          onBack={() => {
-            setView('lookup');
-            setSelectedGuest(null);
-            setCandidates([]);
-            setNoMatchQuery(null);
-          }}
+          onSelectCandidate={handleSelectCandidate}
+          onBackFromDisambiguate={() => setView('lookup')}
+          isOpening={view === 'opening'}
+          onOpenComplete={handleGatefoldOpenComplete}
         />
       )}
     </div>

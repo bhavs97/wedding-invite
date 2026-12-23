@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import bhavyaData from '../src/data/bhavyaSnapshot.json';
 import rajviData from '../src/data/rajviSnapshot.json';
 import { matchGuestName } from '../src/lib/fuzzyMatch';
+import { getPersonalIntroMessage, PERSONAL_INTRO_MESSAGES } from '../src/lib/introMessages';
 import type { GuestRecord, InviteSnapshot, MatchResult } from '../src/types/invite';
 
 const bhavya = bhavyaData as InviteSnapshot;
@@ -400,6 +401,27 @@ test('collision', '"Rajesh" on Bride side does not leak random guests', () => {
   const res = matchGuestName('Rajesh', rajvi.guests);
   assert.equal(res.kind, 'single', `Got ${res.kind}: ${matchedNames(res).join(', ')}`);
   assert.equal(res.guest.displayName, 'Rajeshbhai Shah');
+});
+
+// ── 10. Deterministic Personal Intro Messages ──────────────────────────────
+test('intro-msg', 'Pool contains 14 unique warm messages (within 10-15 range)', () => {
+  assert.ok(PERSONAL_INTRO_MESSAGES.length >= 10 && PERSONAL_INTRO_MESSAGES.length <= 15);
+  assert.equal(new Set(PERSONAL_INTRO_MESSAGES).size, PERSONAL_INTRO_MESSAGES.length);
+});
+
+test('intro-msg', 'Same guest always gets the exact same intro message', () => {
+  for (const g of [...bhavya.guests, ...rajvi.guests]) {
+    const a = getPersonalIntroMessage(g);
+    const b = getPersonalIntroMessage(g);
+    const c = getPersonalIntroMessage({ id: 'different-id', displayName: g.displayName });
+    assert.equal(a, b);
+    assert.equal(a, c);
+  }
+});
+
+test('intro-msg', 'Intro messages spread across the guest list', () => {
+  const used = new Set([...bhavya.guests, ...rajvi.guests].map((g) => getPersonalIntroMessage(g)));
+  assert.ok(used.size >= 10, `Expected good spread, got only ${used.size} unique messages`);
 });
 
 // ── Summary ─────────────────────────────────────────────────────────────────
