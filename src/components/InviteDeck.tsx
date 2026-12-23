@@ -475,7 +475,9 @@ export function InviteDeck({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="relative cursor-grab active:cursor-grabbing"
+        className={`relative cursor-grab active:cursor-grabbing ${
+          locked ? 'animate-invite-emerge' : ''
+        }`}
         style={{
           width: 'var(--arch-w)',
           height: 'var(--arch-h)',

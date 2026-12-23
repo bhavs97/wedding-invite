@@ -91,6 +91,14 @@
   color: transparent;
 }
 
+/* Deeper antique bronze-gold for crisp legibility on bright ivory */
+.gold-emblem-deep {
+  background: linear-gradient(145deg, #7d5612 0%, #5e3e0a 50%, #94691b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* Gentle entrance & royal jharokha door reveal animations */
 @keyframes inviteFadeUp {
   from {
@@ -129,10 +137,41 @@
 
 @keyframes softGlowFade {
   0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  28% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes inviteEmerge {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes doorLightSheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+  35% {
     opacity: 0.55;
   }
   100% {
     opacity: 0;
+    transform: translate3d(120%, 0, 0);
   }
 }
 
@@ -161,12 +200,22 @@
 }
 
 .animate-door-glow {
-  animation: softGlowFade 1050ms ease-out forwards;
+  animation: softGlowFade 1850ms cubic-bezier(0.22, 0.65, 0.25, 1) forwards;
+}
+
+.animate-invite-emerge {
+  animation: inviteEmerge 1950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-door-sheen {
+  animation: doorLightSheen 1350ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 120ms both;
 }
 
 .royal-door-left,
 .royal-door-right {
-  transition: transform 1100ms cubic-bezier(0.22, 0.78, 0.24, 1);
+  transition:
+    transform 1900ms cubic-bezier(0.28, 0.08, 0.14, 1),
+    filter 1900ms ease-out;
   backface-visibility: hidden;
   will-change: transform;
 }
@@ -186,7 +235,9 @@
   .animate-fade-up-delay-3,
   .animate-corner-hint,
   .animate-cue-drift,
-  .animate-door-glow {
+  .animate-door-glow,
+  .animate-invite-emerge,
+  .animate-door-sheen {
     animation: none !important;
   }
   .royal-door-left,

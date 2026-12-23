@@ -52,12 +52,14 @@ function DoorHalfArtwork({
   return (
     <div
       aria-hidden="true"
-      className={`relative w-full h-full overflow-hidden transition-shadow duration-300 ${
+      className={`relative w-full h-full overflow-hidden transition-all duration-500 ${
         isOpening
           ? isLeft
-            ? 'border-r border-[var(--border-gold)]/35 shadow-[8px_0_24px_-12px_rgba(48,30,34,0.28)]'
-            : 'border-l border-[var(--border-gold)]/35 shadow-[-8px_0_24px_-12px_rgba(48,30,34,0.28)]'
-          : ''
+            ? 'border-r border-[#b5975a]/55 shadow-[14px_0_38px_-10px_rgba(48,30,34,0.38)]'
+            : 'border-l border-[#b5975a]/55 shadow-[-14px_0_38px_-10px_rgba(48,30,34,0.38)]'
+          : isLeft
+            ? 'border-r border-[#b5975a]/22'
+            : 'border-l border-[#b5975a]/22'
       }`}
     >
       {/* Seamless dusty-blush diamond trellis gatefold cardstock filling half the viewport */}
@@ -92,7 +94,7 @@ function DoorHalfArtwork({
           }}
         />
 
-        {/* Soft seamless ivory veil blooming from the center — no hard box edges */}
+        {/* Soft seamless ivory veil blooming from the center for crisp text legibility */}
         <div
           className="absolute top-0 h-full pointer-events-none"
           style={{
@@ -100,7 +102,7 @@ function DoorHalfArtwork({
             left: isLeft ? '0' : 'auto',
             right: isLeft ? 'auto' : '0',
             background:
-              'radial-gradient(ellipse 66% 56% at 50% 51%, rgba(252,250,246,0.93) 0%, rgba(252,250,246,0.8) 50%, rgba(252,250,246,0.22) 78%, rgba(252,250,246,0) 100%)',
+              'radial-gradient(ellipse 70% 58% at 50% 51%, rgba(252,250,246,0.96) 0%, rgba(252,250,246,0.88) 52%, rgba(252,250,246,0.28) 80%, rgba(252,250,246,0) 100%)',
           }}
         />
 
@@ -111,6 +113,17 @@ function DoorHalfArtwork({
           }`}
         />
       </div>
+
+      {/* Subtle golden sheen sweeping across each door as it swings open */}
+      {isOpening && (
+        <div
+          className="animate-door-sheen pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(105deg, transparent 25%, rgba(246,227,172,0.5) 50%, transparent 75%)',
+          }}
+        />
+      )}
 
       {/* Delicate outer edge hairline framing the gatefold screen */}
       <div
@@ -154,7 +167,7 @@ export function GatefoldIntro({
     }
     const timer = window.setTimeout(() => {
       onOpenComplete();
-    }, 1250);
+    }, 2050);
     return () => window.clearTimeout(timer);
   }, [isOpening, onOpenComplete]);
 
@@ -204,7 +217,7 @@ export function GatefoldIntro({
 
       {/* Interactive content locked to the EXACT same --arch-w / --arch-h box as the doors */}
       <main
-        className={`relative z-30 w-full h-full flex items-center justify-center transition-opacity duration-200 ${
+        className={`relative z-30 w-full h-full flex items-center justify-center transition-opacity duration-300 ${
           isOpening ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       >
@@ -256,19 +269,19 @@ export function GatefoldIntro({
 
               {/* Shared #TheJuneTheory note flowing directly on the card */}
               <div className="animate-fade-up-delay-2 mt-4 sm:mt-5 flex flex-col items-center">
-                <span className="font-display italic font-semibold gold-emblem-text text-[15px] sm:text-[17px] tracking-[0.03em] leading-none">
+                <span className="font-display italic font-bold gold-emblem-deep text-[16.5px] sm:text-[18px] tracking-[0.03em] leading-none">
                   #TheJuneTheory
                 </span>
-                <p className="mt-1.5 font-display italic text-[12px] sm:text-[13px] leading-[1.38] text-[var(--foreground)]/85 max-w-[260px] text-balance">
+                <p className="mt-2 font-display italic font-semibold text-[13px] sm:text-[13.5px] leading-[1.42] text-[#2c1f21] max-w-[270px] text-balance">
                   &ldquo;{JUNE_THEORY_QUOTE}&rdquo;
                 </p>
               </div>
 
-              {/* Clean unboxed wedding dates & city */}
-              <p className="animate-fade-up-delay-2 mt-3 sm:mt-3.5 font-serif-caps text-[10px] sm:text-[10.5px] tracking-[0.15em] text-[var(--gold-text)] tabular-nums">
+              {/* Clean unboxed wedding dates & city with high-contrast weight */}
+              <p className="animate-fade-up-delay-2 mt-3 sm:mt-3.5 font-serif-caps font-semibold text-[10.5px] sm:text-[11px] tracking-[0.14em] text-[#6d4b12] tabular-nums">
                 {renderDateLabel(meta.dateLabel)}
-                <span className="mx-1.5 opacity-60">&middot;</span>
-                <span className="text-[var(--sage)]">{meta.locationLabel}</span>
+                <span className="mx-1.5 text-[#8f7868]">&middot;</span>
+                <span className="text-[#344b20]">{meta.locationLabel}</span>
               </p>
 
               {/* Single serene hairline input & burgundy CTA */}
