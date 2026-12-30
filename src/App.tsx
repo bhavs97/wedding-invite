@@ -157,12 +157,18 @@ export default function App() {
     !side || view === 'lookup' || view === 'disambiguate' || view === 'opening';
 
   return (
-    <div className="min-h-[100svh] bg-[var(--background)] text-[var(--foreground)] relative overflow-hidden">
+    <div className="min-h-[100dvh] bg-[var(--background)] text-[var(--foreground)] relative overflow-hidden">
       <AmbientBackdrop />
 
       {/* Minimal corner music toggle (shown only on valid invite pages) */}
       {side && (
-        <div className="fixed top-4 right-4 z-50">
+        <div
+          className="fixed z-50"
+          style={{
+            top: 'max(0.75rem, env(safe-area-inset-top))',
+            right: 'max(0.75rem, env(safe-area-inset-right))',
+          }}
+        >
           <button
             type="button"
             onClick={handleToggleMusic}

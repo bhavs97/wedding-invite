@@ -660,13 +660,23 @@ export function InviteDeck({
   const turnProgress = turn ? Math.min(1, Math.max(0, Math.abs(turn.angle) / 180)) : 0;
 
   return (
-    <main className="relative z-10 min-h-[100svh] flex flex-col items-center justify-center px-4 py-8 sm:py-10 select-none">
+    <main
+      className="relative z-10 min-h-[100dvh] flex flex-col items-center justify-center px-3 sm:px-4 select-none"
+      style={{
+        paddingTop: 'max(3.5rem, env(safe-area-inset-top))',
+        paddingBottom: 'max(2.75rem, env(safe-area-inset-bottom))',
+      }}
+    >
       {/* Quiet top-left Back button */}
       <button
         type="button"
         onClick={onBack}
         aria-label="Back to name search"
-        className="fixed top-4 left-4 z-40 min-h-[44px] px-2.5 inline-flex items-center gap-1.5 font-serif-caps font-medium text-[11px] tracking-[0.16em] uppercase text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
+        className="fixed z-40 min-h-[44px] px-2.5 inline-flex items-center gap-1.5 font-serif-caps font-medium text-[11px] tracking-[0.16em] uppercase text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
+        style={{
+          top: 'max(0.75rem, env(safe-area-inset-top))',
+          left: 'max(0.75rem, env(safe-area-inset-left))',
+        }}
       >
         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
         <span>Back</span>
@@ -814,7 +824,10 @@ export function InviteDeck({
       {totalPages > 1 && (
         <p
           aria-live="polite"
-          className="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 font-serif-caps font-medium text-[10.5px] tracking-[0.26em] text-[var(--gold-text)] tabular-nums pointer-events-none"
+          className="fixed left-1/2 -translate-x-1/2 z-20 font-serif-caps font-medium text-[10.5px] tracking-[0.26em] text-[var(--gold-text)] tabular-nums pointer-events-none"
+          style={{
+            bottom: 'max(0.9rem, env(safe-area-inset-bottom))',
+          }}
         >
           {pageIndex + 1} / {totalPages}
         </p>

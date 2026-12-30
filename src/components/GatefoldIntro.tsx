@@ -65,14 +65,14 @@ function DoorHalfArtwork({
             : 'border-l border-[#bfa568]/24'
       }`}
     >
-      {/* Centered 3:4 blush-lotus, sage-palm & ivory marble pavilion arch on clean warm ivory doors */}
+      {/* Centered 2:3 baby-pink lotus, slim coconut palm frond & ivory marble chhatri arch on clean warm ivory doors */}
       <div
         className={`absolute top-1/2 -translate-y-1/2 overflow-hidden bg-[#f8f5ef] ${
           isLeft ? 'right-0' : 'left-0'
         }`}
         style={{
-          width: 'calc(var(--arch-w) / 2)',
-          height: 'var(--arch-h)',
+          width: 'calc(var(--cover-w) / 2)',
+          height: 'var(--cover-h)',
         }}
       >
         <img
@@ -84,21 +84,21 @@ function DoorHalfArtwork({
           decoding="sync"
           className="absolute top-0 h-full max-w-none object-cover select-none"
           style={{
-            width: 'var(--arch-w)',
+            width: 'var(--cover-w)',
             left: isLeft ? '0' : 'auto',
             right: isLeft ? 'auto' : '0',
           }}
         />
 
-        {/* Stronger, smoothly feathered portrait oval ivory veil covering all text while framing leaves & chhatris */}
+        {/* Stronger, smoothly feathered portrait oval ivory veil covering all text while framing coconut fronds & chhatris */}
         <div
           className="absolute top-0 h-full pointer-events-none"
           style={{
-            width: 'var(--arch-w)',
+            width: 'var(--cover-w)',
             left: isLeft ? '0' : 'auto',
             right: isLeft ? 'auto' : '0',
             background:
-              'radial-gradient(ellipse 58% 60% at 50% 55%, rgba(252,250,245,0.92) 0%, rgba(252,250,245,0.88) 40%, rgba(252,250,245,0.76) 60%, rgba(252,250,245,0.44) 78%, rgba(252,250,245,0.14) 90%, rgba(252,250,245,0) 100%)',
+              'radial-gradient(ellipse 60% 56% at 50% 54%, rgba(252,250,245,0.92) 0%, rgba(252,250,245,0.88) 42%, rgba(252,250,245,0.74) 62%, rgba(252,250,245,0.42) 80%, rgba(252,250,245,0.12) 92%, rgba(252,250,245,0) 100%)',
           }}
         />
 
@@ -284,22 +284,26 @@ export function GatefoldIntro({
         <DoorHalfArtwork side="right" isOpening={isOpening} />
       </div>
 
-      {/* Interactive content locked to the exact same --arch-w / --arch-h box as the doors */}
+      {/* Interactive content locked to the exact same --cover-w / --cover-h box as the doors */}
       <main
-        className={`relative z-30 w-full h-full flex items-center justify-center transition-opacity duration-300 ${
+        className={`relative z-30 w-full h-[100dvh] flex items-center justify-center transition-opacity duration-300 ${
           isOpening ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
+        style={{
+          paddingTop: 'env(safe-area-inset-top)',
+          paddingBottom: 'env(safe-area-inset-bottom)',
+        }}
       >
         <div
-          className="relative flex flex-col items-center justify-center text-center px-[11%] pt-[20%] pb-[10%]"
+          className="relative flex flex-col items-center justify-center text-center px-[10%] pt-[18%] pb-[12%] min-h-0"
           style={{
-            width: 'var(--arch-w)',
-            height: 'var(--arch-h)',
+            width: 'var(--cover-w)',
+            height: 'var(--cover-h)',
           }}
         >
           {mode === 'neutral' && (
             <div className="flex flex-col items-center">
-              <BrandMonogram animate="intro" className="mb-4" sizeClass="w-28 sm:w-32" />
+              <BrandMonogram animate="intro" className="mb-4" sizeClass="w-[clamp(96px,26vw,128px)]" />
               <p className="animate-fade-up-delay-1 font-serif-caps text-[10px] tracking-[0.24em] text-[var(--gold-text)] uppercase mb-2.5">
                 Personal Invitation
               </p>
@@ -310,17 +314,16 @@ export function GatefoldIntro({
           )}
 
           {mode === 'lookup' && meta && (
-            <div className="relative flex flex-col items-center w-full">
-              {/* Video-inspired botanical monogram choreography:
-                  ghost fade -> calligraphic diagonal ink sweep -> drawing vines & blooming flowers -> fluttering petals -> glides up */}
+            <div className="relative flex flex-col items-center justify-center w-full h-full min-h-0">
+              {/* Video-inspired botanical monogram choreography sized fluidly for every screen */}
               <BrandMonogram
                 animate="intro"
-                className="mb-2 sm:mb-2.5"
-                sizeClass="w-[88px] sm:w-[112px]"
+                className="mb-[clamp(0.45rem,1.4dvh,0.85rem)] shrink-0"
+                sizeClass="w-[clamp(76px,23vw,112px)]"
               />
 
               {/* Unboxed royal couple typography framed by delicate sliding botanical sprigs */}
-              <div className="relative flex items-center justify-center w-full">
+              <div className="relative flex items-center justify-center w-full shrink-0">
                 <CornerBotanicalSprig
                   side="left"
                   className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2"
@@ -333,16 +336,16 @@ export function GatefoldIntro({
                 >
                   <h1
                     className="font-serif-caps font-semibold tracking-[0.18em] text-[var(--accent)] uppercase"
-                    style={{ fontSize: 'clamp(1.3rem, 3.6vw, 1.8rem)' }}
+                    style={{ fontSize: 'clamp(1.25rem, 4.8vw, 1.82rem)' }}
                   >
                     {meta.primaryName}
                   </h1>
-                  <span className="my-1 sm:my-1.5 font-display italic text-[15px] sm:text-[17px] tracking-[0.06em] text-[var(--sage)]">
+                  <span className="my-1 sm:my-1.5 font-display italic text-[clamp(0.95rem,3.6vw,1.1rem)] tracking-[0.06em] text-[var(--sage)]">
                     weds
                   </span>
                   <h1
                     className="font-serif-caps font-semibold tracking-[0.18em] text-[var(--accent)] uppercase"
-                    style={{ fontSize: 'clamp(1.3rem, 3.6vw, 1.8rem)' }}
+                    style={{ fontSize: 'clamp(1.25rem, 4.8vw, 1.82rem)' }}
                   >
                     {meta.partnerName}
                   </h1>
@@ -353,17 +356,17 @@ export function GatefoldIntro({
                 />
               </div>
 
-              {/* Shared #TheJuneTheory note with subtle luminous ivory halo for effortless clarity over the soft feathered lotus veil */}
+              {/* Shared #TheJuneTheory note with subtle luminous ivory halo */}
               <div
-                className="animate-fade-up-delay-2 mt-4 sm:mt-5 flex flex-col items-center"
+                className="animate-fade-up-delay-2 mt-[clamp(0.85rem,2.6dvh,1.5rem)] flex flex-col items-center shrink-0"
                 style={{
                   textShadow: '0 0 16px rgba(252,250,245,0.96), 0 1px 6px rgba(252,250,245,0.9)',
                 }}
               >
-                <span className="font-display italic font-bold gold-emblem-deep text-[17px] sm:text-[18.5px] tracking-[0.03em] leading-none">
+                <span className="font-display italic font-bold gold-emblem-deep text-[clamp(1.05rem,4vw,1.22rem)] tracking-[0.03em] leading-none">
                   #TheJuneTheory
                 </span>
-                <p className="mt-2 font-display italic font-semibold text-[13px] sm:text-[14px] leading-[1.46] text-[#2c211f] max-w-[264px] text-balance">
+                <p className="mt-2 font-display italic font-semibold text-[clamp(0.78rem,3.1vw,0.9rem)] leading-[1.48] text-[#2c211f] max-w-[min(86%,268px)] text-balance">
                   &ldquo;{JUNE_THEORY_QUOTE}&rdquo;
                 </p>
               </div>
@@ -371,7 +374,7 @@ export function GatefoldIntro({
               {/* Minimal hairline input & dusty mauve-rose CTA */}
               <form
                 onSubmit={handleSubmit}
-                className="animate-fade-up-delay-3 mt-5 sm:mt-6 w-full max-w-[220px]"
+                className="animate-fade-up-delay-3 mt-[clamp(1rem,3dvh,1.75rem)] w-full max-w-[min(82%,228px)] shrink-0"
                 noValidate
               >
                 <label htmlFor="guest-name-input" className="sr-only">
@@ -392,7 +395,7 @@ export function GatefoldIntro({
                 <button
                   type="submit"
                   disabled={query.trim().length < 2}
-                  className="mt-3.5 sm:mt-4 min-h-[40px] inline-flex items-center justify-center gap-2 px-6 py-2 bg-[var(--accent)] text-[#fbf8f3] font-serif-caps text-[10.5px] tracking-[0.2em] uppercase hover:bg-[var(--accent-hover)] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+                  className="mt-3.5 sm:mt-4 min-h-[42px] inline-flex items-center justify-center gap-2 px-6 py-2 bg-[var(--accent)] text-[#fbf8f3] font-serif-caps text-[10.5px] tracking-[0.2em] uppercase hover:bg-[var(--accent-hover)] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>Open Invite</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

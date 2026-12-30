@@ -364,7 +364,7 @@ export function PatrikaLeaf({
 
       {/* Safe inner zone inside every scalloped arch, clear of top ornaments and softly framed above the palace */}
       <div
-        className={`relative z-10 w-full h-full flex flex-col items-center justify-center text-center px-[14%] pt-[27%] pb-[20%] ${contentClassName}`}
+        className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-center text-center px-[14%] pt-[27%] pb-[20%] ${contentClassName}`}
         style={{ textShadow: '0 0 14px rgba(252,250,245,0.96), 0 0 4px rgba(252,250,245,0.92)' }}
       >
         {children}

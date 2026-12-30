@@ -23,8 +23,26 @@
   --font-serif-caps: "Cinzel", "Cormorant Garamond", Georgia, serif;
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --arch-w: min(92vw, calc(88svh * 0.75), 480px);
+  /* Responsive card dimensions tuned for modern tall smartphones, tablets, and desktop */
+  --cover-w: min(94vw, calc(88dvh * 0.6667), 440px);
+  --cover-h: calc(var(--cover-w) * 1.5);
+  --arch-w: min(94vw, calc(84dvh * 0.75), 480px);
   --arch-h: calc(var(--arch-w) * 4 / 3);
+}
+
+@media (max-width: 639px) and (min-height: 700px) and (orientation: portrait) {
+  :root {
+    /* Modern tall phones (iPhone 13-16, Pixel, Galaxy S): give inner cards extra vertical room without losing borders */
+    --arch-w: min(95vw, calc(84dvh * 0.69), 430px);
+    --arch-h: min(84dvh, calc(var(--arch-w) * 1.44));
+  }
+}
+
+@supports not (height: 1dvh) {
+  :root {
+    --cover-w: min(94vw, calc(88svh * 0.6667), 440px);
+    --arch-w: min(94vw, calc(84svh * 0.75), 480px);
+  }
 }
 
 @layer base {
@@ -111,10 +129,10 @@
    ===================================================================== */
 @keyframes logoStageMove {
   0% {
-    transform: translate3d(0, 62px, 0) scale(1.42);
+    transform: translate3d(0, 46%, 0) scale(1.36);
   }
   58% {
-    transform: translate3d(0, 62px, 0) scale(1.44);
+    transform: translate3d(0, 46%, 0) scale(1.38);
   }
   100% {
     transform: translate3d(0, 0, 0) scale(1);
