@@ -7,6 +7,7 @@ import type {
   MatchCandidate,
 } from './types/invite';
 import { matchGuestName } from './lib/fuzzyMatch';
+import { assignUniqueIntroMessages, getPersonalIntroMessage } from './lib/introMessages';
 import { ambientAudio } from './lib/audioEngine';
 import { AmbientBackdrop } from './components/PatrikaShell';
 import { GatefoldIntro } from './components/GatefoldIntro';
@@ -111,6 +112,16 @@ export default function App() {
       .sort((a, b) => a.order - b.order);
   }, [snapshot, selectedGuest]);
 
+  const introMessageMap = useMemo(() => {
+    if (!snapshot) return undefined;
+    return assignUniqueIntroMessages(snapshot.guests);
+  }, [snapshot]);
+
+  const selectedIntroMessage = useMemo(() => {
+    if (!selectedGuest) return '';
+    return getPersonalIntroMessage(selectedGuest, introMessageMap);
+  }, [selectedGuest, introMessageMap]);
+
   const openGuestInvite = (guest: GuestRecord) => {
     setSelectedGuest(guest);
     setNoMatchQuery(null);
@@ -173,6 +184,7 @@ export default function App() {
         <InviteDeck
           meta={snapshot.meta}
           guest={selectedGuest}
+          introMessage={selectedIntroMessage}
           events={invitedEvents}
           locked={view === 'opening'}
           onBack={() => {

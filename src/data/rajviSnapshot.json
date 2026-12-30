@@ -13,38 +13,104 @@
     "locationLabel": "WADA · MUMBAI",
     "headline": "With the blessings of our families",
     "subline": "Sometimes, the simplest gatherings hold the deepest joy. We warmly invite you and your loved ones to celebrate with us.",
-    "closingNote": "Made with love and understated elegance. We look forward to celebrating these special moments together."
+    "closingNote": "Made with love and understated elegance. We look forward to celebrating these special moments together.",
+    "hostLine": "Shri Ashishbhai, Smt. Nishaben & Family cordially invite you",
+    "familyCard": {
+      "invocations": "|| Shree Ganeshay Namah || · || Shree Siriyal Matay Namah || · || Shree Adinathay Namah ||",
+      "title": "Wedding Invitation",
+      "intro": "With music in the air and joy in our hearts, we warmly invite you to celebrate the union of two hearts.",
+      "closing": "Your presence and heartfelt blessings mean the world to both our families.",
+      "primary": {
+        "name": "Rajvi",
+        "relationLine": "Daughter of",
+        "parentsLine": "Smt. Nishaben & Shri Ashishbhai Pattani",
+        "originLine": "Borivali · Patan"
+      },
+      "partner": {
+        "name": "Bhavya",
+        "relationLine": "Son of",
+        "parentsLine": "Smt. Neelaben & Shri Hareshbhai Shah",
+        "originLine": "Borivali · Kutch – Tumbdi"
+      }
+    }
   },
   "events": [
     {
-      "id": "1st-mar-haldi-sangeet",
-      "title": "Haldi & Sangeet",
-      "dateLabel": "1st March, 2027",
+      "id": "1st-mar-haldi",
+      "title": "Haldi Ceremony",
+      "tagline": "A golden beginning, painted in turmeric and joy",
+      "dateLabel": "Monday, 1st March, 2027",
       "timeLabel": "",
-      "venue": "Nirvanamay Farms, Wada",
+      "schedule": [
+        {
+          "time": "11:00 AM",
+          "label": "Haldi Ceremony"
+        },
+        {
+          "time": "1:00 PM",
+          "label": "Lunch"
+        }
+      ],
+      "venue": "Nirvanamay Farmhouse, Wada",
       "address": "Wada, Palghar, Maharashtra",
       "mapUrl": "https://share.google/60Qvh6Xln8hSoty19",
       "order": 1
     },
     {
-      "id": "2nd-mar-wedding",
-      "title": "Wedding Ceremony",
-      "dateLabel": "2nd March, 2027",
+      "id": "1st-mar-sangeet",
+      "title": "Sangeet Night",
+      "tagline": "Sur, Taal & Celebration",
+      "dateLabel": "Monday, 1st March, 2027",
       "timeLabel": "",
-      "venue": "Nirvanamay Farms, Wada",
+      "schedule": [
+        {
+          "time": "6:30 PM",
+          "label": "Sangeet Night"
+        },
+        {
+          "time": "8:00 PM",
+          "label": "Dinner"
+        }
+      ],
+      "venue": "Nirvanamay Farmhouse, Wada",
       "address": "Wada, Palghar, Maharashtra",
       "mapUrl": "https://share.google/60Qvh6Xln8hSoty19",
       "order": 2
     },
     {
+      "id": "2nd-mar-wedding",
+      "title": "Wedding Ceremony",
+      "dateLabel": "Tuesday, 2nd March, 2027",
+      "timeLabel": "",
+      "schedule": [
+        {
+          "time": "11:00 AM",
+          "label": "Mala Mandap & Graha Shanti"
+        },
+        {
+          "time": "5:45 PM",
+          "label": "Hasta Melap"
+        },
+        {
+          "time": "7:00 PM",
+          "label": "Dinner"
+        }
+      ],
+      "venue": "Nirvanamay Farmhouse, Wada",
+      "address": "Wada, Palghar, Maharashtra",
+      "mapUrl": "https://share.google/60Qvh6Xln8hSoty19",
+      "order": 3
+    },
+    {
       "id": "4th-mar-reception",
       "title": "Reception",
-      "dateLabel": "4th March, 2027",
-      "timeLabel": "",
+      "tagline": "Celebrating their love, happiness, and togetherness",
+      "dateLabel": "Thursday, 4th March, 2027",
+      "timeLabel": "6:30 PM onwards",
       "venue": "Flags, Andheri West",
       "address": "Kavi Ram Basakhetre Rd, Lokhandwala Complex, Andheri West, Mumbai, Maharashtra 400053",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Flags+Andheri+Kavi+Ram+Basakhetre+Rd+Lokhandwala+Complex+Andheri+West+Mumbai+400053",
-      "order": 3
+      "order": 4
     }
   ],
   "guests": [
@@ -52,7 +118,8 @@
       "id": "r-1-alpa-doshi",
       "displayName": "Alpa Doshi",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -61,7 +128,8 @@
       "id": "r-2-bimal",
       "displayName": "Bimal",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -70,7 +138,8 @@
       "id": "r-3-yash",
       "displayName": "Yash",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -79,7 +148,8 @@
       "id": "r-4-soni",
       "displayName": "Soni",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -88,7 +158,8 @@
       "id": "r-5-rajat",
       "displayName": "Rajat",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -97,7 +168,8 @@
       "id": "r-6-ripul",
       "displayName": "Ripul",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -106,7 +178,8 @@
       "id": "r-7-harita",
       "displayName": "Harita",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -115,7 +188,8 @@
       "id": "r-8-heet",
       "displayName": "Heet",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -124,7 +198,8 @@
       "id": "r-9-girishbhai",
       "displayName": "Girishbhai",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -133,7 +208,8 @@
       "id": "r-10-madhuben",
       "displayName": "Madhuben",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -142,7 +218,8 @@
       "id": "r-11-rajeshbhai-shah",
       "displayName": "Rajeshbhai Shah",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -151,7 +228,8 @@
       "id": "r-12-snehalben",
       "displayName": "Snehalben",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -160,7 +238,8 @@
       "id": "r-13-vidhi",
       "displayName": "Vidhi",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -169,7 +248,8 @@
       "id": "r-14-sonal",
       "displayName": "Sonal",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -178,7 +258,8 @@
       "id": "r-15-akshat",
       "displayName": "Akshat",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -187,7 +268,8 @@
       "id": "r-16-smit",
       "displayName": "Smit",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -196,7 +278,8 @@
       "id": "r-17-muskan",
       "displayName": "Muskan",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -205,7 +288,8 @@
       "id": "r-18-samaben",
       "displayName": "Samaben",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -214,7 +298,8 @@
       "id": "r-19-kanjibhai",
       "displayName": "Kanjibhai",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -223,7 +308,8 @@
       "id": "r-20-prachi",
       "displayName": "Prachi",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -232,7 +318,8 @@
       "id": "r-21-disha-shah",
       "displayName": "Disha Shah",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -241,7 +328,8 @@
       "id": "r-22-prajakta",
       "displayName": "Prajakta",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -250,7 +338,8 @@
       "id": "r-23-meet",
       "displayName": "Meet",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -259,7 +348,8 @@
       "id": "r-24-harshika",
       "displayName": "Harshika",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -268,7 +358,8 @@
       "id": "r-25-jinal",
       "displayName": "Jinal",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -277,7 +368,8 @@
       "id": "r-26-sambhav",
       "displayName": "Sambhav",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -286,7 +378,8 @@
       "id": "r-27-liza",
       "displayName": "Liza",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -295,7 +388,8 @@
       "id": "r-28-deep",
       "displayName": "Deep",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -304,7 +398,8 @@
       "id": "r-29-lilam",
       "displayName": "Lilam",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -313,7 +408,8 @@
       "id": "r-30-kiran",
       "displayName": "Kiran",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -322,7 +418,8 @@
       "id": "r-31-ashish",
       "displayName": "Ashish",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -331,7 +428,8 @@
       "id": "r-32-nisha",
       "displayName": "Nisha",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -340,7 +438,8 @@
       "id": "r-33-dhawneel",
       "displayName": "Dhawneel",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -349,7 +448,8 @@
       "id": "r-34-nidhi",
       "displayName": "Nidhi",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -358,7 +458,8 @@
       "id": "r-35-nikita-raut",
       "displayName": "Nikita Raut",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]

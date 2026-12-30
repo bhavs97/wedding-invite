@@ -2,7 +2,11 @@ import assert from 'node:assert/strict';
 import bhavyaData from '../src/data/bhavyaSnapshot.json';
 import rajviData from '../src/data/rajviSnapshot.json';
 import { matchGuestName } from '../src/lib/fuzzyMatch';
-import { getPersonalIntroMessage, PERSONAL_INTRO_MESSAGES } from '../src/lib/introMessages';
+import {
+  assignUniqueIntroMessages,
+  getPersonalIntroMessage,
+  PERSONAL_INTRO_MESSAGES,
+} from '../src/lib/introMessages';
 import type { GuestRecord, InviteSnapshot, MatchResult } from '../src/types/invite';
 
 const bhavya = bhavyaData as InviteSnapshot;
@@ -41,20 +45,28 @@ function firstToken(name: string): string {
 }
 
 // ── 1. Data Invariants ──────────────────────────────────────────────────────
-test('data', 'Bhavya side has 93 guests and 4 events', () => {
+test('data', 'Bhavya side has 93 guests and 5 events (with Baraat and Pre-Wedding)', () => {
   assert.equal(bhavya.guests.length, 93);
-  assert.equal(bhavya.events.length, 4);
+  assert.equal(bhavya.events.length, 5);
   assert.equal(bhavya.meta.primaryName, 'Bhavya');
   assert.equal(bhavya.meta.partnerName, 'Rajvi');
   assert.equal(bhavya.meta.names, 'Bhavya & Rajvi');
+  assert.equal(bhavya.meta.familyCard?.primary.name, 'Bhavya');
+  assert.equal(bhavya.meta.familyCard?.partner.name, 'Rajvi');
+  const wed = bhavya.events.find((e) => e.id === '2nd-mar-wedding');
+  assert.ok(wed?.schedule?.some((s) => /baraat/i.test(s.label)));
 });
 
-test('data', 'Rajvi side has 35 guests and 3 events with zero Pre-Wedding', () => {
+test('data', 'Rajvi side has 35 guests and 4 events with zero Pre-Wedding and no Baraat', () => {
   assert.equal(rajvi.guests.length, 35);
-  assert.equal(rajvi.events.length, 3);
+  assert.equal(rajvi.events.length, 4);
   assert.equal(rajvi.meta.primaryName, 'Rajvi');
   assert.equal(rajvi.meta.partnerName, 'Bhavya');
   assert.equal(rajvi.meta.names, 'Rajvi & Bhavya');
+  assert.equal(rajvi.meta.familyCard?.primary.name, 'Rajvi');
+  assert.equal(rajvi.meta.familyCard?.partner.name, 'Bhavya');
+  const wed = rajvi.events.find((e) => e.id === '2nd-mar-wedding');
+  assert.equal(wed?.schedule?.some((s) => /baraat/i.test(s.label)) ?? false, false);
   assert.equal(
     rajvi.events.some((e) => e.id === '26th-feb-pre-wedding'),
     false,
@@ -66,7 +78,7 @@ test('data', 'Rajvi side has 35 guests and 3 events with zero Pre-Wedding', () =
       false,
       `Guest ${g.displayName} on Rajvi side must not include Pre-Wedding`
     );
-    assert.equal(g.eventIds.length, 3, `${g.displayName} should have 3 events`);
+    assert.equal(g.eventIds.length, 4, `${g.displayName} should have 4 events`);
   }
 });
 
@@ -106,13 +118,18 @@ test('data', 'Prithvi and Ishika are Wedding only (no Reception)', () => {
   }
 });
 
-test('data', 'Family Any 2 notes preserved on Brijesh Shah, Dilip Doshi, Ajay Doshi families', () => {
-  for (const fam of ['Brijesh Shah', 'Dilip Doshi', 'Ajay Doshi']) {
-    const members = bhavya.guests.filter((g) => g.familyName === fam);
-    assert.ok(members.length > 0, `No members for ${fam}`);
-    for (const m of members) {
-      assert.equal(m.eventNotes?.['1st-mar-haldi-sangeet'], 'Family Any 2');
-      assert.equal(m.eventNotes?.['2nd-mar-wedding'], 'Family Any 2');
+test('data', 'No Family Any 2 notes remain on either side', () => {
+  for (const [side, snap] of [
+    ['bhavya', bhavya],
+    ['rajvi', rajvi],
+  ] as const) {
+    for (const g of snap.guests) {
+      const notes = Object.values(g.eventNotes ?? {});
+      assert.equal(
+        notes.some((n) => /family\s+any\s+2/i.test(n)),
+        false,
+        `${side}: ${g.displayName} still has Family Any 2 note`
+      );
     }
   }
 });
@@ -403,25 +420,33 @@ test('collision', '"Rajesh" on Bride side does not leak random guests', () => {
   assert.equal(res.guest.displayName, 'Rajeshbhai Shah');
 });
 
-// ── 10. Deterministic Personal Intro Messages ──────────────────────────────
-test('intro-msg', 'Pool contains 14 unique warm messages (within 10-15 range)', () => {
-  assert.ok(PERSONAL_INTRO_MESSAGES.length >= 10 && PERSONAL_INTRO_MESSAGES.length <= 15);
-  assert.equal(new Set(PERSONAL_INTRO_MESSAGES).size, PERSONAL_INTRO_MESSAGES.length);
+// ── 10. Unique Deterministic Personal Intro Messages ────────────────────────
+test('intro-msg', 'Pool contains 100 unique warm messages', () => {
+  assert.equal(PERSONAL_INTRO_MESSAGES.length, 100);
+  assert.equal(new Set(PERSONAL_INTRO_MESSAGES).size, 100);
 });
 
-test('intro-msg', 'Same guest always gets the exact same intro message', () => {
-  for (const g of [...bhavya.guests, ...rajvi.guests]) {
-    const a = getPersonalIntroMessage(g);
-    const b = getPersonalIntroMessage(g);
-    const c = getPersonalIntroMessage({ id: 'different-id', displayName: g.displayName });
-    assert.equal(a, b);
-    assert.equal(a, c);
+test('intro-msg', 'Every guest on each side receives a unique deterministic message', () => {
+  for (const [side, snap] of [
+    ['bhavya', bhavya],
+    ['rajvi', rajvi],
+  ] as const) {
+    const map1 = assignUniqueIntroMessages(snap.guests);
+    const map2 = assignUniqueIntroMessages(snap.guests);
+    assert.equal(map1.size, snap.guests.length, `${side}: missing assignments`);
+    assert.equal(
+      new Set(map1.values()).size,
+      snap.guests.length,
+      `${side}: duplicate intro messages detected`
+    );
+    for (const g of snap.guests) {
+      assert.equal(
+        getPersonalIntroMessage(g, map1),
+        getPersonalIntroMessage(g, map2),
+        `${side}: non-deterministic message for ${g.displayName}`
+      );
+    }
   }
-});
-
-test('intro-msg', 'Intro messages spread across the guest list', () => {
-  const used = new Set([...bhavya.guests, ...rajvi.guests].map((g) => getPersonalIntroMessage(g)));
-  assert.ok(used.size >= 10, `Expected good spread, got only ${used.size} unique messages`);
 });
 
 // ── Summary ─────────────────────────────────────────────────────────────────

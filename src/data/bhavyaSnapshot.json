@@ -13,48 +13,137 @@
     "locationLabel": "MUMBAI · WADA",
     "headline": "With the blessings of our families",
     "subline": "Sometimes, the simplest gatherings hold the deepest joy. We warmly invite you and your loved ones to celebrate with us.",
-    "closingNote": "Made with love and understated elegance. We look forward to celebrating these special moments together."
+    "closingNote": "Made with love and understated elegance. We look forward to celebrating these special moments together.",
+    "hostLine": "Shri Hareshbhai, Smt. Neelaben & Family cordially invite you",
+    "familyCard": {
+      "invocations": "|| Shree Ganeshay Namah || · || Shree Siriyal Matay Namah || · || Shree Adinathay Namah ||",
+      "title": "Wedding Invitation",
+      "intro": "With music in the air and joy in our hearts, we warmly invite you to celebrate the union of two hearts.",
+      "closing": "Your presence and heartfelt blessings mean the world to both our families.",
+      "primary": {
+        "name": "Bhavya",
+        "relationLine": "Son of",
+        "parentsLine": "Smt. Neelaben & Shri Hareshbhai Shah",
+        "originLine": "Borivali · Kutch – Tumbdi"
+      },
+      "partner": {
+        "name": "Rajvi",
+        "relationLine": "Daughter of",
+        "parentsLine": "Smt. Nishaben & Shri Ashishbhai Pattani",
+        "originLine": "Borivali · Patan"
+      }
+    }
   },
   "events": [
     {
       "id": "26th-feb-pre-wedding",
       "title": "Pre-Wedding Function",
-      "dateLabel": "26th February, 2027",
-      "timeLabel": "",
+      "tagline": "An afternoon of warmth, rituals, and celebration",
+      "dateLabel": "Friday, 26th February, 2027",
+      "timeLabel": "3:30 PM onwards",
+      "schedule": [
+        {
+          "time": "3:30 PM",
+          "label": "Arrival & Welcome"
+        },
+        {
+          "time": "5:00 PM",
+          "label": "Mameru & High Tea"
+        },
+        {
+          "time": "Evening",
+          "label": "Mehndi"
+        },
+        {
+          "time": "Night",
+          "label": "Dinner & DJ"
+        }
+      ],
       "venue": "Home, Borivali West",
       "address": "1202 Samta Building, Factory Lane, TPS Road, Borivali West, Mumbai",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=1202+Samta+Building+Factory+Lane+TPS+Road+Borivali+West+Mumbai",
       "order": 1
     },
     {
-      "id": "1st-mar-haldi-sangeet",
-      "title": "Haldi & Sangeet",
-      "dateLabel": "1st March, 2027",
+      "id": "1st-mar-haldi",
+      "title": "Haldi Ceremony",
+      "tagline": "A golden beginning, painted in turmeric and joy",
+      "dateLabel": "Monday, 1st March, 2027",
       "timeLabel": "",
-      "venue": "Nirvanamay Farms, Wada",
+      "schedule": [
+        {
+          "time": "11:00 AM",
+          "label": "Haldi Ceremony"
+        },
+        {
+          "time": "1:00 PM",
+          "label": "Lunch"
+        }
+      ],
+      "venue": "Nirvanamay Farmhouse, Wada",
       "address": "Wada, Palghar, Maharashtra",
       "mapUrl": "https://share.google/60Qvh6Xln8hSoty19",
       "order": 2
     },
     {
-      "id": "2nd-mar-wedding",
-      "title": "Wedding Ceremony",
-      "dateLabel": "2nd March, 2027",
+      "id": "1st-mar-sangeet",
+      "title": "Sangeet Night",
+      "tagline": "Sur, Taal & Celebration",
+      "dateLabel": "Monday, 1st March, 2027",
       "timeLabel": "",
-      "venue": "Nirvanamay Farms, Wada",
+      "schedule": [
+        {
+          "time": "6:30 PM",
+          "label": "Sangeet Night"
+        },
+        {
+          "time": "8:00 PM",
+          "label": "Dinner"
+        }
+      ],
+      "venue": "Nirvanamay Farmhouse, Wada",
       "address": "Wada, Palghar, Maharashtra",
       "mapUrl": "https://share.google/60Qvh6Xln8hSoty19",
       "order": 3
     },
     {
+      "id": "2nd-mar-wedding",
+      "title": "Wedding Ceremony",
+      "dateLabel": "Tuesday, 2nd March, 2027",
+      "timeLabel": "",
+      "schedule": [
+        {
+          "time": "11:00 AM",
+          "label": "Mala Mandap & Graha Shanti"
+        },
+        {
+          "time": "4:00 PM",
+          "label": "Baraat"
+        },
+        {
+          "time": "5:45 PM",
+          "label": "Hasta Melap"
+        },
+        {
+          "time": "7:00 PM",
+          "label": "Dinner"
+        }
+      ],
+      "venue": "Nirvanamay Farmhouse, Wada",
+      "address": "Wada, Palghar, Maharashtra",
+      "mapUrl": "https://share.google/60Qvh6Xln8hSoty19",
+      "order": 4
+    },
+    {
       "id": "4th-mar-reception",
       "title": "Reception",
-      "dateLabel": "4th March, 2027",
-      "timeLabel": "",
+      "tagline": "Celebrating their love, happiness, and togetherness",
+      "dateLabel": "Thursday, 4th March, 2027",
+      "timeLabel": "6:30 PM onwards",
       "venue": "Flags, Andheri West",
       "address": "Kavi Ram Basakhetre Rd, Lokhandwala Complex, Andheri West, Mumbai, Maharashtra 400053",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Flags+Andheri+Kavi+Ram+Basakhetre+Rd+Lokhandwala+Complex+Andheri+West+Mumbai+400053",
-      "order": 4
+      "order": 5
     }
   ],
   "guests": [
@@ -63,7 +152,8 @@
       "displayName": "Neeta",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -73,7 +163,8 @@
       "displayName": "Rajesh",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -83,7 +174,8 @@
       "displayName": "Bhavi",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -101,199 +193,164 @@
       "displayName": "Brijesh",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Brijesh Shah",
-      "contextLabel": "Brijesh Shah Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Brijesh Shah Family"
     },
     {
       "id": "b-6-pratiksha",
       "displayName": "Pratiksha",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Brijesh Shah",
-      "contextLabel": "Brijesh Shah Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Brijesh Shah Family"
     },
     {
       "id": "b-7-khushi",
       "displayName": "Khushi",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Brijesh Shah",
-      "contextLabel": "Brijesh Shah Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Brijesh Shah Family"
     },
     {
       "id": "b-8-jyoti-doshi",
       "displayName": "Jyoti Doshi",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Dilip Doshi",
-      "contextLabel": "Dilip Doshi Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Dilip Doshi Family"
     },
     {
       "id": "b-9-hetal-doshi",
       "displayName": "Hetal Doshi",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Dilip Doshi",
-      "contextLabel": "Dilip Doshi Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Dilip Doshi Family"
     },
     {
       "id": "b-10-hardik",
       "displayName": "Hardik",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Dilip Doshi",
-      "contextLabel": "Dilip Doshi Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Dilip Doshi Family"
     },
     {
       "id": "b-11-nihar",
       "displayName": "Nihar",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Dilip Doshi",
-      "contextLabel": "Dilip Doshi Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Dilip Doshi Family"
     },
     {
       "id": "b-12-hetvi-doshi",
       "displayName": "Hetvi Doshi",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Dilip Doshi",
-      "contextLabel": "Dilip Doshi Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Dilip Doshi Family"
     },
     {
       "id": "b-13-ajay-doshi",
       "displayName": "Ajay Doshi",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Ajay Doshi",
-      "contextLabel": "Ajay Doshi Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Ajay Doshi Family"
     },
     {
       "id": "b-14-manisha",
       "displayName": "Manisha",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Ajay Doshi",
-      "contextLabel": "Ajay Doshi Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Ajay Doshi Family"
     },
     {
       "id": "b-15-pruthvi",
       "displayName": "Pruthvi",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Ajay Doshi",
-      "contextLabel": "Ajay Doshi Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Ajay Doshi Family"
     },
     {
       "id": "b-16-bhuvas",
       "displayName": "Bhuvas",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
       "familyName": "Ajay Doshi",
-      "contextLabel": "Ajay Doshi Family",
-      "eventNotes": {
-        "1st-mar-haldi-sangeet": "Family Any 2",
-        "2nd-mar-wedding": "Family Any 2"
-      }
+      "contextLabel": "Ajay Doshi Family"
     },
     {
       "id": "b-17-anjana-anju",
       "displayName": "Anjana/Anju",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ],
@@ -323,7 +380,8 @@
       "displayName": "Shital",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -341,7 +399,8 @@
       "displayName": "Jinisha",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -375,7 +434,8 @@
       "displayName": "Tejal",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -401,7 +461,8 @@
       "displayName": "Jayshree",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -499,7 +560,8 @@
       "displayName": "Hiral",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -533,7 +595,8 @@
       "displayName": "Anjan",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -551,7 +614,8 @@
       "displayName": "Piyush",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -699,7 +763,8 @@
       "displayName": "Ramila",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -709,7 +774,8 @@
       "displayName": "Akshit",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -719,7 +785,8 @@
       "displayName": "Vasantiben",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -729,7 +796,8 @@
       "displayName": "Mansukhbhai",
       "eventIds": [
         "26th-feb-pre-wedding",
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -810,7 +878,8 @@
       "id": "b-74-mansi",
       "displayName": "Mansi",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -819,7 +888,8 @@
       "id": "b-75-tarjani",
       "displayName": "Tarjani",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -828,7 +898,8 @@
       "id": "b-76-bhavin-soni",
       "displayName": "Bhavin Soni",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -837,7 +908,8 @@
       "id": "b-77-disha-kothari",
       "displayName": "Disha Kothari",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -870,7 +942,8 @@
       "id": "b-81-vishal",
       "displayName": "Vishal",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -879,7 +952,8 @@
       "id": "b-82-rahul",
       "displayName": "Rahul",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -888,7 +962,8 @@
       "id": "b-83-mitesh",
       "displayName": "Mitesh",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -897,7 +972,8 @@
       "id": "b-84-kaviraj",
       "displayName": "Kaviraj",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -906,7 +982,8 @@
       "id": "b-85-riya",
       "displayName": "Riya",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]
@@ -969,7 +1046,8 @@
       "id": "b-93-aishwarya",
       "displayName": "Aishwarya",
       "eventIds": [
-        "1st-mar-haldi-sangeet",
+        "1st-mar-haldi",
+        "1st-mar-sangeet",
         "2nd-mar-wedding",
         "4th-mar-reception"
       ]

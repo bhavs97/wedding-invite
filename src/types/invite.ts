@@ -1,8 +1,15 @@
+export interface EventScheduleItem {
+  time: string;
+  label: string;
+}
+
 export interface WeddingEvent {
   id: string;
   title: string;
+  tagline?: string;
   dateLabel: string;
   timeLabel: string;
+  schedule?: EventScheduleItem[];
   venue: string;
   address?: string;
   mapUrl?: string;
@@ -35,6 +42,22 @@ export interface GuestRecord {
 
 export type InviteSide = 'bhavya' | 'rajvi';
 
+export interface FamilyMemberDetail {
+  name: string;
+  relationLine: string;
+  parentsLine: string;
+  originLine?: string;
+}
+
+export interface FamilyCardMeta {
+  invocations: string;
+  title: string;
+  intro: string;
+  primary: FamilyMemberDetail;
+  partner: FamilyMemberDetail;
+  closing: string;
+}
+
 export interface CoupleMeta {
   side?: InviteSide;
   primaryName: string;
@@ -42,9 +65,11 @@ export interface CoupleMeta {
   names: string;
   dateLabel: string;
   locationLabel: string;
+  hostLine: string;
   headline: string;
   subline: string;
   closingNote: string;
+  familyCard?: FamilyCardMeta;
 }
 
 export interface InviteSnapshot {

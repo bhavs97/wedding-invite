@@ -1,12 +1,12 @@
-import { useEffect, useRef, type FormEvent } from 'react';
+import { useEffect, useRef, type CSSProperties, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { CoupleMeta, GuestRecord, MatchCandidate } from '../types/invite';
 import {
   BrandMonogram,
+  CornerBotanicalSprig,
   JUNE_THEORY_QUOTE,
   OrnateDivider,
-  jharokhaDoorUrl,
-  jharokhaLotusCoverUrl,
+  patrikaCoverArchUrl,
 } from './PatrikaShell';
 
 interface GatefoldIntroProps {
@@ -19,27 +19,30 @@ interface GatefoldIntroProps {
   candidates: MatchCandidate[];
   onSelectCandidate: (guest: GuestRecord) => void;
   onBackFromDisambiguate: () => void;
-  /** When true, the entire screen splits down the center into 2 halves swinging open in 3D */
+  /** When true, the entire screen splits into two proper 3D palace doors opening slowly over ~2.2s */
   isOpening: boolean;
   onOpenComplete: () => void;
 }
 
-function renderDateLabel(label: string) {
-  const upper = label.toUpperCase();
-  const parts = upper.split(/(\b\d+(?:ST|ND|RD|TH)\b)/g);
-  return parts.map((part, idx) => {
-    const match = part.match(/^(\d+)(ST|ND|RD|TH)$/);
-    if (match) {
-      return (
-        <span key={idx}>
-          {match[1]}
-          <sup>{match[2]}</sup>
-        </span>
-      );
-    }
-    return <span key={idx}>{part}</span>;
-  });
-}
+const DOORWAY_PETALS: Array<{
+  left: string;
+  top: string;
+  color: string;
+  size: number;
+  delay: string;
+  dx: string;
+  dy: string;
+  rot: string;
+}> = [
+  { left: '47%', top: '46%', color: '#d699aa', size: 12, delay: '180ms', dx: '-90px', dy: '-145px', rot: '-125deg' },
+  { left: '53%', top: '48%', color: '#e2c36b', size: 11, delay: '260ms', dx: '96px', dy: '-130px', rot: '140deg' },
+  { left: '49%', top: '54%', color: '#84a386', size: 10, delay: '320ms', dx: '-70px', dy: '95px', rot: '-80deg' },
+  { left: '51%', top: '52%', color: '#d699aa', size: 13, delay: '400ms', dx: '82px', dy: '-165px', rot: '165deg' },
+  { left: '46%', top: '58%', color: '#e2c36b', size: 10, delay: '470ms', dx: '-115px', dy: '-85px', rot: '-140deg' },
+  { left: '54%', top: '42%', color: '#7896b3', size: 10, delay: '520ms', dx: '110px', dy: '-90px', rot: '115deg' },
+  { left: '48%', top: '39%', color: '#8aa88c', size: 11, delay: '600ms', dx: '-58px', dy: '-170px', rot: '-95deg' },
+  { left: '52%', top: '60%', color: '#cfa0ae', size: 11, delay: '660ms', dx: '66px', dy: '80px', rot: '90deg' },
+];
 
 function DoorHalfArtwork({
   side,
@@ -52,28 +55,19 @@ function DoorHalfArtwork({
   return (
     <div
       aria-hidden="true"
-      className={`relative w-full h-full overflow-hidden transition-all duration-500 ${
+      className={`relative w-full h-full overflow-hidden bg-[#f8f5ef] ${
         isOpening
           ? isLeft
-            ? 'border-r border-[#b5975a]/55 shadow-[14px_0_38px_-10px_rgba(48,30,34,0.38)]'
-            : 'border-l border-[#b5975a]/55 shadow-[-14px_0_38px_-10px_rgba(48,30,34,0.38)]'
+            ? 'border-r border-[#bfa568]/75 shadow-[18px_0_46px_-10px_rgba(78,62,48,0.34)]'
+            : 'border-l border-[#bfa568]/75 shadow-[-18px_0_46px_-10px_rgba(78,62,48,0.34)]'
           : isLeft
-            ? 'border-r border-[#b5975a]/22'
-            : 'border-l border-[#b5975a]/22'
+            ? 'border-r border-[#bfa568]/24'
+            : 'border-l border-[#bfa568]/24'
       }`}
     >
-      {/* Seamless dusty-blush diamond trellis gatefold cardstock filling half the viewport */}
-      <img
-        src={jharokhaDoorUrl}
-        alt=""
-        referrerPolicy="no-referrer"
-        draggable={false}
-        className="absolute inset-0 w-full h-full object-cover select-none"
-      />
-
-      {/* Centered 3:4 lotus jharokha window split seamlessly down the exact 50vw center seam */}
+      {/* Centered 3:4 blush-lotus, sage-palm & ivory marble pavilion arch on clean warm ivory doors */}
       <div
-        className={`absolute top-1/2 -translate-y-1/2 overflow-hidden ${
+        className={`absolute top-1/2 -translate-y-1/2 overflow-hidden bg-[#f8f5ef] ${
           isLeft ? 'right-0' : 'left-0'
         }`}
         style={{
@@ -82,10 +76,12 @@ function DoorHalfArtwork({
         }}
       >
         <img
-          src={jharokhaLotusCoverUrl}
+          src={patrikaCoverArchUrl}
           alt=""
           referrerPolicy="no-referrer"
           draggable={false}
+          loading="eager"
+          decoding="sync"
           className="absolute top-0 h-full max-w-none object-cover select-none"
           style={{
             width: 'var(--arch-w)',
@@ -94,7 +90,7 @@ function DoorHalfArtwork({
           }}
         />
 
-        {/* Soft seamless ivory veil blooming from the center for crisp text legibility */}
+        {/* Stronger, smoothly feathered portrait oval ivory veil covering all text while framing leaves & chhatris */}
         <div
           className="absolute top-0 h-full pointer-events-none"
           style={{
@@ -102,35 +98,62 @@ function DoorHalfArtwork({
             left: isLeft ? '0' : 'auto',
             right: isLeft ? 'auto' : '0',
             background:
-              'radial-gradient(ellipse 70% 58% at 50% 51%, rgba(252,250,246,0.96) 0%, rgba(252,250,246,0.88) 52%, rgba(252,250,246,0.28) 80%, rgba(252,250,246,0) 100%)',
+              'radial-gradient(ellipse 58% 60% at 50% 55%, rgba(252,250,245,0.92) 0%, rgba(252,250,245,0.88) 40%, rgba(252,250,245,0.76) 60%, rgba(252,250,245,0.44) 78%, rgba(252,250,245,0.14) 90%, rgba(252,250,245,0) 100%)',
           }}
         />
 
-        {/* Fine antique-gold outer frame hairline around the arch window */}
+        {/* Fine antique champagne-gold outer frame hairline around the arch window */}
         <div
-          className={`absolute inset-0 border-y border-[var(--border-gold)]/70 ${
+          className={`absolute inset-0 border-y border-[#bfa568]/65 ${
             isLeft ? 'border-l' : 'border-r'
           }`}
         />
       </div>
 
-      {/* Subtle golden sheen sweeping across each door as it swings open */}
+      {/* Physical 3D door-edge thickness bevel visible as the door swings open */}
+      <div
+        className={`pointer-events-none absolute top-0 h-full w-2 ${
+          isLeft ? 'right-0' : 'left-0'
+        }`}
+        style={{
+          background: isLeft
+            ? 'linear-gradient(to left, #b8984c 0%, #e4cf98 55%, #f5e9c8 100%)'
+            : 'linear-gradient(to right, #b8984c 0%, #e4cf98 55%, #f5e9c8 100%)',
+          opacity: isOpening ? 0.92 : 0,
+          transition: 'opacity 320ms ease-out',
+        }}
+      />
+
+      {/* Delicate antique brass ring handles appearing along the door seam when opening */}
+      <div
+        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${
+          isLeft ? 'right-3' : 'left-3'
+        } w-2.5 h-6 rounded-full border border-[#c2a762]/80 bg-gradient-to-b from-[#f0dfa8] to-[#b8954a] shadow-sm transition-opacity duration-300`}
+        style={{ opacity: isOpening ? 0.92 : 0 }}
+      />
+
+      {/* Directional shading darkening each door face as it swings away from light */}
+      {isOpening && (
+        <div
+          className="animate-door-shade pointer-events-none absolute inset-0"
+          style={{
+            background: isLeft
+              ? 'linear-gradient(to right, rgba(72,54,56,0.38) 0%, rgba(72,54,56,0.08) 65%, transparent 100%)'
+              : 'linear-gradient(to left, rgba(72,54,56,0.38) 0%, rgba(72,54,56,0.08) 65%, transparent 100%)',
+          }}
+        />
+      )}
+
+      {/* Subtle golden sheen sweeping across each door panel as it turns */}
       {isOpening && (
         <div
           className="animate-door-sheen pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(105deg, transparent 25%, rgba(246,227,172,0.5) 50%, transparent 75%)',
+              'linear-gradient(105deg, transparent 24%, rgba(255,246,216,0.58) 50%, transparent 76%)',
           }}
         />
       )}
-
-      {/* Delicate outer edge hairline framing the gatefold screen */}
-      <div
-        className={`pointer-events-none absolute inset-y-3 sm:inset-y-4 ${
-          isLeft ? 'left-3 sm:left-4 right-0 border-y border-l' : 'right-3 sm:right-4 left-0 border-y border-r'
-        } border-[var(--border-gold)]/35`}
-      />
     </div>
   );
 }
@@ -167,7 +190,7 @@ export function GatefoldIntro({
     }
     const timer = window.setTimeout(() => {
       onOpenComplete();
-    }, 2050);
+    }, 2400);
     return () => window.clearTimeout(timer);
   }, [isOpening, onOpenComplete]);
 
@@ -179,50 +202,96 @@ export function GatefoldIntro({
   return (
     <div
       className="fixed inset-0 z-30 overflow-hidden"
-      style={{ perspective: '2200px' }}
+      style={{ perspective: '1400px' }}
     >
-      {/* Subtle golden radiance blooming through the opening seam */}
+      {/* Receding soft shadows, sunlit glow & drifting petals behind the parting palace doors */}
       {isOpening && (
-        <div
-          aria-hidden="true"
-          className="animate-door-glow pointer-events-none fixed inset-0 z-10"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 50%, rgba(247,228,176,0.75) 0%, rgba(247,228,176,0) 64%)',
-          }}
-        />
+        <>
+          <div
+            aria-hidden="true"
+            className="animate-edge-shadow-left pointer-events-none fixed inset-y-0 left-0 w-1/2 z-10"
+            style={{
+              background:
+                'linear-gradient(to left, rgba(72,54,56,0.3) 0%, rgba(72,54,56,0.06) 55%, transparent 100%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="animate-edge-shadow-right pointer-events-none fixed inset-y-0 right-0 w-1/2 z-10"
+            style={{
+              background:
+                'linear-gradient(to right, rgba(72,54,56,0.3) 0%, rgba(72,54,56,0.06) 55%, transparent 100%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="animate-door-glow pointer-events-none fixed inset-0 z-10"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 50%, rgba(255,244,214,0.86) 0%, rgba(226,204,210,0.4) 38%, rgba(255,244,214,0) 70%)',
+            }}
+          />
+          {/* Drifting blush, sage, bluebell & gold petals floating out as the doors part */}
+          <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
+            {DOORWAY_PETALS.map((p, idx) => (
+              <svg
+                key={idx}
+                viewBox="0 0 18 14"
+                className="animate-door-petal absolute"
+                style={
+                  {
+                    left: p.left,
+                    top: p.top,
+                    width: `${p.size}px`,
+                    height: `${p.size}px`,
+                    animationDelay: p.delay,
+                    '--drift-x': p.dx,
+                    '--drift-y': p.dy,
+                    '--drift-rot': p.rot,
+                  } as CSSProperties
+                }
+              >
+                <path
+                  d="M2 7 C5 1, 14 1, 16 7 C14 13, 5 13, 2 7Z"
+                  fill={p.color}
+                  opacity="0.92"
+                />
+              </svg>
+            ))}
+          </div>
+        </>
       )}
 
-      {/* Left half of the screen — swings open outward in 3D */}
+      {/* Left physical palace door — swings slowly outward over 2.2s */}
       <div
         className="royal-door-left fixed top-0 left-0 w-1/2 h-full z-20"
         style={{
-          transform: isOpening ? 'rotateY(-108deg)' : 'rotateY(0deg)',
+          transform: isOpening ? 'rotateY(-106deg)' : 'rotateY(0deg)',
           pointerEvents: 'none',
         }}
       >
         <DoorHalfArtwork side="left" isOpening={isOpening} />
       </div>
 
-      {/* Right half of the screen — swings open outward in 3D */}
+      {/* Right physical palace door — swings slowly outward over 2.2s */}
       <div
         className="royal-door-right fixed top-0 right-0 w-1/2 h-full z-20"
         style={{
-          transform: isOpening ? 'rotateY(108deg)' : 'rotateY(0deg)',
+          transform: isOpening ? 'rotateY(106deg)' : 'rotateY(0deg)',
           pointerEvents: 'none',
         }}
       >
         <DoorHalfArtwork side="right" isOpening={isOpening} />
       </div>
 
-      {/* Interactive content locked to the EXACT same --arch-w / --arch-h box as the doors */}
+      {/* Interactive content locked to the exact same --arch-w / --arch-h box as the doors */}
       <main
         className={`relative z-30 w-full h-full flex items-center justify-center transition-opacity duration-300 ${
           isOpening ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       >
         <div
-          className="flex flex-col items-center justify-center text-center px-[9%] pt-[20%] pb-[9%]"
+          className="relative flex flex-col items-center justify-center text-center px-[11%] pt-[20%] pb-[10%]"
           style={{
             width: 'var(--arch-w)',
             height: 'var(--arch-h)',
@@ -230,64 +299,79 @@ export function GatefoldIntro({
         >
           {mode === 'neutral' && (
             <div className="flex flex-col items-center">
-              <BrandMonogram className="mb-4" sizeClass="w-28 sm:w-32" />
-              <p className="font-serif-caps text-[10px] tracking-[0.24em] text-[var(--gold-text)] uppercase mb-2.5">
+              <BrandMonogram animate="intro" className="mb-4" sizeClass="w-28 sm:w-32" />
+              <p className="animate-fade-up-delay-1 font-serif-caps text-[10px] tracking-[0.24em] text-[var(--gold-text)] uppercase mb-2.5">
                 Personal Invitation
               </p>
-              <p className="text-sm text-[var(--muted)] leading-relaxed max-w-[230px]">
+              <p className="animate-fade-up-delay-2 text-sm text-[var(--muted)] leading-relaxed max-w-[230px]">
                 Please open the personal invitation link shared with you.
               </p>
             </div>
           )}
 
           {mode === 'lookup' && meta && (
-            <div className="flex flex-col items-center w-full">
-              {/* Transparent RB monogram resting directly on the luminous arch veil */}
+            <div className="relative flex flex-col items-center w-full">
+              {/* Video-inspired botanical monogram choreography:
+                  ghost fade -> calligraphic diagonal ink sweep -> drawing vines & blooming flowers -> fluttering petals -> glides up */}
               <BrandMonogram
-                className="animate-fade-up mb-2 sm:mb-3"
-                sizeClass="w-[88px] sm:w-[116px]"
+                animate="intro"
+                className="mb-2 sm:mb-2.5"
+                sizeClass="w-[88px] sm:w-[112px]"
               />
 
-              {/* Unboxed royal couple typography — zero heavy yellow boxes */}
-              <div className="animate-fade-up-delay-1 flex flex-col items-center leading-none">
-                <h1
-                  className="font-serif-caps font-medium tracking-[0.18em] text-[var(--accent)] uppercase"
-                  style={{ fontSize: 'clamp(1.35rem, 3.8vw, 1.85rem)' }}
+              {/* Unboxed royal couple typography framed by delicate sliding botanical sprigs */}
+              <div className="relative flex items-center justify-center w-full">
+                <CornerBotanicalSprig
+                  side="left"
+                  className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2"
+                />
+                <div
+                  className="animate-fade-up-delay-1 flex flex-col items-center leading-none"
+                  style={{
+                    textShadow: '0 0 18px rgba(252,250,245,0.95), 0 1px 6px rgba(252,250,245,0.9)',
+                  }}
                 >
-                  {meta.primaryName}
-                </h1>
-                <span className="my-1 sm:my-1.5 font-display italic text-[15px] sm:text-[17px] tracking-[0.06em] text-[var(--gold-text)]">
-                  weds
-                </span>
-                <h1
-                  className="font-serif-caps font-medium tracking-[0.18em] text-[var(--accent)] uppercase"
-                  style={{ fontSize: 'clamp(1.35rem, 3.8vw, 1.85rem)' }}
-                >
-                  {meta.partnerName}
-                </h1>
+                  <h1
+                    className="font-serif-caps font-semibold tracking-[0.18em] text-[var(--accent)] uppercase"
+                    style={{ fontSize: 'clamp(1.3rem, 3.6vw, 1.8rem)' }}
+                  >
+                    {meta.primaryName}
+                  </h1>
+                  <span className="my-1 sm:my-1.5 font-display italic text-[15px] sm:text-[17px] tracking-[0.06em] text-[var(--sage)]">
+                    weds
+                  </span>
+                  <h1
+                    className="font-serif-caps font-semibold tracking-[0.18em] text-[var(--accent)] uppercase"
+                    style={{ fontSize: 'clamp(1.3rem, 3.6vw, 1.8rem)' }}
+                  >
+                    {meta.partnerName}
+                  </h1>
+                </div>
+                <CornerBotanicalSprig
+                  side="right"
+                  className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2"
+                />
               </div>
 
-              {/* Shared #TheJuneTheory note flowing directly on the card */}
-              <div className="animate-fade-up-delay-2 mt-4 sm:mt-5 flex flex-col items-center">
-                <span className="font-display italic font-bold gold-emblem-deep text-[16.5px] sm:text-[18px] tracking-[0.03em] leading-none">
+              {/* Shared #TheJuneTheory note with subtle luminous ivory halo for effortless clarity over the soft feathered lotus veil */}
+              <div
+                className="animate-fade-up-delay-2 mt-4 sm:mt-5 flex flex-col items-center"
+                style={{
+                  textShadow: '0 0 16px rgba(252,250,245,0.96), 0 1px 6px rgba(252,250,245,0.9)',
+                }}
+              >
+                <span className="font-display italic font-bold gold-emblem-deep text-[17px] sm:text-[18.5px] tracking-[0.03em] leading-none">
                   #TheJuneTheory
                 </span>
-                <p className="mt-2 font-display italic font-semibold text-[13px] sm:text-[13.5px] leading-[1.42] text-[#2c1f21] max-w-[270px] text-balance">
+                <p className="mt-2 font-display italic font-semibold text-[13px] sm:text-[14px] leading-[1.46] text-[#2c211f] max-w-[264px] text-balance">
                   &ldquo;{JUNE_THEORY_QUOTE}&rdquo;
                 </p>
               </div>
 
-              {/* Clean unboxed wedding dates & city with high-contrast weight */}
-              <p className="animate-fade-up-delay-2 mt-3 sm:mt-3.5 font-serif-caps font-semibold text-[10.5px] sm:text-[11px] tracking-[0.14em] text-[#6d4b12] tabular-nums">
-                {renderDateLabel(meta.dateLabel)}
-                <span className="mx-1.5 text-[#8f7868]">&middot;</span>
-                <span className="text-[#344b20]">{meta.locationLabel}</span>
-              </p>
-
-              {/* Single serene hairline input & burgundy CTA */}
+              {/* Minimal hairline input & dusty mauve-rose CTA */}
               <form
                 onSubmit={handleSubmit}
-                className="animate-fade-up-delay-3 mt-3.5 sm:mt-5 w-full max-w-[225px]"
+                className="animate-fade-up-delay-3 mt-5 sm:mt-6 w-full max-w-[220px]"
                 noValidate
               >
                 <label htmlFor="guest-name-input" className="sr-only">
@@ -303,12 +387,12 @@ export function GatefoldIntro({
                   autoComplete="name"
                   autoCapitalize="words"
                   enterKeyHint="go"
-                  className="w-full min-h-[38px] bg-transparent border-b border-[var(--border-gold)] focus:border-[var(--accent)] text-center text-[14px] sm:text-[15px] text-[var(--foreground)] placeholder:text-[var(--muted)]/80 focus:outline-none transition-colors"
+                  className="w-full min-h-[38px] bg-transparent border-b border-[var(--border-gold)] focus:border-[var(--accent)] text-center text-[14px] sm:text-[15px] text-[var(--foreground)] placeholder:text-[var(--muted)]/85 focus:outline-none transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={query.trim().length < 2}
-                  className="mt-3.5 sm:mt-4 min-h-[40px] inline-flex items-center justify-center gap-2 px-6 py-2 bg-[var(--accent)] text-[#fcfaf6] font-serif-caps text-[10.5px] tracking-[0.2em] uppercase hover:bg-[var(--accent-hover)] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+                  className="mt-3.5 sm:mt-4 min-h-[40px] inline-flex items-center justify-center gap-2 px-6 py-2 bg-[var(--accent)] text-[#fbf8f3] font-serif-caps text-[10.5px] tracking-[0.2em] uppercase hover:bg-[var(--accent-hover)] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>Open Invite</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -327,7 +411,7 @@ export function GatefoldIntro({
           )}
 
           {mode === 'disambiguate' && (
-            <div className="animate-fade-up flex flex-col items-center justify-between w-full max-w-[290px] h-full py-2">
+            <div className="animate-fade-up-fast-1 flex flex-col items-center justify-between w-full max-w-[290px] h-full py-2">
               <div className="flex flex-col items-center">
                 <p className="font-serif-caps text-[9.5px] tracking-[0.24em] text-[var(--gold-text)] uppercase mb-1">
                   Confirm Your Name
@@ -350,7 +434,7 @@ export function GatefoldIntro({
                     key={guest.id}
                     type="button"
                     onClick={() => onSelectCandidate(guest)}
-                    className="w-full min-h-[46px] py-2 px-2 flex items-center justify-between gap-3 border-b border-[var(--border)] text-left group hover:bg-[var(--accent-soft)]/60 transition-colors cursor-pointer"
+                    className="w-full min-h-[46px] py-2 px-2 flex items-center justify-between gap-3 border-b border-[var(--border)] text-left group hover:bg-[var(--accent-soft)]/70 transition-colors cursor-pointer"
                   >
                     <div className="min-w-0">
                       <div className="font-display text-[19px] text-[var(--foreground)] leading-snug">

@@ -1,22 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #efe7e5;
-  --surface: #e6dadc;
-  --card: #fcfaf6;
-  --card-back: #f5eee9;
-  --border: #c9d2bd;
-  --border-gold: #c1a05a;
-  --foreground: #36292b;
-  --muted: #675856;
-  --accent: #8e1f3e;
-  --accent-hover: #701630;
-  --accent-soft: #f5e6ea;
-  --gold-text: #866728;
-  --gold-display: #b8913a;
-  --sage: #4c6233;
-  --danger: #8e2d2c;
-  --danger-soft: #f8e8e6;
+  /* Warm ivory-beige cotton canvas with soft blush lotus, muted sage & antique gold accents */
+  --background: #f8f5ef;
+  --surface: #f1ece3;
+  --card: #fcfaf5;
+  --card-back: #f3eee5;
+  --border: #e1d8cb;
+  --border-gold: #bfa568;
+  /* Crisp high-contrast inks for effortless legibility on warm ivory paper */
+  --foreground: #2e2421;
+  --muted: #554842;
+  --accent: #7f4054;
+  --accent-hover: #652e40;
+  --accent-soft: #f3e9ec;
+  --gold-text: #725216;
+  --gold-display: #b39552;
+  --sage: #445c46;
+  --sage-soft: #e7eee8;
+  --danger: #8f2a39;
+  --danger-soft: #f9ebee;
   --font-serif-caps: "Cinzel", "Cormorant Garamond", Georgia, serif;
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -59,51 +62,294 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Serene matte warm-blush cotton backdrop matching the jharokha invite */
+/* Clean warm ivory-beige matte backdrop */
 .jharokha-ambient {
   background:
-    radial-gradient(ellipse 68% 60% at 50% 42%, rgba(255, 251, 246, 0.85) 0%, rgba(239, 231, 229, 0) 75%),
-    radial-gradient(circle at 12% 18%, rgba(201, 210, 189, 0.35) 0%, rgba(239, 231, 229, 0) 48%),
-    radial-gradient(circle at 88% 82%, rgba(214, 182, 189, 0.32) 0%, rgba(239, 231, 229, 0) 46%),
-    linear-gradient(160deg, #f3edea 0%, #eae0de 52%, #e9e2de 100%);
+    radial-gradient(ellipse 76% 66% at 50% 44%, #fcfaf5 0%, rgba(248, 245, 239, 0) 76%),
+    linear-gradient(160deg, #faf7f2 0%, #f5f0e7 55%, #f1ece2 100%);
 }
 
-/* Luxury Rajasthani jharokha card elevation */
+/* Luxury patrika leaf elevation */
 .patrika-leaf {
   background-color: var(--card);
   box-shadow:
-    inset 14px 0 28px -22px rgba(62, 42, 45, 0.16),
-    0 24px 52px -24px rgba(58, 38, 42, 0.3),
-    0 6px 18px -8px rgba(58, 38, 42, 0.14);
+    inset 12px 0 24px -20px rgba(82, 62, 64, 0.14),
+    0 24px 52px -24px rgba(88, 66, 68, 0.24),
+    0 6px 18px -8px rgba(88, 66, 68, 0.12);
 }
 
 .patrika-leaf-back {
   background-color: var(--card-back);
-  border: 1px solid rgba(193, 160, 90, 0.55);
-  box-shadow: inset -18px 0 30px -22px rgba(62, 42, 45, 0.22);
+  border: 1px solid rgba(194, 167, 98, 0.55);
+  box-shadow: inset -16px 0 28px -20px rgba(82, 62, 64, 0.16);
 }
 
-/* Metallic antique-gold foil text treatment */
+/* Antique muted champagne-gold foil text treatment */
 .gold-emblem-text {
-  background: linear-gradient(145deg, #c9a24b 0%, #9b7325 48%, #d7b767 78%, #8a6420 100%);
+  background: linear-gradient(145deg, #c2a04f 0%, #8f6b20 48%, #d4ba72 78%, #85621e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Deeper antique bronze-gold for crisp legibility on bright ivory */
+/* Deep bronze-gold for crisp legibility on bright ivory */
 .gold-emblem-deep {
-  background: linear-gradient(145deg, #7d5612 0%, #5e3e0a 50%, #94691b 100%);
+  background: linear-gradient(145deg, #69480d 0%, #4f3407 50%, #815915 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Gentle entrance & royal jharokha door reveal animations */
+/* =====================================================================
+   Video-Inspired Botanical Monogram Choreography (from screen recording):
+   1. Enlarged translucent ghost breathes in centered
+   2. Rich calligraphic ink sweeps diagonally across from bottom-left -> top-right
+   3. Sage vine sprigs draw themselves around R & B strokes
+   4. Miniature blossoms unfurl & petals gently flutter upward/outward
+   5. Completed monogram glides up and shrinks into resting header spot
+   6. Corner botanical accents slide gently inward as text reveals below
+   ===================================================================== */
+@keyframes logoStageMove {
+  0% {
+    transform: translate3d(0, 62px, 0) scale(1.42);
+  }
+  58% {
+    transform: translate3d(0, 62px, 0) scale(1.44);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes logoGhostFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  16% {
+    opacity: 0.34;
+    transform: scale(1);
+  }
+  54% {
+    opacity: 0.24;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes logoInkSweep {
+  0% {
+    clip-path: polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%);
+    opacity: 0.25;
+  }
+  12% {
+    clip-path: polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%);
+    opacity: 1;
+  }
+  30% {
+    clip-path: polygon(0% 100%, 0% 15%, 85% 100%, 0% 100%);
+    opacity: 1;
+  }
+  44% {
+    clip-path: polygon(0% 100%, 0% 0%, 100% 55%, 100% 100%);
+    opacity: 1;
+  }
+  56% {
+    clip-path: polygon(0% 100%, 0% 0%, 100% 0%, 100% 100%);
+    opacity: 1;
+  }
+  100% {
+    clip-path: polygon(0% 100%, 0% 0%, 100% 0%, 100% 100%);
+    opacity: 1;
+  }
+}
+
+@keyframes logoSheenSweep {
+  0%,
+  36% {
+    opacity: 0;
+    transform: translate3d(-115%, 0, 0) skewX(-18deg);
+  }
+  52% {
+    opacity: 0.7;
+  }
+  68% {
+    opacity: 0;
+    transform: translate3d(135%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(135%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes vineDraw {
+  0%,
+  24% {
+    stroke-dashoffset: 180;
+    opacity: 0;
+  }
+  32% {
+    opacity: 0.92;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  84% {
+    stroke-dashoffset: 0;
+    opacity: 0.7;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes bloomPop {
+  0%,
+  34% {
+    opacity: 0;
+    transform: scale(0) rotate(-18deg);
+  }
+  48% {
+    opacity: 1;
+    transform: scale(1.16) rotate(4deg);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(0.98) rotate(0deg);
+  }
+  82% {
+    opacity: 0.85;
+    transform: scale(0.94) rotate(4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.75) rotate(8deg);
+  }
+}
+
+@keyframes petalFlutterA {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translate3d(-12px, -10px, 0) scale(1) rotate(-24deg);
+  }
+  78% {
+    opacity: 0.7;
+    transform: translate3d(-26px, -28px, 0) scale(0.92) rotate(-52deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-38px, -44px, 0) scale(0.55) rotate(-78deg);
+  }
+}
+
+@keyframes petalFlutterB {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  54% {
+    opacity: 0.92;
+    transform: translate3d(14px, -12px, 0) scale(1.05) rotate(22deg);
+  }
+  82% {
+    opacity: 0.65;
+    transform: translate3d(28px, -30px, 0) scale(0.88) rotate(56deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(40px, -46px, 0) scale(0.5) rotate(84deg);
+  }
+}
+
+@keyframes petalFlutterC {
+  0%,
+  44% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.35) rotate(10deg);
+  }
+  58% {
+    opacity: 0.88;
+    transform: translate3d(-6px, -16px, 0) scale(0.96) rotate(-18deg);
+  }
+  88% {
+    opacity: 0.45;
+    transform: translate3d(-14px, -36px, 0) scale(0.75) rotate(-42deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-18px, -50px, 0) scale(0.4) rotate(-60deg);
+  }
+}
+
+@keyframes logoGentleBloom {
+  0% {
+    clip-path: polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%);
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    clip-path: polygon(0% 100%, 0% 0%, 100% 60%, 100% 100%);
+    opacity: 0.92;
+  }
+  100% {
+    clip-path: polygon(0% 100%, 0% 0%, 100% 0%, 100% 100%);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bloomPopSoft {
+  0% {
+    opacity: 0;
+    transform: scale(0.25) rotate(-20deg);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.1) rotate(5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8) translate3d(0, -14px, 0) rotate(18deg);
+  }
+}
+
+@keyframes sprigSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, 8px, 0) scale(0.88) rotate(-8deg);
+  }
+  100% {
+    opacity: 0.88;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes sprigSlideRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(24px, 8px, 0) scale(0.88) rotate(8deg);
+  }
+  100% {
+    opacity: 0.88;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+/* Soft staggered arrival for entry text right as the monogram glides up */
 @keyframes inviteFadeUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -115,7 +361,7 @@
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.55;
+    opacity: 0.58;
   }
   50% {
     transform: translate3d(-4px, -4px, 0) scale(1.06);
@@ -126,7 +372,7 @@
 @keyframes cueTextDrift {
   0%,
   100% {
-    opacity: 0.65;
+    opacity: 0.68;
     transform: translate3d(0, 0, 0);
   }
   50% {
@@ -135,25 +381,79 @@
   }
 }
 
-@keyframes softGlowFade {
+/* Door opening celebratory drifting petals */
+@keyframes doorwayPetalDrift {
   0% {
     opacity: 0;
-    transform: scale(0.92);
+    transform: translate3d(0, 18px, 0) scale(0.55) rotate(0deg);
   }
-  28% {
+  20% {
+    opacity: 0.9;
+  }
+  80% {
     opacity: 0.72;
-    transform: scale(1.04);
   }
   100% {
     opacity: 0;
-    transform: scale(1.18);
+    transform: translate3d(var(--drift-x, 40px), var(--drift-y, -130px), 0)
+      scale(1.1) rotate(var(--drift-rot, 120deg));
+  }
+}
+
+/* Proper slow ~2.2s physical palace double-door reveal */
+@keyframes doorSunburst {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  28% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.26);
+  }
+}
+
+@keyframes doorShadowShade {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0.46;
+  }
+}
+
+@keyframes doorEdgeShadowLeft {
+  0% {
+    opacity: 0.36;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-110%, 0, 0);
+  }
+}
+
+@keyframes doorEdgeShadowRight {
+  0% {
+    opacity: 0.36;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(110%, 0, 0);
   }
 }
 
 @keyframes inviteEmerge {
   0% {
-    opacity: 0.85;
-    transform: scale(0.93);
+    opacity: 0.8;
+    transform: scale(0.92);
   }
   100% {
     opacity: 1;
@@ -164,31 +464,115 @@
 @keyframes doorLightSheen {
   0% {
     opacity: 0;
-    transform: translate3d(-100%, 0, 0);
+    transform: translate3d(-120%, 0, 0);
   }
-  35% {
-    opacity: 0.55;
+  42% {
+    opacity: 0.52;
   }
   100% {
     opacity: 0;
-    transform: translate3d(120%, 0, 0);
+    transform: translate3d(140%, 0, 0);
   }
 }
 
+.animate-logo-stage {
+  animation: logoStageMove 2650ms cubic-bezier(0.22, 0.82, 0.24, 1) both;
+}
+
+.animate-logo-ghost {
+  animation: logoGhostFade 2500ms ease-out both;
+}
+
+.animate-logo-fill {
+  animation: logoInkSweep 2400ms cubic-bezier(0.28, 0.08, 0.22, 1) both;
+}
+
+.animate-logo-sheen {
+  animation: logoSheenSweep 2500ms ease-in-out both;
+}
+
+.animate-vine-draw {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: vineDraw 2500ms cubic-bezier(0.32, 0.08, 0.25, 1) both;
+}
+
+.animate-bloom-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloomPop 2550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bloom-pop-d1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloomPop 2550ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.animate-bloom-pop-d2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloomPop 2550ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.animate-petal-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: petalFlutterA 2650ms ease-out both;
+}
+
+.animate-petal-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: petalFlutterB 2650ms ease-out 110ms both;
+}
+
+.animate-petal-c {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: petalFlutterC 2650ms ease-out 190ms both;
+}
+
+.animate-logo-gentle {
+  animation: logoGentleBloom 1100ms cubic-bezier(0.22, 0.82, 0.24, 1) 500ms both;
+}
+
+.animate-bloom-soft {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloomPopSoft 1800ms ease-out 850ms both;
+}
+
+.animate-sprig-left {
+  animation: sprigSlideLeft 900ms cubic-bezier(0.16, 1, 0.3, 1) 1720ms both;
+}
+
+.animate-sprig-right {
+  animation: sprigSlideRight 900ms cubic-bezier(0.16, 1, 0.3, 1) 1720ms both;
+}
+
 .animate-fade-up {
-  animation: inviteFadeUp 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: inviteFadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-fade-up-delay-1 {
-  animation: inviteFadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  animation: inviteFadeUp 680ms cubic-bezier(0.16, 1, 0.3, 1) 1680ms both;
 }
 
 .animate-fade-up-delay-2 {
-  animation: inviteFadeUp 640ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+  animation: inviteFadeUp 680ms cubic-bezier(0.16, 1, 0.3, 1) 1840ms both;
 }
 
 .animate-fade-up-delay-3 {
-  animation: inviteFadeUp 660ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+  animation: inviteFadeUp 680ms cubic-bezier(0.16, 1, 0.3, 1) 2000ms both;
+}
+
+.animate-fade-up-fast-1 {
+  animation: inviteFadeUp 580ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+.animate-fade-up-fast-2 {
+  animation: inviteFadeUp 580ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
 }
 
 .animate-corner-hint {
@@ -199,24 +583,38 @@
   animation: cueTextDrift 2.6s ease-in-out infinite;
 }
 
+.animate-door-petal {
+  animation: doorwayPetalDrift 2200ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
 .animate-door-glow {
-  animation: softGlowFade 1850ms cubic-bezier(0.22, 0.65, 0.25, 1) forwards;
+  animation: doorSunburst 2200ms cubic-bezier(0.22, 0.65, 0.25, 1) forwards;
+}
+
+.animate-door-shade {
+  animation: doorShadowShade 2200ms cubic-bezier(0.32, 0.04, 0.14, 1) forwards;
+}
+
+.animate-edge-shadow-left {
+  animation: doorEdgeShadowLeft 2150ms cubic-bezier(0.32, 0.04, 0.14, 1) forwards;
+}
+
+.animate-edge-shadow-right {
+  animation: doorEdgeShadowRight 2150ms cubic-bezier(0.32, 0.04, 0.14, 1) forwards;
 }
 
 .animate-invite-emerge {
-  animation: inviteEmerge 1950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: inviteEmerge 2300ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
 }
 
 .animate-door-sheen {
-  animation: doorLightSheen 1350ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 120ms both;
+  animation: doorLightSheen 1850ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 180ms both;
 }
 
 .royal-door-left,
 .royal-door-right {
-  transition:
-    transform 1900ms cubic-bezier(0.28, 0.08, 0.14, 1),
-    filter 1900ms ease-out;
-  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transition: transform 2200ms cubic-bezier(0.32, 0.04, 0.14, 1) 160ms;
   will-change: transform;
 }
 
@@ -229,13 +627,34 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-logo-stage,
+  .animate-logo-ghost,
+  .animate-logo-fill,
+  .animate-logo-sheen,
+  .animate-vine-draw,
+  .animate-bloom-pop,
+  .animate-bloom-pop-d1,
+  .animate-bloom-pop-d2,
+  .animate-petal-a,
+  .animate-petal-b,
+  .animate-petal-c,
+  .animate-logo-gentle,
+  .animate-bloom-soft,
+  .animate-sprig-left,
+  .animate-sprig-right,
   .animate-fade-up,
   .animate-fade-up-delay-1,
   .animate-fade-up-delay-2,
   .animate-fade-up-delay-3,
+  .animate-fade-up-fast-1,
+  .animate-fade-up-fast-2,
   .animate-corner-hint,
   .animate-cue-drift,
+  .animate-door-petal,
   .animate-door-glow,
+  .animate-door-shade,
+  .animate-edge-shadow-left,
+  .animate-edge-shadow-right,
   .animate-invite-emerge,
   .animate-door-sheen {
     animation: none !important;
