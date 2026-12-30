@@ -24,8 +24,8 @@
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   /* Responsive card dimensions tuned for modern tall smartphones, tablets, and desktop */
-  --cover-w: min(94vw, calc(88dvh * 0.6667), 440px);
-  --cover-h: calc(var(--cover-w) * 1.5);
+  --cover-w: min(94vw, calc(88dvh * 0.75), 480px);
+  --cover-h: calc(var(--cover-w) * 4 / 3);
   --arch-w: min(94vw, calc(84dvh * 0.75), 480px);
   --arch-h: calc(var(--arch-w) * 4 / 3);
 }
@@ -40,7 +40,7 @@
 
 @supports not (height: 1dvh) {
   :root {
-    --cover-w: min(94vw, calc(88svh * 0.6667), 440px);
+    --cover-w: min(94vw, calc(88svh * 0.75), 480px);
     --arch-w: min(94vw, calc(84svh * 0.75), 480px);
   }
 }

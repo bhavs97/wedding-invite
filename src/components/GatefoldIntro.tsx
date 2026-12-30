@@ -65,7 +65,7 @@ function DoorHalfArtwork({
             : 'border-l border-[#bfa568]/24'
       }`}
     >
-      {/* Centered 2:3 baby-pink lotus, slim coconut palm frond & ivory marble chhatri arch on clean warm ivory doors */}
+      {/* Centered 3:4 baby-pink lotus, airy coconut palm frond & ivory marble chhatri arch on clean warm ivory doors */}
       <div
         className={`absolute top-1/2 -translate-y-1/2 overflow-hidden bg-[#f8f5ef] ${
           isLeft ? 'right-0' : 'left-0'
