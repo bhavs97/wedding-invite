@@ -5,7 +5,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { ArrowLeft, ChevronRight, MapPin } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import type { CoupleMeta, GuestRecord, WeddingEvent } from '../types/invite';
 import {
   ALL_INNER_FRAME_URLS,
@@ -34,9 +34,13 @@ interface TurnState {
   dir: 'forward' | 'backward';
   angle: number;
   animating: boolean;
+  durationMs?: number;
 }
 
-const FLIP_DURATION_MS = 560;
+const FLIP_DURATION_MS = 680;
+const DRAG_WIDTH_FACTOR = 0.92;
+const DRAG_EASING = 'cubic-bezier(0.25, 0.55, 0.35, 1)';
+const TAP_EASING = 'cubic-bezier(0.25, 0.65, 0.35, 1)';
 
 export function InviteDeck({
   meta,
@@ -60,20 +64,52 @@ export function InviteDeck({
   const [turn, setTurn] = useState<TurnState | null>(null);
 
   const bookRef = useRef<HTMLDivElement>(null);
+  const turningLeafRef = useRef<HTMLDivElement>(null);
+  const underShadowRef = useRef<HTMLDivElement>(null);
+  const frontSheenRef = useRef<HTMLDivElement>(null);
   const isSettlingRef = useRef(false);
+  const pendingDeltaRef = useRef<number | null>(null);
   const settleTimerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
+  const dragRafRef = useRef<number | null>(null);
   const dragRef = useRef<{
     active: boolean;
     pointerId: number;
     startX: number;
     startY: number;
-    lastX: number;
-    lastTime: number;
+    samples: Array<{ x: number; t: number }>;
     dir: 'forward' | 'backward' | null;
     width: number;
     moved: boolean;
+    mounted: boolean;
+    lastAngle: number;
+    pendingAngle: number;
   } | null>(null);
+
+  const applyLeafVisuals = useCallback(
+    (angle: number, dir: 'forward' | 'backward', transition = 'none') => {
+      const clamped = Math.max(-180, Math.min(0, angle));
+      const progress = Math.abs(clamped) / 180;
+      const leaf = turningLeafRef.current;
+      if (leaf) {
+        leaf.style.transition = transition;
+        leaf.style.transform = `rotateY(${clamped}deg)`;
+      }
+      const under = underShadowRef.current;
+      if (under) {
+        under.style.transition = transition === 'none' ? 'none' : transition.replace('transform', 'opacity');
+        under.style.opacity = String(
+          dir === 'forward' ? (1 - progress) * 0.85 : progress * 0.85
+        );
+      }
+      const sheen = frontSheenRef.current;
+      if (sheen) {
+        sheen.style.transition = transition === 'none' ? 'none' : transition.replace('transform', 'opacity');
+        sheen.style.opacity = String(Math.sin(progress * Math.PI) * 0.65);
+      }
+    },
+    []
+  );
 
   // Eagerly decode all stationery frames into GPU memory right on mount so flips never glitch or delay
   useEffect(() => {
@@ -103,6 +139,10 @@ export function InviteDeck({
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
+    if (dragRafRef.current !== null) {
+      cancelAnimationFrame(dragRafRef.current);
+      dragRafRef.current = null;
+    }
   }, []);
 
   useEffect(() => {
@@ -112,6 +152,7 @@ export function InviteDeck({
   const finishTurn = useCallback(
     (targetDelta: number) => {
       clearPendingTimers();
+      pendingDeltaRef.current = null;
       if (targetDelta !== 0) {
         setPageIndex((p) => Math.max(0, Math.min(totalPages - 1, p + targetDelta)));
       }
@@ -122,7 +163,12 @@ export function InviteDeck({
   );
 
   const commitTurn = useCallback(
-    (dir: 'forward' | 'backward', fromDrag = false) => {
+    (
+      dir: 'forward' | 'backward',
+      fromDrag = false,
+      currentAngle?: number,
+      releaseDegPerMs?: number
+    ) => {
       if (locked || isSettlingRef.current) return;
       if (dir === 'forward' && pageIndex >= totalPages - 1) return;
       if (dir === 'backward' && pageIndex <= 0) return;
@@ -133,48 +179,66 @@ export function InviteDeck({
 
       const targetAngle = dir === 'forward' ? -180 : 0;
       const targetDelta = dir === 'forward' ? 1 : -1;
+      pendingDeltaRef.current = targetDelta;
 
-      if (fromDrag) {
-        setTurn((prev) =>
-          prev ? { ...prev, angle: targetAngle, animating: true } : null
-        );
+      let durationMs = FLIP_DURATION_MS;
+      if (fromDrag && currentAngle !== undefined) {
+        const remainingDeg = Math.abs(targetAngle - currentAngle);
+        const calmDuration = Math.max(360, (remainingDeg / 180) * 760);
+        if (releaseDegPerMs && releaseDegPerMs > 0.14) {
+          const momentumDuration = (remainingDeg / releaseDegPerMs) * 1.15;
+          durationMs = Math.round(Math.max(260, Math.min(820, Math.min(momentumDuration, calmDuration))));
+        } else {
+          durationMs = Math.round(Math.max(340, Math.min(820, calmDuration)));
+        }
+      }
+
+      if (fromDrag && currentAngle !== undefined) {
+        applyLeafVisuals(currentAngle, dir, 'none');
+        // Commit starting angle before enabling transition so browser never skips the animation
+        void turningLeafRef.current?.getBoundingClientRect();
+        applyLeafVisuals(targetAngle, dir, `transform ${durationMs}ms ${DRAG_EASING}`);
       } else {
         const startAngle = dir === 'forward' ? 0 : -180;
         setTurn({ dir, angle: startAngle, animating: false });
         rafRef.current = requestAnimationFrame(() => {
           rafRef.current = requestAnimationFrame(() => {
-            setTurn((prev) =>
-              prev && prev.dir === dir
-                ? { ...prev, angle: targetAngle, animating: true }
-                : prev
-            );
+            applyLeafVisuals(startAngle, dir, 'none');
+            void turningLeafRef.current?.getBoundingClientRect();
+            applyLeafVisuals(targetAngle, dir, `transform ${durationMs}ms ${TAP_EASING}`);
           });
         });
       }
 
       settleTimerRef.current = window.setTimeout(() => {
         finishTurn(targetDelta);
-      }, FLIP_DURATION_MS + 80);
+      }, durationMs + 90);
     },
-    [locked, pageIndex, totalPages, clearPendingTimers, finishTurn]
+    [locked, pageIndex, totalPages, clearPendingTimers, finishTurn, applyLeafVisuals]
   );
 
-  const cancelTurn = useCallback(() => {
-    clearPendingTimers();
-    isSettlingRef.current = true;
-    setTurn((prev) =>
-      prev
-        ? {
-            ...prev,
-            angle: prev.dir === 'forward' ? 0 : -180,
-            animating: true,
-          }
-        : null
-    );
-    settleTimerRef.current = window.setTimeout(() => {
-      finishTurn(0);
-    }, Math.round(FLIP_DURATION_MS * 0.85));
-  }, [clearPendingTimers, finishTurn]);
+  const cancelTurn = useCallback(
+    (dir: 'forward' | 'backward', currentAngle?: number) => {
+      clearPendingTimers();
+      isSettlingRef.current = true;
+      pendingDeltaRef.current = 0;
+      const targetAngle = dir === 'forward' ? 0 : -180;
+      const remainingDeg =
+        currentAngle !== undefined ? Math.abs(targetAngle - currentAngle) : 120;
+      const durationMs = Math.round(Math.max(220, Math.min(540, (remainingDeg / 180) * 520)));
+
+      if (currentAngle !== undefined) {
+        applyLeafVisuals(currentAngle, dir, 'none');
+        void turningLeafRef.current?.getBoundingClientRect();
+      }
+      applyLeafVisuals(targetAngle, dir, `transform ${durationMs}ms ${DRAG_EASING}`);
+
+      settleTimerRef.current = window.setTimeout(() => {
+        finishTurn(0);
+      }, durationMs + 90);
+    },
+    [clearPendingTimers, finishTurn, applyLeafVisuals]
+  );
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -192,23 +256,31 @@ export function InviteDeck({
   }, [commitTurn, locked]);
 
   const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (locked || isSettlingRef.current || e.button !== 0) return;
+    if (locked || isSettlingRef.current) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     if ((e.target as HTMLElement).closest('a, button')) return;
     const rect = bookRef.current?.getBoundingClientRect();
     if (!rect) return;
 
+    const now = performance.now();
     dragRef.current = {
       active: true,
       pointerId: e.pointerId,
       startX: e.clientX,
       startY: e.clientY,
-      lastX: e.clientX,
-      lastTime: performance.now(),
+      samples: [{ x: e.clientX, t: now }],
       dir: null,
       width: rect.width,
       moved: false,
+      mounted: false,
+      lastAngle: 0,
+      pendingAngle: 0,
     };
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore if browser declines capture
+    }
   };
 
   const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -217,10 +289,11 @@ export function InviteDeck({
 
     const dx = e.clientX - drag.startX;
     const dy = e.clientY - drag.startY;
-    if (!drag.moved && Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+    // Ultra-responsive 5px deadzone so even a slow, gentle slide starts turning immediately
+    if (!drag.moved && Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
 
     if (!drag.dir) {
-      if (Math.abs(dy) > Math.abs(dx) * 1.25) {
+      if (Math.abs(dy) > Math.abs(dx) * 1.8 && Math.abs(dy) > 14) {
         drag.active = false;
         return;
       }
@@ -233,28 +306,59 @@ export function InviteDeck({
       }
     }
 
+    const now = performance.now();
     drag.moved = true;
-    drag.lastX = e.clientX;
-    drag.lastTime = performance.now();
+    drag.samples.push({ x: e.clientX, t: now });
+    // Rolling ~110ms window for smooth, accurate release velocity
+    const cutoff = now - 110;
+    while (drag.samples.length > 2 && drag.samples[0].t < cutoff) {
+      drag.samples.shift();
+    }
 
-    const progress = Math.max(0, Math.min(1, Math.abs(dx) / (drag.width * 0.85)));
+    // 1:1 linear mapping across 92% of card width so the page follows exact finger position & speed
+    const travelWidth = drag.width * DRAG_WIDTH_FACTOR;
+    const signedProgress =
+      drag.dir === 'forward' ? -dx / travelWidth : dx / travelWidth;
+    const progress = Math.max(0, Math.min(1, signedProgress));
     const angle =
       drag.dir === 'forward'
         ? -progress * 180
         : -180 + progress * 180;
 
-    setHasTurnedOnce(true);
-    setTurn({
-      dir: drag.dir,
-      angle,
-      animating: false,
-    });
+    drag.lastAngle = angle;
+    drag.pendingAngle = angle;
+
+    // Mount the 3D turning leaf in React ONCE per drag; update transform directly via refs at 60/120fps
+    if (!drag.mounted) {
+      drag.mounted = true;
+      setHasTurnedOnce(true);
+      setTurn({
+        dir: drag.dir,
+        angle,
+        animating: false,
+      });
+      return;
+    }
+
+    if (dragRafRef.current === null) {
+      const dir = drag.dir;
+      dragRafRef.current = requestAnimationFrame(() => {
+        dragRafRef.current = null;
+        if (!dragRef.current || !dragRef.current.active || isSettlingRef.current) return;
+        applyLeafVisuals(dragRef.current.pendingAngle, dir, 'none');
+      });
+    }
   };
 
   const handlePointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
     dragRef.current = null;
-    if (!drag) return;
+
+    if (dragRafRef.current !== null) {
+      cancelAnimationFrame(dragRafRef.current);
+      dragRafRef.current = null;
+    }
 
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
@@ -268,7 +372,7 @@ export function InviteDeck({
     const dx = e.clientX - drag.startX;
 
     if (!drag.moved) {
-      if (!rect) return;
+      if (e.type === 'pointercancel' || !rect) return;
       const tapRatio = (e.clientX - rect.left) / rect.width;
       if (tapRatio < 0.3 && pageIndex > 0) {
         commitTurn('backward', false);
@@ -278,16 +382,27 @@ export function InviteDeck({
       return;
     }
 
-    if (!drag.dir) return;
+    if (!drag.dir || !drag.mounted) return;
 
-    const dt = Math.max(performance.now() - drag.lastTime, 16);
-    const velocity = Math.abs(e.clientX - drag.lastX) / dt;
-    const progress = Math.abs(dx) / drag.width;
+    // Flush exact final pointer angle before starting the momentum release
+    const travelWidth = drag.width * DRAG_WIDTH_FACTOR;
+    const now = performance.now();
+    const first = drag.samples[0] ?? { x: drag.startX, t: now - 16 };
+    const dt = Math.max(now - first.t, 16);
+    const rawVel = (e.clientX - first.x) / dt;
+    const dirVel = drag.dir === 'forward' ? -rawVel : rawVel;
+    const degPerMs = (Math.max(0, dirVel) / travelWidth) * 180;
 
-    if (progress > 0.18 || velocity > 0.35) {
-      commitTurn(drag.dir, true);
+    const progress =
+      drag.dir === 'forward'
+        ? Math.max(0, -dx / drag.width)
+        : Math.max(0, dx / drag.width);
+
+    // Gentle short slide (>10% width) or light flick (>0.22 px/ms) commits at your exact swipe speed
+    if (dirVel > -0.2 && (progress > 0.1 || dirVel > 0.22)) {
+      commitTurn(drag.dir, true, drag.lastAngle, degPerMs);
     } else {
-      cancelTurn();
+      cancelTurn(drag.dir, drag.lastAngle);
     }
   };
 
@@ -308,18 +423,30 @@ export function InviteDeck({
   };
 
   const getLeafPadding = (idx: number) => {
-    // Low faded Rajasthani palaces sit at the bottom; Family & Summary also clear the raised flanking lanterns cleanly
-    if (isSummaryPage(idx)) return 'pt-[26%] pb-[22%] px-[12%]';
-    if (idx === 0) return 'pt-[20%] pb-[25%] px-[12%]';
-    if (isFamilyPage(idx)) return 'pt-[26%] pb-[22%] px-[12%]';
+    // Tall 9:16 frames give generous clear ivory space between the short high lanterns and softly misted bottom palace
+    if (isSummaryPage(idx)) return 'pt-[21%] pb-[22%] px-[13%]';
+    if (idx === 0) return 'pt-[18%] pb-[19%] px-[11.5%]';
+    if (isFamilyPage(idx)) return 'pt-[21%] pb-[22%] px-[12.5%]';
 
     const ev = getEventAtPage(idx);
-    if (ev?.id === '1st-mar-sangeet') return 'pt-[25%] pb-[26%] px-[13%]';
-    if (ev?.id === '4th-mar-reception') return 'pt-[24%] pb-[26%] px-[13%]';
-    if (ev?.id === '2nd-mar-wedding') return 'pt-[22%] pb-[28%] px-[13%]';
-    if (ev?.id === '1st-mar-haldi') return 'pt-[24%] pb-[27%] px-[13%]';
-    return 'pt-[22%] pb-[27%] px-[12.5%]';
+    if (ev?.id === '1st-mar-sangeet') return 'pt-[20%] pb-[23%] px-[13%]';
+    if (ev?.id === '4th-mar-reception') return 'pt-[20%] pb-[23%] px-[13%]';
+    if (ev?.id === '2nd-mar-wedding') return 'pt-[22%] pb-[25%] px-[13%]';
+    if (ev?.id === '1st-mar-haldi') return 'pt-[20%] pb-[24%] px-[13%]';
+    return 'pt-[19%] pb-[22%] px-[13%]';
   };
+
+  const compactEventDate = (dateLabel: string) =>
+    dateLabel
+      .replace(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s*/i, '')
+      .replace(/,\s*2027/g, '')
+      .replace('February', 'Feb')
+      .replace('March', 'Mar');
+
+  const compactEventName = (title: string) =>
+    title
+      .replace(/\s+(Function|Ceremony|Night)$/i, '')
+      .trim();
 
   const renderPageContent = (idx: number, isInteractiveLeaf = true) => {
     const cleanPrimaryName = guest.displayName.includes('/')
@@ -327,34 +454,51 @@ export function InviteDeck({
       : guest.displayName;
     const greetingText = guest.greetingLine?.trim() || `Dear ${cleanPrimaryName},`;
 
-    // Page 0: Personalized Greeting Cover Leaf with unique guest message & host invitation line
+    // Page 0: Personalized Greeting Cover Leaf with unique guest note & tailored event preview
     if (idx === 0) {
+      const firstDate = events.length > 0 ? compactEventDate(events[0].dateLabel) : null;
+      const lastDate =
+        events.length > 1 ? compactEventDate(events[events.length - 1].dateLabel) : null;
+      const dateRangeLabel =
+        firstDate && lastDate && firstDate !== lastDate
+          ? `${firstDate} – ${lastDate}, 2027`
+          : firstDate
+            ? `${firstDate}, 2027`
+            : null;
+      const eventSummaryLine = events.map((ev) => compactEventName(ev.title)).join(' · ');
+
       return (
-        <div className="flex flex-col items-center w-full">
+        <div className="flex flex-col items-center justify-center w-full h-full">
           <BrandMonogram
             animate={isInteractiveLeaf && !hasTurnedOnce && !turn ? 'bloom' : 'none'}
-            className="mb-0.5"
-            sizeClass="w-[62px] sm:w-[82px]"
+            className="mb-1"
+            sizeClass="w-[68px] sm:w-[86px]"
           />
 
-          <JuneTheoryMark className="mb-2" />
+          <JuneTheoryMark className="mb-1.5" />
 
-          <div className="flex items-center justify-center gap-2 font-serif-caps font-semibold text-[10.5px] tracking-[0.18em] text-[#9b2735]">
+          <div className="flex items-center justify-center gap-2 font-serif-caps font-semibold text-[10.5px] sm:text-[11px] tracking-[0.2em] text-[#9b2735]">
             <span>{meta.primaryName}</span>
-            <span className="text-[9.5px] text-[#946b1a]">&amp;</span>
+            <span className="text-[10px] text-[#946b1a]">&amp;</span>
             <span>{meta.partnerName}</span>
           </div>
 
-          <OrnateDivider className="my-2.5" color="rgba(186, 142, 62, 0.72)" />
+          {dateRangeLabel && (
+            <p className="mt-1 font-serif-caps font-medium text-[8.5px] sm:text-[9px] tracking-[0.2em] uppercase text-[#7c5c26]">
+              {dateRangeLabel}
+            </p>
+          )}
 
-          <p className="font-display text-[13.5px] sm:text-[14.5px] font-normal tracking-[0.015em] text-[#7c5310] leading-[1.38] max-w-[260px] text-balance mb-2.5">
+          <OrnateDivider className="my-2.5" color="rgba(186, 142, 62, 0.75)" />
+
+          <p className="font-display text-[13.5px] sm:text-[15px] font-medium tracking-[0.015em] text-[#7c5310] leading-[1.35] max-w-[264px] text-balance mb-1.5">
             {meta.hostLine}
           </p>
 
           <h1
-            className="font-display font-semibold text-[#8c1f2e] leading-[1.1]"
+            className="font-display font-semibold text-[#8c1f2e] leading-[1.08]"
             style={{
-              fontSize: 'clamp(1.65rem, 4.2vw, 2.15rem)',
+              fontSize: 'clamp(1.68rem, 4.6vw, 2.25rem)',
               textWrap: 'balance',
             }}
           >
@@ -362,23 +506,43 @@ export function InviteDeck({
           </h1>
 
           {guest.familyName && (
-            <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#8a6114] mt-0.5">
+            <p className="text-[9.5px] sm:text-[10px] font-semibold tracking-[0.18em] uppercase text-[#8a6114] mt-1">
               {guest.familyName} Family
             </p>
           )}
 
-          <p className="mt-2 text-[12px] sm:text-[12.5px] text-[#2b1f1c]/95 leading-[1.58] max-w-[250px]">
-            {introMessage}
+          <p className="mt-3 font-display italic font-medium text-[16.5px] sm:text-[18px] text-[#2a1f1c] leading-[1.44] max-w-[264px] text-balance">
+            &ldquo;{introMessage}&rdquo;
           </p>
+
+          {events.length > 0 && (
+            <>
+              <OrnateDivider className="my-2.5" color="rgba(186, 142, 62, 0.58)" />
+              <div className="flex flex-col items-center gap-0.5 max-w-[258px]">
+                <span className="font-serif-caps text-[8px] sm:text-[8.5px] font-semibold tracking-[0.24em] uppercase text-[var(--sage)]">
+                  Come Celebrate With Us
+                </span>
+                <p className="font-serif-caps font-medium text-[9px] sm:text-[9.5px] tracking-[0.14em] uppercase text-[#5c493e] leading-[1.55] text-balance">
+                  {eventSummaryLine}
+                </p>
+              </div>
+            </>
+          )}
 
           {totalPages > 1 && (
             <div
-              className={`mt-3.5 inline-flex items-center gap-1.5 font-serif-caps font-medium text-[9.5px] tracking-[0.2em] uppercase text-[#8a6114] ${
+              className={`mt-3.5 inline-flex items-center gap-1.5 font-serif-caps font-semibold text-[9.5px] tracking-[0.2em] uppercase text-[#7c5310] ${
                 !hasTurnedOnce ? 'animate-cue-drift' : 'opacity-85'
               }`}
             >
+              {!hasTurnedOnce && (
+                <ChevronLeft
+                  className="w-3.5 h-3.5 animate-swipe-chevron text-[#9b2735]"
+                  aria-hidden="true"
+                />
+              )}
               <span>Swipe or tap to turn</span>
-              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ChevronRight className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
             </div>
           )}
         </div>
@@ -659,30 +823,27 @@ export function InviteDeck({
   const remainingSheetsAfter = Math.max(0, totalPages - 1 - pageIndex);
   const turnProgress = turn ? Math.min(1, Math.max(0, Math.abs(turn.angle) / 180)) : 0;
 
+  const showPagePeek =
+    !locked && pageIndex === 0 && !turn && !hasTurnedOnce && totalPages > 1;
+
   return (
-    <main
-      className="relative z-10 min-h-[100dvh] flex flex-col items-center justify-center px-3 sm:px-4 select-none"
-      style={{
-        paddingTop: 'max(3.5rem, env(safe-area-inset-top))',
-        paddingBottom: 'max(2.75rem, env(safe-area-inset-bottom))',
-      }}
-    >
-      {/* Quiet top-left Back button */}
+    <main className="relative z-10 min-h-[100dvh] flex flex-col items-center justify-center p-0 sm:p-4 select-none">
+      {/* Subtle icon-only top-left Back button matching the top-right sound toggle */}
       <button
         type="button"
         onClick={onBack}
         aria-label="Back to name search"
-        className="fixed z-40 min-h-[44px] px-2.5 inline-flex items-center gap-1.5 font-serif-caps font-medium text-[11px] tracking-[0.16em] uppercase text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
+        title="Back"
+        className="fixed z-40 w-10 h-10 rounded-full bg-[#fcfaf5]/78 border border-[#bfa568]/35 inline-flex items-center justify-center text-[var(--foreground)]/80 hover:text-[var(--accent)] hover:bg-[#fcfaf5]/95 shadow-sm transition-colors cursor-pointer"
         style={{
           top: 'max(0.75rem, env(safe-area-inset-top))',
           left: 'max(0.75rem, env(safe-area-inset-left))',
         }}
       >
-        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-        <span>Back</span>
+        <ArrowLeft className="w-[18px] h-[18px]" aria-hidden="true" />
       </button>
 
-      {/* Book stage with clean 3D perspective */}
+      {/* Book stage — perspective enabled only during active turns so resting pages stay razor-sharp */}
       <div
         ref={bookRef}
         onPointerDown={handlePointerDown}
@@ -695,8 +856,8 @@ export function InviteDeck({
         style={{
           width: 'var(--arch-w)',
           height: 'var(--arch-h)',
-          perspective: '1800px',
-          touchAction: 'pan-y',
+          perspective: turn ? '1800px' : undefined,
+          touchAction: 'none',
         }}
         role="region"
         aria-roledescription="book"
@@ -724,13 +885,30 @@ export function InviteDeck({
           />
         )}
 
-        {/* Underlying flat leaf */}
-        <div className="absolute inset-0" style={{ zIndex: 2 }}>
+        {/* Next-page preview revealed briefly along the right edge during the opening peek hint */}
+        {showPagePeek && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{ zIndex: 2 }}
+          >
+            <PatrikaLeaf
+              frameUrl={getLeafFrame(1)}
+              contentClassName={getLeafPadding(1)}
+            >
+              {renderPageContent(1, false)}
+            </PatrikaLeaf>
+          </div>
+        )}
+
+        {/* Underlying flat leaf (gently peeks left before first turn to signal swipe/tap) */}
+        <div
+          className={`absolute inset-0 ${showPagePeek ? 'animate-page-peek' : ''}`}
+          style={{ zIndex: showPagePeek ? 3 : 2 }}
+        >
           <PatrikaLeaf
             frameUrl={getLeafFrame(underIndex)}
-            showCornerHint={
-              !locked && pageIndex === 0 && !turn && !hasTurnedOnce && totalPages > 1
-            }
+            showCornerHint={showPagePeek}
             contentClassName={getLeafPadding(underIndex)}
           >
             {renderPageContent(underIndex, true)}
@@ -738,6 +916,7 @@ export function InviteDeck({
 
           {turn && (
             <div
+              ref={underShadowRef}
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
               style={{
@@ -755,6 +934,7 @@ export function InviteDeck({
         {/* Active 3D turning leaf — strict front/back Z-separation & WebKit backface hidden */}
         {turn && turningIndex !== null && (
           <div
+            ref={turningLeafRef}
             className="absolute inset-0 pointer-events-none"
             style={{
               zIndex: 10,
@@ -762,20 +942,11 @@ export function InviteDeck({
               transformStyle: 'preserve-3d',
               transform: `rotateY(${turn.angle}deg)`,
               willChange: 'transform',
-              transition: turn.animating
-                ? `transform ${FLIP_DURATION_MS}ms cubic-bezier(0.22, 0.84, 0.3, 1)`
-                : 'none',
             }}
             onTransitionEnd={(e) => {
               if (e.target !== e.currentTarget || e.propertyName !== 'transform') return;
-              if (!turn.animating) return;
-              const delta =
-                turn.dir === 'forward' && turn.angle === -180
-                  ? 1
-                  : turn.dir === 'backward' && turn.angle === 0
-                    ? -1
-                    : 0;
-              finishTurn(delta);
+              if (pendingDeltaRef.current === null) return;
+              finishTurn(pendingDeltaRef.current);
             }}
           >
             <div
@@ -793,12 +964,13 @@ export function InviteDeck({
                 {renderPageContent(turningIndex, false)}
               </PatrikaLeaf>
               <div
+                ref={frontSheenRef}
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
                     'linear-gradient(to left, rgba(66,52,44,0.12) 0%, rgba(255,255,255,0.24) 40%, rgba(66,52,44,0.04) 100%)',
-                  opacity: Math.sin(turnProgress * Math.PI) * 0.7,
+                  opacity: Math.sin(turnProgress * Math.PI) * 0.65,
                 }}
               />
             </div>
@@ -820,14 +992,11 @@ export function InviteDeck({
         )}
       </div>
 
-      {/* Quiet folio counter beneath the card without shifting vertical center */}
+      {/* Quiet folio counter resting cleanly beneath the card on every screen */}
       {totalPages > 1 && (
         <p
           aria-live="polite"
-          className="fixed left-1/2 -translate-x-1/2 z-20 font-serif-caps font-medium text-[10.5px] tracking-[0.26em] text-[var(--gold-text)] tabular-nums pointer-events-none"
-          style={{
-            bottom: 'max(0.9rem, env(safe-area-inset-bottom))',
-          }}
+          className="mt-2 sm:mt-3 z-20 font-serif-caps font-semibold text-[10px] tracking-[0.26em] text-[var(--gold-text)] tabular-nums pointer-events-none"
         >
           {pageIndex + 1} / {totalPages}
         </p>

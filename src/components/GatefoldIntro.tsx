@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { CoupleMeta, GuestRecord, MatchCandidate } from '../types/invite';
 import {
@@ -60,9 +60,7 @@ function DoorHalfArtwork({
           ? isLeft
             ? 'border-r border-[#bfa568]/75 shadow-[18px_0_46px_-10px_rgba(78,62,48,0.34)]'
             : 'border-l border-[#bfa568]/75 shadow-[-18px_0_46px_-10px_rgba(78,62,48,0.34)]'
-          : isLeft
-            ? 'border-r border-[#bfa568]/24'
-            : 'border-l border-[#bfa568]/24'
+          : ''
       }`}
     >
       {/* Centered 3:4 baby-pink lotus, airy coconut palm frond & ivory marble chhatri arch on clean pearl doors */}
@@ -172,6 +170,7 @@ export function GatefoldIntro({
   onOpenComplete,
 }: GatefoldIntroProps) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const [doorsSwinging, setDoorsSwinging] = useState(false);
 
   useEffect(() => {
     if (mode === 'lookup' && window.innerWidth >= 1024 && noMatchQuery) {
@@ -180,7 +179,10 @@ export function GatefoldIntro({
   }, [mode, noMatchQuery]);
 
   useEffect(() => {
-    if (!isOpening) return;
+    if (!isOpening) {
+      setDoorsSwinging(false);
+      return;
+    }
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -188,10 +190,20 @@ export function GatefoldIntro({
       onOpenComplete();
       return;
     }
+    let innerRaf = 0;
+    const outerRaf = requestAnimationFrame(() => {
+      innerRaf = requestAnimationFrame(() => {
+        setDoorsSwinging(true);
+      });
+    });
     const timer = window.setTimeout(() => {
       onOpenComplete();
     }, 2400);
-    return () => window.clearTimeout(timer);
+    return () => {
+      cancelAnimationFrame(outerRaf);
+      cancelAnimationFrame(innerRaf);
+      window.clearTimeout(timer);
+    };
   }, [isOpening, onOpenComplete]);
 
   const handleSubmit = (e: FormEvent) => {
@@ -202,7 +214,7 @@ export function GatefoldIntro({
   return (
     <div
       className="fixed inset-0 z-30 overflow-hidden"
-      style={{ perspective: '1400px' }}
+      style={isOpening ? { perspective: '1400px' } : undefined}
     >
       {/* Receding soft shadows, sunlit glow & drifting petals behind the parting palace doors */}
       {isOpening && (
@@ -262,60 +274,111 @@ export function GatefoldIntro({
         </>
       )}
 
-      {/* Left physical palace door — swings slowly outward over 2.2s */}
-      <div
-        className="royal-door-left fixed top-0 left-0 w-1/2 h-full z-20"
-        style={{
-          transform: isOpening ? 'rotateY(-106deg)' : 'rotateY(0deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        <DoorHalfArtwork side="left" isOpening={isOpening} />
-      </div>
+      {/* Unbroken seamless cover sheet when closed (zero subpixel vertical seam down the middle on any phone); switches to split 3D doors on open */}
+      {!isOpening ? (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-20 flex items-center justify-center pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, #faf2f3 0%, #fbf6f6 28%, #faf7f5 72%, #f1efe9 100%)',
+          }}
+        >
+          <div
+            className="relative overflow-hidden bg-[#faf8f5] shadow-[0_18px_48px_-20px_rgba(92,66,68,0.22)]"
+            style={{
+              width: 'var(--cover-w)',
+              height: 'var(--cover-h)',
+            }}
+          >
+            <img
+              src={patrikaCoverArchUrl}
+              alt=""
+              referrerPolicy="no-referrer"
+              draggable={false}
+              loading="eager"
+              decoding="sync"
+              className="block w-full h-full object-cover select-none"
+            />
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(ellipse 68% 44% at 50% 56%, rgba(253,251,249,0.94) 0%, rgba(253,251,249,0.88) 44%, rgba(253,251,249,0.70) 66%, rgba(253,251,249,0.34) 84%, rgba(253,251,249,0) 100%)',
+              }}
+            />
+            <div className="absolute inset-0 border border-[#bfa568]/60 pointer-events-none" />
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Left physical palace door — swings slowly outward over 2.2s */}
+          <div
+            className="royal-door-left royal-door-opening fixed top-0 left-0 w-1/2 h-full z-20"
+            style={{
+              transform: doorsSwinging ? 'rotateY(-106deg)' : 'rotateY(0deg)',
+              pointerEvents: 'none',
+            }}
+          >
+            <DoorHalfArtwork side="left" isOpening={true} />
+          </div>
 
-      {/* Right physical palace door — swings slowly outward over 2.2s */}
-      <div
-        className="royal-door-right fixed top-0 right-0 w-1/2 h-full z-20"
-        style={{
-          transform: isOpening ? 'rotateY(106deg)' : 'rotateY(0deg)',
-          pointerEvents: 'none',
-        }}
-      >
-        <DoorHalfArtwork side="right" isOpening={isOpening} />
-      </div>
+          {/* Right physical palace door — swings slowly outward over 2.2s */}
+          <div
+            className="royal-door-right royal-door-opening fixed top-0 right-0 w-1/2 h-full z-20"
+            style={{
+              transform: doorsSwinging ? 'rotateY(106deg)' : 'rotateY(0deg)',
+              pointerEvents: 'none',
+            }}
+          >
+            <DoorHalfArtwork side="right" isOpening={true} />
+          </div>
+        </>
+      )}
 
-      {/* Interactive content locked to the exact same --cover-w / --cover-h box as the doors */}
+      {/* Interactive content flex-centered on exact integer pixels to avoid subpixel text blur */}
       <main
-        className={`relative z-30 w-full h-[100dvh] flex items-center justify-center transition-opacity duration-300 ${
+        className={`fixed inset-0 z-30 flex items-center justify-center transition-opacity duration-300 ${
           isOpening ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
-        style={{
-          paddingTop: 'env(safe-area-inset-top)',
-          paddingBottom: 'env(safe-area-inset-bottom)',
-        }}
       >
         <div
-          className="relative flex flex-col items-center justify-center text-center"
           style={{
             width: 'var(--cover-w)',
             height: 'var(--cover-h)',
             boxSizing: 'border-box',
-            padding: '17% 8% 12%',
+            paddingTop: 'calc(var(--cover-h) * 0.30)',
+            paddingBottom: 'calc(var(--cover-h) * 0.14)',
+            paddingLeft: '24px',
+            paddingRight: '24px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            textAlign: 'center',
+            overflow: 'hidden',
           }}
         >
           {mode === 'neutral' && (
-            <div className="flex flex-col items-center w-full">
+            <div
+              style={{
+                width: 'calc(var(--cover-w) - 48px)',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+              }}
+            >
               <BrandMonogram
                 animate="intro"
-                className="mb-4 w-24 sm:w-28"
+                className="mb-4"
                 sizeClass="w-24 sm:w-28"
               />
               <p className="animate-fade-up-delay-1 font-serif-caps text-[10px] tracking-[0.24em] text-[var(--gold-text)] uppercase mb-2.5">
                 Personal Invitation
               </p>
               <p
-                className="animate-fade-up-delay-2 text-sm text-[var(--muted)] leading-relaxed w-full"
-                style={{ maxWidth: '230px' }}
+                className="animate-fade-up-delay-2 text-sm text-[var(--muted)] leading-relaxed"
+                style={{ width: 'min(240px, calc(var(--cover-w) - 56px))' }}
               >
                 Please open the personal invitation link shared with you.
               </p>
@@ -324,79 +387,90 @@ export function GatefoldIntro({
 
           {mode === 'lookup' && meta && (
             <div
-              className="relative flex flex-col items-center justify-center min-h-0"
-              style={{ width: '100%', height: '100%' }}
+              style={{
+                width: 'calc(var(--cover-w) - 48px)',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
             >
-              {/* Video-inspired botanical monogram choreography */}
+              {/* Botanical monogram choreography nestled cleanly below the 3 hanging lanterns */}
               <BrandMonogram
                 animate="intro"
-                className="mb-2 sm:mb-3 shrink-0"
-                sizeClass="w-20 sm:w-24"
+                className="shrink-0"
+                sizeClass="w-[clamp(58px,15.5vw,82px)]"
               />
 
               {/* Unboxed royal couple typography framed by delicate sliding botanical sprigs */}
               <div
-                className="relative flex items-center justify-center shrink-0"
-                style={{ width: '100%', maxWidth: '340px' }}
+                style={{
+                  width: 'min(320px, calc(var(--cover-w) - 44px))',
+                  marginTop: 'clamp(2px, 0.7vh, 8px)',
+                  display: 'flex',
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '10px',
+                  flexShrink: 0,
+                }}
               >
-                <CornerBotanicalSprig
-                  side="left"
-                  className="shrink-0 mr-2 sm:mr-4"
-                />
+                <CornerBotanicalSprig side="left" className="shrink-0" />
                 <div
                   className="animate-fade-up-delay-1 flex flex-col items-center leading-none shrink-0"
                   style={{
-                    textShadow: '0 0 18px rgba(253,251,249,0.96), 0 1px 6px rgba(253,251,249,0.9)',
+                    textShadow: '0 1px 6px rgba(253,251,249,0.88)',
                   }}
                 >
                   <h1
                     className="font-serif-caps font-semibold tracking-[0.18em] text-[var(--accent)] uppercase"
-                    style={{ fontSize: 'clamp(1.2rem, 4.4vw, 1.72rem)' }}
+                    style={{ fontSize: 'clamp(1.12rem, 4.1vw, 1.64rem)' }}
                   >
                     {meta.primaryName}
                   </h1>
                   <span
-                    className="my-1 sm:my-1.5 font-display italic tracking-[0.06em] text-[var(--sage)]"
-                    style={{ fontSize: 'clamp(0.95rem, 3.2vw, 1.08rem)' }}
+                    className="my-0.5 font-display italic tracking-[0.06em] text-[var(--sage)]"
+                    style={{ fontSize: 'clamp(0.88rem, 2.8vw, 1.04rem)' }}
                   >
                     weds
                   </span>
                   <h1
                     className="font-serif-caps font-semibold tracking-[0.18em] text-[var(--accent)] uppercase"
-                    style={{ fontSize: 'clamp(1.2rem, 4.4vw, 1.72rem)' }}
+                    style={{ fontSize: 'clamp(1.12rem, 4.1vw, 1.64rem)' }}
                   >
                     {meta.partnerName}
                   </h1>
                 </div>
-                <CornerBotanicalSprig
-                  side="right"
-                  className="shrink-0 ml-2 sm:ml-4"
-                />
+                <CornerBotanicalSprig side="right" className="shrink-0" />
               </div>
 
               {/* Shared #TheJuneTheory note with subtle luminous pearl halo */}
               <div
-                className="animate-fade-up-delay-2 flex flex-col items-center shrink-0"
+                className="animate-fade-up-delay-2"
                 style={{
-                  width: '100%',
-                  marginTop: 'clamp(0.75rem, 2.2vh, 1.25rem)',
-                  textShadow: '0 0 16px rgba(253,251,249,0.96), 0 1px 6px rgba(253,251,249,0.9)',
+                  width: 'min(300px, calc(var(--cover-w) - 52px))',
+                  marginTop: 'clamp(8px, 1.4vh, 16px)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  flexShrink: 0,
+                  textShadow: '0 1px 6px rgba(253,251,249,0.88)',
                 }}
               >
                 <span
                   className="font-display italic font-bold gold-emblem-deep tracking-[0.03em] leading-none"
-                  style={{ fontSize: 'clamp(1rem, 3.6vw, 1.2rem)' }}
+                  style={{ fontSize: 'clamp(0.95rem, 3.2vw, 1.16rem)' }}
                 >
                   #TheJuneTheory
                 </span>
                 <p
-                  className="mt-1.5 sm:mt-2 font-display italic font-semibold text-[#2c211f] mx-auto"
+                  className="font-display italic font-semibold text-[#2c211f]"
                   style={{
-                    width: '100%',
-                    maxWidth: '286px',
-                    fontSize: 'clamp(13px, 3vw, 14.5px)',
-                    lineHeight: 1.44,
-                    textWrap: 'balance',
+                    width: 'min(296px, calc(var(--cover-w) - 52px))',
+                    marginTop: '5px',
+                    fontSize: 'clamp(12px, 2.8vw, 14px)',
+                    lineHeight: 1.36,
+                    textAlign: 'center',
                   }}
                 >
                   &ldquo;{JUNE_THEORY_QUOTE}&rdquo;
@@ -406,11 +480,14 @@ export function GatefoldIntro({
               {/* Minimal hairline input & dead-center dusty mauve-rose CTA */}
               <form
                 onSubmit={handleSubmit}
-                className="animate-fade-up-delay-3 flex flex-col items-center shrink-0"
+                className="animate-fade-up-delay-3"
                 style={{
-                  width: '100%',
-                  maxWidth: '228px',
-                  marginTop: 'clamp(0.9rem, 2.4vh, 1.5rem)',
+                  width: 'min(236px, calc(var(--cover-w) - 72px))',
+                  marginTop: 'clamp(8px, 1.6vh, 18px)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  flexShrink: 0,
                 }}
                 noValidate
               >
@@ -427,12 +504,27 @@ export function GatefoldIntro({
                   autoComplete="name"
                   autoCapitalize="words"
                   enterKeyHint="go"
-                  className="block w-full min-h-[36px] bg-transparent border-b border-[var(--border-gold)] focus:border-[var(--accent)] text-center text-[14px] sm:text-[15px] text-[var(--foreground)] placeholder:text-[var(--muted)]/45 focus:outline-none transition-colors"
+                  className="bg-transparent border-b border-[var(--border-gold)] focus:border-[var(--accent)] text-center text-[14px] sm:text-[15px] text-[var(--foreground)] placeholder:text-[var(--muted)]/45 focus:outline-none transition-colors"
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    minHeight: '32px',
+                  }}
                 />
                 <button
                   type="submit"
                   disabled={query.trim().length < 2}
-                  className="mt-3 sm:mt-3.5 mx-auto min-h-[40px] inline-flex items-center justify-center gap-2 px-6 py-2 bg-[var(--accent)] text-[#fbf8f3] font-serif-caps text-[10.5px] tracking-[0.2em] uppercase hover:bg-[var(--accent-hover)] disabled:opacity-65 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+                  className="min-h-[38px] px-6 py-2 bg-[var(--accent)] text-[#fbf8f3] font-serif-caps text-[10.5px] tracking-[0.2em] uppercase hover:bg-[var(--accent-hover)] disabled:opacity-65 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    marginTop: '10px',
+                    marginLeft: 'auto',
+                    marginRight: 'auto',
+                  }}
                 >
                   <span>Open Invite</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -441,7 +533,8 @@ export function GatefoldIntro({
                 {noMatchQuery && (
                   <p
                     role="alert"
-                    className="mt-2.5 text-[11px] text-[var(--danger)] leading-snug"
+                    className="mt-2 text-[11px] text-[var(--danger)] leading-snug"
+                    style={{ width: '100%', textAlign: 'center' }}
                   >
                     We couldn&rsquo;t find &ldquo;{noMatchQuery}&rdquo;. Try your full name or surname.
                   </p>
@@ -451,7 +544,10 @@ export function GatefoldIntro({
           )}
 
           {mode === 'disambiguate' && (
-            <div className="animate-fade-up-fast-1 flex flex-col items-center justify-between w-full max-w-[290px] h-full py-2">
+            <div
+              className="animate-fade-up-fast-1 flex flex-col items-center justify-between h-full py-2"
+              style={{ width: 'min(290px, calc(var(--cover-w) - 56px))' }}
+            >
               <div className="flex flex-col items-center">
                 <p className="font-serif-caps text-[9.5px] tracking-[0.24em] text-[var(--gold-text)] uppercase mb-1">
                   Confirm Your Name

@@ -356,32 +356,34 @@ export function PatrikaLeaf({
         );
       })}
 
-      {/* Soft warm-ivory mist scoped inside the arch so floral borders stay rich while palaces sit dreamy & faded behind text */}
+      {/* Softly feathered warm-ivory mist fading to zero on all sides so palaces & lower florals blend naturally with zero hard box edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[9%] right-[9%] bottom-[4.5%] top-[46%] z-[2]"
+        className="pointer-events-none absolute inset-0 z-[2]"
         style={{
           background:
-            'linear-gradient(to top, rgba(252,250,245,0.68) 0%, rgba(252,250,245,0.58) 54%, rgba(252,250,245,0.30) 80%, rgba(252,250,245,0) 100%)',
+            'radial-gradient(ellipse 48% 22% at 50% 79%, rgba(252,250,245,0.58) 0%, rgba(252,250,245,0.42) 44%, rgba(252,250,245,0.14) 76%, rgba(252,250,245,0) 100%)',
         }}
       />
 
       {/* Safe inner zone inside every scalloped arch, clear of top ornaments and softly framed above the palace */}
       <div
-        className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-center text-center px-[14%] pt-[27%] pb-[20%] ${contentClassName}`}
-        style={{ textShadow: '0 0 14px rgba(252,250,245,0.96), 0 0 4px rgba(252,250,245,0.92)' }}
+        className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-center text-center ${
+          contentClassName || 'px-[14%] pt-[27%] pb-[20%]'
+        }`}
+        style={{ textShadow: '0 1px 6px rgba(252,250,245,0.86)' }}
       >
         {children}
       </div>
 
-      {/* Whisper-quiet bottom-right page curl hint before the first flip */}
+      {/* Subtle lifted bottom-right paper corner curl cue before the first flip */}
       {showCornerHint && (
         <div
           aria-hidden="true"
-          className="animate-corner-hint pointer-events-none absolute bottom-0 right-0 w-10 h-10 z-20"
+          className="animate-corner-hint pointer-events-none absolute bottom-0 right-0 w-12 h-12 z-20"
           style={{
             background:
-              'linear-gradient(135deg, transparent 48%, rgba(194,167,98,0.48) 49%, rgba(251,248,243,0.96) 54%, rgba(224,206,204,0.9) 100%)',
+              'linear-gradient(135deg, transparent 46%, rgba(112,82,42,0.22) 48%, rgba(194,167,98,0.62) 50%, rgba(252,249,243,0.98) 54%, rgba(220,204,194,0.94) 100%)',
           }}
         />
       )}

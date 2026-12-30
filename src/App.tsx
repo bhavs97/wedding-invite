@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import type {
   GuestRecord,
@@ -54,6 +54,12 @@ export default function App() {
 
   const [musicOn, setMusicOn] = useState(false);
   const [musicMutedByUser, setMusicMutedByUser] = useState(false);
+  const resumeOnVisibleRef = useRef(false);
+  const musicMutedRef = useRef(false);
+
+  useEffect(() => {
+    musicMutedRef.current = musicMutedByUser;
+  }, [musicMutedByUser]);
 
   // Dynamically load ONLY the requested side's guest list so the two links remain isolated.
   useEffect(() => {
@@ -77,8 +83,34 @@ export default function App() {
   }, [side]);
 
   useEffect(() => {
+    const pauseForBackground = () => {
+      if (ambientAudio.getIsPlaying()) {
+        resumeOnVisibleRef.current = !musicMutedRef.current;
+      }
+      ambientAudio.suspendImmediate();
+      setMusicOn(false);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        pauseForBackground();
+      } else if (resumeOnVisibleRef.current && !musicMutedRef.current) {
+        resumeOnVisibleRef.current = false;
+        void ambientAudio.start().then((started) => {
+          setMusicOn(started);
+        });
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', pauseForBackground);
+    document.addEventListener('freeze', pauseForBackground);
+
     return () => {
-      ambientAudio.stop();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', pauseForBackground);
+      document.removeEventListener('freeze', pauseForBackground);
+      ambientAudio.suspendImmediate();
     };
   }, []);
 
@@ -90,10 +122,12 @@ export default function App() {
 
   const handleToggleMusic = async () => {
     if (musicOn) {
+      resumeOnVisibleRef.current = false;
       ambientAudio.stop();
       setMusicOn(false);
       setMusicMutedByUser(true);
     } else {
+      resumeOnVisibleRef.current = false;
       setMusicMutedByUser(false);
       const started = await ambientAudio.start();
       setMusicOn(started);
@@ -160,7 +194,7 @@ export default function App() {
     <div className="min-h-[100dvh] bg-[var(--background)] text-[var(--foreground)] relative overflow-hidden">
       <AmbientBackdrop />
 
-      {/* Minimal corner music toggle (shown only on valid invite pages) */}
+      {/* Minimal top-right sound icon tucked cleanly in the corner (shown only on valid invite pages) */}
       {side && (
         <div
           className="fixed z-50"
@@ -174,7 +208,7 @@ export default function App() {
             onClick={handleToggleMusic}
             aria-label={musicOn ? 'Mute background music' : 'Play background music'}
             title={musicOn ? 'Mute music' : 'Play music'}
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full bg-[#fcfaf5]/78 border border-[#bfa568]/35 inline-flex items-center justify-center text-[var(--foreground)]/80 hover:text-[var(--accent)] hover:bg-[#fcfaf5]/95 shadow-sm transition-colors cursor-pointer"
           >
             {musicOn ? (
               <Volume2 className="w-[18px] h-[18px]" aria-hidden="true" />
