@@ -55,7 +55,7 @@ function DoorHalfArtwork({
   return (
     <div
       aria-hidden="true"
-      className={`relative w-full h-full overflow-hidden bg-[#f8f5ef] ${
+      className={`relative w-full h-full overflow-hidden bg-[#faf8f5] ${
         isOpening
           ? isLeft
             ? 'border-r border-[#bfa568]/75 shadow-[18px_0_46px_-10px_rgba(78,62,48,0.34)]'
@@ -65,9 +65,9 @@ function DoorHalfArtwork({
             : 'border-l border-[#bfa568]/24'
       }`}
     >
-      {/* Centered 3:4 baby-pink lotus, airy coconut palm frond & ivory marble chhatri arch on clean warm ivory doors */}
+      {/* Centered 3:4 baby-pink lotus, airy coconut palm frond & ivory marble chhatri arch on clean pearl doors */}
       <div
-        className={`absolute top-1/2 -translate-y-1/2 overflow-hidden bg-[#f8f5ef] ${
+        className={`absolute top-1/2 -translate-y-1/2 overflow-hidden bg-[#faf8f5] ${
           isLeft ? 'right-0' : 'left-0'
         }`}
         style={{
@@ -90,7 +90,7 @@ function DoorHalfArtwork({
           }}
         />
 
-        {/* Stronger, smoothly feathered portrait oval ivory veil covering all text while framing coconut fronds & chhatris */}
+        {/* Stronger, smoothly feathered portrait oval pearl veil covering all text while framing coconut fronds & chhatris */}
         <div
           className="absolute top-0 h-full pointer-events-none"
           style={{
@@ -98,7 +98,7 @@ function DoorHalfArtwork({
             left: isLeft ? '0' : 'auto',
             right: isLeft ? 'auto' : '0',
             background:
-              'radial-gradient(ellipse 60% 56% at 50% 54%, rgba(252,250,245,0.92) 0%, rgba(252,250,245,0.88) 42%, rgba(252,250,245,0.74) 62%, rgba(252,250,245,0.42) 80%, rgba(252,250,245,0.12) 92%, rgba(252,250,245,0) 100%)',
+              'radial-gradient(ellipse 60% 56% at 50% 54%, rgba(253,251,249,0.92) 0%, rgba(253,251,249,0.88) 42%, rgba(253,251,249,0.74) 62%, rgba(253,251,249,0.42) 80%, rgba(253,251,249,0.12) 92%, rgba(253,251,249,0) 100%)',
           }}
         />
 
@@ -390,12 +390,12 @@ export function GatefoldIntro({
                   autoComplete="name"
                   autoCapitalize="words"
                   enterKeyHint="go"
-                  className="w-full min-h-[38px] bg-transparent border-b border-[var(--border-gold)] focus:border-[var(--accent)] text-center text-[14px] sm:text-[15px] text-[var(--foreground)] placeholder:text-[var(--muted)]/85 focus:outline-none transition-colors"
+                  className="w-full min-h-[38px] bg-transparent border-b border-[var(--border-gold)] focus:border-[var(--accent)] text-center text-[14px] sm:text-[15px] text-[var(--foreground)] placeholder:text-[var(--muted)]/45 focus:outline-none transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={query.trim().length < 2}
-                  className="mt-3.5 sm:mt-4 min-h-[42px] inline-flex items-center justify-center gap-2 px-6 py-2 bg-[var(--accent)] text-[#fbf8f3] font-serif-caps text-[10.5px] tracking-[0.2em] uppercase hover:bg-[var(--accent-hover)] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+                  className="mt-3.5 sm:mt-4 min-h-[42px] inline-flex items-center justify-center gap-2 px-6 py-2 bg-[var(--accent)] text-[#fbf8f3] font-serif-caps text-[10.5px] tracking-[0.2em] uppercase hover:bg-[var(--accent-hover)] disabled:opacity-65 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>Open Invite</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
