@@ -32,7 +32,9 @@
 
 @media (max-width: 639px) and (min-height: 700px) and (orientation: portrait) {
   :root {
-    /* Modern tall phones (iPhone 13-16, Pixel, Galaxy S): give inner cards extra vertical room without losing borders */
+    /* Modern tall phones (iPhone 13-16, Pixel, Galaxy S): fill tall screens gracefully without losing arch/chhatris */
+    --cover-w: min(96vw, calc(86dvh * 0.658), 440px);
+    --cover-h: min(86dvh, calc(var(--cover-w) * 1.52));
     --arch-w: min(95vw, calc(84dvh * 0.69), 430px);
     --arch-h: min(84dvh, calc(var(--arch-w) * 1.44));
   }

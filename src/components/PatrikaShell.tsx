@@ -157,7 +157,8 @@ export function BrandMonogram({
   if (animate === 'intro') {
     return (
       <div
-        className={`relative inline-flex items-center justify-center animate-logo-stage ${className}`}
+        className={`relative block shrink-0 animate-logo-stage ${sizeClass} ${className}`}
+        style={{ aspectRatio: '560 / 439' }}
       >
         {/* Translucent ghost monogram fading in first (opacity-only to prevent GPU filter color shifts) */}
         <img
@@ -167,7 +168,7 @@ export function BrandMonogram({
           referrerPolicy="no-referrer"
           draggable={false}
           decoding="sync"
-          className={`${sizeClass} h-auto object-contain select-none pointer-events-none animate-logo-ghost`}
+          className="block w-full h-full object-contain select-none pointer-events-none animate-logo-ghost"
         />
 
         {/* Rich watercolor monogram sweeping diagonally from bottom-left -> top-right */}
@@ -177,7 +178,7 @@ export function BrandMonogram({
           referrerPolicy="no-referrer"
           draggable={false}
           decoding="sync"
-          className={`absolute inset-0 ${sizeClass} h-auto object-contain select-none pointer-events-none animate-logo-fill`}
+          className="absolute inset-0 block w-full h-full object-contain select-none pointer-events-none animate-logo-fill"
         />
 
         {/* Subtle luminous gold sheen gliding over the freshly filled letters */}
@@ -201,13 +202,16 @@ export function BrandMonogram({
   }
 
   return (
-    <div className={`relative inline-flex items-center justify-center ${className}`}>
+    <div
+      className={`relative block shrink-0 ${sizeClass} ${className}`}
+      style={{ aspectRatio: '560 / 439' }}
+    >
       <img
         src={rbMonogramUrl}
         alt="RB monogram"
         referrerPolicy="no-referrer"
         draggable={false}
-        className={`${sizeClass} h-auto object-contain select-none pointer-events-none ${
+        className={`block w-full h-full object-contain select-none pointer-events-none ${
           animate === 'bloom' ? 'animate-logo-gentle' : ''
         }`}
       />

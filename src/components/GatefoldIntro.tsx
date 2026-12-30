@@ -295,86 +295,123 @@ export function GatefoldIntro({
         }}
       >
         <div
-          className="relative flex flex-col items-center justify-center text-center px-[10%] pt-[18%] pb-[12%] min-h-0"
+          className="relative flex flex-col items-center justify-center text-center"
           style={{
             width: 'var(--cover-w)',
             height: 'var(--cover-h)',
+            boxSizing: 'border-box',
+            padding: '17% 8% 12%',
           }}
         >
           {mode === 'neutral' && (
-            <div className="flex flex-col items-center">
-              <BrandMonogram animate="intro" className="mb-4" sizeClass="w-[clamp(96px,26vw,128px)]" />
+            <div className="flex flex-col items-center w-full">
+              <BrandMonogram
+                animate="intro"
+                className="mb-4 w-24 sm:w-28"
+                sizeClass="w-24 sm:w-28"
+              />
               <p className="animate-fade-up-delay-1 font-serif-caps text-[10px] tracking-[0.24em] text-[var(--gold-text)] uppercase mb-2.5">
                 Personal Invitation
               </p>
-              <p className="animate-fade-up-delay-2 text-sm text-[var(--muted)] leading-relaxed max-w-[230px]">
+              <p
+                className="animate-fade-up-delay-2 text-sm text-[var(--muted)] leading-relaxed w-full"
+                style={{ maxWidth: '230px' }}
+              >
                 Please open the personal invitation link shared with you.
               </p>
             </div>
           )}
 
           {mode === 'lookup' && meta && (
-            <div className="relative flex flex-col items-center justify-center w-full h-full min-h-0">
-              {/* Video-inspired botanical monogram choreography sized fluidly for every screen */}
+            <div
+              className="relative flex flex-col items-center justify-center min-h-0"
+              style={{ width: '100%', height: '100%' }}
+            >
+              {/* Video-inspired botanical monogram choreography */}
               <BrandMonogram
                 animate="intro"
-                className="mb-[clamp(0.45rem,1.4dvh,0.85rem)] shrink-0"
-                sizeClass="w-[clamp(76px,23vw,112px)]"
+                className="mb-2 sm:mb-3 shrink-0"
+                sizeClass="w-20 sm:w-24"
               />
 
               {/* Unboxed royal couple typography framed by delicate sliding botanical sprigs */}
-              <div className="relative flex items-center justify-center w-full shrink-0">
+              <div
+                className="relative flex items-center justify-center shrink-0"
+                style={{ width: '100%', maxWidth: '340px' }}
+              >
                 <CornerBotanicalSprig
                   side="left"
-                  className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2"
+                  className="shrink-0 mr-2 sm:mr-4"
                 />
                 <div
-                  className="animate-fade-up-delay-1 flex flex-col items-center leading-none"
+                  className="animate-fade-up-delay-1 flex flex-col items-center leading-none shrink-0"
                   style={{
-                    textShadow: '0 0 18px rgba(252,250,245,0.95), 0 1px 6px rgba(252,250,245,0.9)',
+                    textShadow: '0 0 18px rgba(253,251,249,0.96), 0 1px 6px rgba(253,251,249,0.9)',
                   }}
                 >
                   <h1
                     className="font-serif-caps font-semibold tracking-[0.18em] text-[var(--accent)] uppercase"
-                    style={{ fontSize: 'clamp(1.25rem, 4.8vw, 1.82rem)' }}
+                    style={{ fontSize: 'clamp(1.2rem, 4.4vw, 1.72rem)' }}
                   >
                     {meta.primaryName}
                   </h1>
-                  <span className="my-1 sm:my-1.5 font-display italic text-[clamp(0.95rem,3.6vw,1.1rem)] tracking-[0.06em] text-[var(--sage)]">
+                  <span
+                    className="my-1 sm:my-1.5 font-display italic tracking-[0.06em] text-[var(--sage)]"
+                    style={{ fontSize: 'clamp(0.95rem, 3.2vw, 1.08rem)' }}
+                  >
                     weds
                   </span>
                   <h1
                     className="font-serif-caps font-semibold tracking-[0.18em] text-[var(--accent)] uppercase"
-                    style={{ fontSize: 'clamp(1.25rem, 4.8vw, 1.82rem)' }}
+                    style={{ fontSize: 'clamp(1.2rem, 4.4vw, 1.72rem)' }}
                   >
                     {meta.partnerName}
                   </h1>
                 </div>
                 <CornerBotanicalSprig
                   side="right"
-                  className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2"
+                  className="shrink-0 ml-2 sm:ml-4"
                 />
               </div>
 
-              {/* Shared #TheJuneTheory note with subtle luminous ivory halo */}
+              {/* Shared #TheJuneTheory note with subtle luminous pearl halo */}
               <div
-                className="animate-fade-up-delay-2 mt-[clamp(0.85rem,2.6dvh,1.5rem)] flex flex-col items-center shrink-0"
+                className="animate-fade-up-delay-2 flex flex-col items-center shrink-0"
                 style={{
-                  textShadow: '0 0 16px rgba(252,250,245,0.96), 0 1px 6px rgba(252,250,245,0.9)',
+                  width: '100%',
+                  marginTop: 'clamp(0.75rem, 2.2vh, 1.25rem)',
+                  textShadow: '0 0 16px rgba(253,251,249,0.96), 0 1px 6px rgba(253,251,249,0.9)',
                 }}
               >
-                <span className="font-display italic font-bold gold-emblem-deep text-[clamp(1.05rem,4vw,1.22rem)] tracking-[0.03em] leading-none">
+                <span
+                  className="font-display italic font-bold gold-emblem-deep tracking-[0.03em] leading-none"
+                  style={{ fontSize: 'clamp(1rem, 3.6vw, 1.2rem)' }}
+                >
                   #TheJuneTheory
                 </span>
-                <p className="mt-2 font-display italic font-semibold text-[clamp(0.78rem,3.1vw,0.9rem)] leading-[1.48] text-[#2c211f] max-w-[min(86%,268px)] text-balance">
+                <p
+                  className="mt-1.5 sm:mt-2 font-display italic font-semibold text-[#2c211f] mx-auto"
+                  style={{
+                    width: '100%',
+                    maxWidth: '286px',
+                    fontSize: 'clamp(13px, 3vw, 14.5px)',
+                    lineHeight: 1.44,
+                    textWrap: 'balance',
+                  }}
+                >
                   &ldquo;{JUNE_THEORY_QUOTE}&rdquo;
                 </p>
               </div>
 
-              {/* Minimal hairline input & dusty mauve-rose CTA */}
+              {/* Minimal hairline input & dead-center dusty mauve-rose CTA */}
               <form
                 onSubmit={handleSubmit}
-                className="animate-fade-up-delay-3 mt-[clamp(1rem,3dvh,1.75rem)] w-full max-w-[min(82%,228px)] shrink-0"
+                className="animate-fade-up-delay-3 flex flex-col items-center shrink-0"
+                style={{
+                  width: '100%',
+                  maxWidth: '228px',
+                  marginTop: 'clamp(0.9rem, 2.4vh, 1.5rem)',
+                }}
                 noValidate
               >
                 <label htmlFor="guest-name-input" className="sr-only">
@@ -390,12 +427,12 @@ export function GatefoldIntro({
                   autoComplete="name"
                   autoCapitalize="words"
                   enterKeyHint="go"
-                  className="w-full min-h-[38px] bg-transparent border-b border-[var(--border-gold)] focus:border-[var(--accent)] text-center text-[14px] sm:text-[15px] text-[var(--foreground)] placeholder:text-[var(--muted)]/45 focus:outline-none transition-colors"
+                  className="block w-full min-h-[36px] bg-transparent border-b border-[var(--border-gold)] focus:border-[var(--accent)] text-center text-[14px] sm:text-[15px] text-[var(--foreground)] placeholder:text-[var(--muted)]/45 focus:outline-none transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={query.trim().length < 2}
-                  className="mt-3.5 sm:mt-4 min-h-[42px] inline-flex items-center justify-center gap-2 px-6 py-2 bg-[var(--accent)] text-[#fbf8f3] font-serif-caps text-[10.5px] tracking-[0.2em] uppercase hover:bg-[var(--accent-hover)] disabled:opacity-65 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+                  className="mt-3 sm:mt-3.5 mx-auto min-h-[40px] inline-flex items-center justify-center gap-2 px-6 py-2 bg-[var(--accent)] text-[#fbf8f3] font-serif-caps text-[10.5px] tracking-[0.2em] uppercase hover:bg-[var(--accent-hover)] disabled:opacity-65 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>Open Invite</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
