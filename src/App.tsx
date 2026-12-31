@@ -9,6 +9,8 @@ import type {
 import { matchGuestName } from './lib/fuzzyMatch';
 import { assignUniqueIntroMessages, getPersonalIntroMessage } from './lib/introMessages';
 import { ambientAudio } from './lib/audioEngine';
+import { ALL_INNER_FRAME_URLS } from './lib/eventThemes';
+import { resolvePublicAssetUrl } from './lib/publicAsset';
 import { AmbientBackdrop } from './components/PatrikaShell';
 import { GatefoldIntro } from './components/GatefoldIntro';
 import { InviteDeck } from './components/InviteDeck';
@@ -114,11 +116,12 @@ export default function App() {
     };
   }, []);
 
-  // Attempt default-on playback on load; if the browser blocks unmuted autoplay,
-  // start seamlessly on the very first tap, click, or keypress anywhere on the page.
+  // Attempt default-on playback shortly after first paint so the 4.9MB soundtrack never slows down
+  // the initial cover artwork; if autoplay is blocked, start on the very first interaction.
   useEffect(() => {
     if (!side) return;
     let cancelled = false;
+    let startTimer: number | null = null;
 
     const removeUnlockListeners = () => {
       window.removeEventListener('pointerdown', unlockAudio);
@@ -148,17 +151,54 @@ export default function App() {
       void tryStart();
     };
 
-    void tryStart().then((started) => {
-      if (cancelled || started || musicMutedRef.current) return;
-      window.addEventListener('pointerdown', unlockAudio, { passive: true });
-      window.addEventListener('touchstart', unlockAudio, { passive: true });
-      window.addEventListener('click', unlockAudio, { passive: true });
-      window.addEventListener('keydown', unlockAudio);
-    });
+    // Register unlock listeners immediately so even a super-fast tap starts music cleanly.
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('touchstart', unlockAudio, { passive: true });
+    window.addEventListener('click', unlockAudio, { passive: true });
+    window.addEventListener('keydown', unlockAudio);
+
+    startTimer = window.setTimeout(() => {
+      void tryStart();
+    }, 450);
 
     return () => {
       cancelled = true;
+      if (startTimer !== null) window.clearTimeout(startTimer);
       removeUnlockListeners();
+    };
+  }, [side]);
+
+  // Silently warm inside stationery frames & portraits during idle time once the cover has painted,
+  // so opening the palace doors and flipping pages feels instantaneous.
+  useEffect(() => {
+    if (!side) return;
+    const urls = [
+      ...ALL_INNER_FRAME_URLS,
+      resolvePublicAssetUrl('assets/aistudio/1N5A1365_Large_e2cf0eb7.jpeg'),
+      resolvePublicAssetUrl('assets/aistudio/1N5A1188_Large_844122a0.jpeg'),
+    ];
+    let cancelled = false;
+    const warm = () => {
+      if (cancelled) return;
+      for (const url of urls) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+      }
+    };
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+    const cancelRic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+    if (ric) {
+      const id = ric(warm, { timeout: 1800 });
+      return () => {
+        cancelled = true;
+        cancelRic?.(id);
+      };
+    }
+    const timer = window.setTimeout(warm, 1100);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
     };
   }, [side]);
 

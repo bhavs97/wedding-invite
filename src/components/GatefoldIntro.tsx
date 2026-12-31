@@ -303,6 +303,7 @@ export function GatefoldIntro({
               draggable={false}
               loading="eager"
               decoding="sync"
+              fetchPriority="high"
               className="block w-full h-full object-cover select-none"
             />
             {/* Unclipped full-frame pearl veil keeping lower text crisp while leaving the upper arch natural */}
@@ -444,12 +445,12 @@ export function GatefoldIntro({
                       <filter
                         id="ambientPhotoBlur"
                         filterUnits="userSpaceOnUse"
-                        x="-60"
-                        y="-60"
-                        width="440"
-                        height="360"
+                        x="-24"
+                        y="-24"
+                        width="368"
+                        height="288"
                       >
-                        <feGaussianBlur stdDeviation="18" />
+                        <feGaussianBlur stdDeviation="14" />
                       </filter>
                       <linearGradient id="ambientBottomFade" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="white" stopOpacity="1" />
