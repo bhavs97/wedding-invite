@@ -114,6 +114,54 @@ export default function App() {
     };
   }, []);
 
+  // Attempt default-on playback on load; if the browser blocks unmuted autoplay,
+  // start seamlessly on the very first tap, click, or keypress anywhere on the page.
+  useEffect(() => {
+    if (!side) return;
+    let cancelled = false;
+
+    const removeUnlockListeners = () => {
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('touchstart', unlockAudio);
+      window.removeEventListener('click', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+    };
+
+    const tryStart = async () => {
+      if (cancelled || musicMutedRef.current || ambientAudio.getIsPlaying()) return false;
+      const started = await ambientAudio.start();
+      if (cancelled) return false;
+      if (started) {
+        setMusicOn(true);
+        removeUnlockListeners();
+      }
+      return started;
+    };
+
+    const unlockAudio = (event: Event) => {
+      if (musicMutedRef.current || ambientAudio.getIsPlaying()) {
+        removeUnlockListeners();
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (target?.closest?.('[data-sound-toggle]')) return;
+      void tryStart();
+    };
+
+    void tryStart().then((started) => {
+      if (cancelled || started || musicMutedRef.current) return;
+      window.addEventListener('pointerdown', unlockAudio, { passive: true });
+      window.addEventListener('touchstart', unlockAudio, { passive: true });
+      window.addEventListener('click', unlockAudio, { passive: true });
+      window.addEventListener('keydown', unlockAudio);
+    });
+
+    return () => {
+      cancelled = true;
+      removeUnlockListeners();
+    };
+  }, [side]);
+
   const startMusicIfAllowed = async () => {
     if (musicMutedByUser || ambientAudio.getIsPlaying()) return;
     const started = await ambientAudio.start();
@@ -205,6 +253,7 @@ export default function App() {
         >
           <button
             type="button"
+            data-sound-toggle="true"
             onClick={handleToggleMusic}
             aria-label={musicOn ? 'Mute background music' : 'Play background music'}
             title={musicOn ? 'Mute music' : 'Play music'}

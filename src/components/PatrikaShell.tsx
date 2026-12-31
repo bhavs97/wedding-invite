@@ -316,6 +316,7 @@ interface PatrikaLeafProps {
   showCornerHint?: boolean;
   className?: string;
   contentClassName?: string;
+  contentStyle?: CSSProperties;
   /** Custom Mughal watercolor stationery frame URL for this leaf */
   frameUrl?: string;
 }
@@ -328,6 +329,7 @@ export function PatrikaLeaf({
   showCornerHint = false,
   className = '',
   contentClassName = '',
+  contentStyle,
   frameUrl = DEFAULT_INNER_FRAME_URL,
 }: PatrikaLeafProps) {
   return (
@@ -369,9 +371,12 @@ export function PatrikaLeaf({
       {/* Safe inner zone inside every scalloped arch, clear of top ornaments and softly framed above the palace */}
       <div
         className={`relative z-10 w-full h-full min-h-0 flex flex-col items-center justify-center text-center ${
-          contentClassName || 'px-[14%] pt-[27%] pb-[20%]'
+          contentClassName || 'px-[14%]'
         }`}
-        style={{ textShadow: '0 1px 6px rgba(252,250,245,0.86)' }}
+        style={{
+          textShadow: '0 1px 6px rgba(252,250,245,0.86)',
+          ...contentStyle,
+        }}
       >
         {children}
       </div>

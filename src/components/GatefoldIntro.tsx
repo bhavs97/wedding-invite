@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { CoupleMeta, GuestRecord, MatchCandidate } from '../types/invite';
+import { resolvePublicAssetUrl } from '../lib/publicAsset';
 import {
   BrandMonogram,
   CornerBotanicalSprig,
@@ -8,6 +9,10 @@ import {
   OrnateDivider,
   patrikaCoverArchUrl,
 } from './PatrikaShell';
+
+const COVER_SUNSET_PHOTO_URL = resolvePublicAssetUrl(
+  'assets/aistudio/1N5A1165_Large_33cc47e8.jpeg'
+);
 
 interface GatefoldIntroProps {
   meta?: CoupleMeta;
@@ -300,11 +305,16 @@ export function GatefoldIntro({
               decoding="sync"
               className="block w-full h-full object-cover select-none"
             />
+            {/* Unclipped full-frame pearl veil keeping lower text crisp while leaving the upper arch natural */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(ellipse 68% 44% at 50% 56%, rgba(253,251,249,0.94) 0%, rgba(253,251,249,0.88) 44%, rgba(253,251,249,0.70) 66%, rgba(253,251,249,0.34) 84%, rgba(253,251,249,0) 100%)',
+                  mode === 'lookup'
+                    ? 'radial-gradient(ellipse 72% 32% at 50% 70%, rgba(253,251,249,0.92) 0%, rgba(253,251,249,0.82) 44%, rgba(253,251,249,0.48) 72%, rgba(253,251,249,0) 100%)'
+                    : mode === 'disambiguate'
+                      ? 'radial-gradient(ellipse 76% 52% at 50% 54%, rgba(253,251,249,0.97) 0%, rgba(253,251,249,0.93) 50%, rgba(253,251,249,0.76) 72%, rgba(253,251,249,0.34) 88%, rgba(253,251,249,0) 100%)'
+                      : 'radial-gradient(ellipse 68% 44% at 50% 56%, rgba(253,251,249,0.94) 0%, rgba(253,251,249,0.88) 44%, rgba(253,251,249,0.70) 66%, rgba(253,251,249,0.34) 84%, rgba(253,251,249,0) 100%)',
               }}
             />
             <div className="absolute inset-0 border border-[#bfa568]/60 pointer-events-none" />
@@ -347,14 +357,22 @@ export function GatefoldIntro({
             width: 'var(--cover-w)',
             height: 'var(--cover-h)',
             boxSizing: 'border-box',
-            paddingTop: 'calc(var(--cover-h) * 0.30)',
-            paddingBottom: 'calc(var(--cover-h) * 0.14)',
-            paddingLeft: '24px',
-            paddingRight: '24px',
+            paddingTop:
+              mode === 'lookup'
+                ? 'calc(var(--cover-h) * 0.182)'
+                : mode === 'disambiguate'
+                  ? 'calc(var(--cover-h) * 0.275)'
+                  : 'calc(var(--cover-h) * 0.305)',
+            paddingBottom:
+              mode === 'disambiguate'
+                ? 'calc(var(--cover-h) * 0.14)'
+                : 'calc(var(--cover-h) * 0.085)',
+            paddingLeft: '20px',
+            paddingRight: '20px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            justifyContent: 'center',
+            justifyContent: mode === 'lookup' ? 'flex-start' : 'center',
             textAlign: 'center',
             overflow: 'hidden',
           }}
@@ -388,88 +406,260 @@ export function GatefoldIntro({
           {mode === 'lookup' && meta && (
             <div
               style={{
-                width: 'calc(var(--cover-w) - 48px)',
+                width: 'calc(var(--cover-w) - 40px)',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              {/* Botanical monogram choreography nestled cleanly below the 3 hanging lanterns */}
-              <BrandMonogram
-                animate="intro"
-                className="shrink-0"
-                sizeClass="w-[clamp(58px,15.5vw,82px)]"
-              />
-
-              {/* Unboxed royal couple typography framed by delicate sliding botanical sprigs */}
-              <div
-                style={{
-                  width: 'min(320px, calc(var(--cover-w) - 44px))',
-                  marginTop: 'clamp(2px, 0.7vh, 8px)',
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '10px',
-                  flexShrink: 0,
-                }}
-              >
-                <CornerBotanicalSprig side="left" className="shrink-0" />
+              {/* Sunset closeup masked to a true feathered Mughal ogee arch, backed by a softly blurred bokeh echo filling the full arch width */}
+              <div className="animate-fade-up-fast-1 relative flex flex-col items-center shrink-0">
+                {/* Ambient blurred echo of the exact same photo filling the full scalloped gold arch behind the sharp portrait */}
                 <div
-                  className="animate-fade-up-delay-1 flex flex-col items-center leading-none shrink-0"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 z-0"
                   style={{
-                    textShadow: '0 1px 6px rgba(253,251,249,0.88)',
+                    top: '-4px',
+                    width: 'calc(var(--cover-w) * 0.78)',
+                    height: 'calc(var(--cover-h) * 0.29)',
                   }}
                 >
+                  <svg
+                    viewBox="0 0 320 240"
+                    className="block w-full h-full select-none"
+                    preserveAspectRatio="none"
+                  >
+                    <defs>
+                      <filter
+                        id="ambientArchMaskBlur"
+                        filterUnits="userSpaceOnUse"
+                        x="-40"
+                        y="-40"
+                        width="400"
+                        height="320"
+                      >
+                        <feGaussianBlur stdDeviation="11" />
+                      </filter>
+                      <filter
+                        id="ambientPhotoBlur"
+                        filterUnits="userSpaceOnUse"
+                        x="-60"
+                        y="-60"
+                        width="440"
+                        height="360"
+                      >
+                        <feGaussianBlur stdDeviation="18" />
+                      </filter>
+                      <linearGradient id="ambientBottomFade" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="white" stopOpacity="1" />
+                        <stop offset="62%" stopColor="white" stopOpacity="0.95" />
+                        <stop offset="84%" stopColor="white" stopOpacity="0.42" />
+                        <stop offset="98%" stopColor="white" stopOpacity="0" />
+                      </linearGradient>
+                      <mask
+                        id="ambientShapeMask"
+                        maskUnits="userSpaceOnUse"
+                        x="0"
+                        y="0"
+                        width="320"
+                        height="240"
+                      >
+                        <path
+                          d="M160 14 C188 28, 224 40, 256 66 C282 88, 298 114, 300 148 L300 226 L20 226 L20 148 C22 114, 38 88, 64 66 C96 40, 132 28, 160 14 Z"
+                          fill="white"
+                          filter="url(#ambientArchMaskBlur)"
+                        />
+                      </mask>
+                      <mask
+                        id="ambientFadeMask"
+                        maskUnits="userSpaceOnUse"
+                        x="0"
+                        y="0"
+                        width="320"
+                        height="240"
+                      >
+                        <rect
+                          x="0"
+                          y="0"
+                          width="320"
+                          height="240"
+                          fill="url(#ambientBottomFade)"
+                        />
+                      </mask>
+                    </defs>
+                    <g mask="url(#ambientFadeMask)">
+                      <g mask="url(#ambientShapeMask)" opacity="0.86">
+                        <image
+                          href={COVER_SUNSET_PHOTO_URL}
+                          x="-24"
+                          y="-24"
+                          width="368"
+                          height="288"
+                          preserveAspectRatio="xMidYMin slice"
+                          filter="url(#ambientPhotoBlur)"
+                        />
+                        <rect x="0" y="0" width="320" height="240" fill="#fdf6ef" opacity="0.22" />
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+
+                {/* Crisp foreground portrait — exact approved size & alignment untouched */}
+                <div
+                  className="relative z-10"
+                  style={{
+                    width: 'clamp(172px, 47vw, 204px)',
+                    height: 'clamp(182px, 25dvh, 218px)',
+                  }}
+                >
+                  <svg
+                    viewBox="0 0 204 218"
+                    role="img"
+                    aria-label={`${meta.primaryName} and ${meta.partnerName}`}
+                    className="block w-full h-full select-none"
+                  >
+                    <defs>
+                      <filter
+                        id="coverArchBlur"
+                        filterUnits="userSpaceOnUse"
+                        x="-32"
+                        y="-32"
+                        width="268"
+                        height="282"
+                      >
+                        <feGaussianBlur stdDeviation="8" />
+                      </filter>
+                      <linearGradient id="coverArchBottomFade" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="white" stopOpacity="1" />
+                        <stop offset="68%" stopColor="white" stopOpacity="1" />
+                        <stop offset="86%" stopColor="white" stopOpacity="0.48" />
+                        <stop offset="99%" stopColor="white" stopOpacity="0" />
+                      </linearGradient>
+                      {/* True Mughal ogee arch contour with soft Gaussian feathered edges */}
+                      <mask
+                        id="coverArchShapeMask"
+                        maskUnits="userSpaceOnUse"
+                        x="0"
+                        y="0"
+                        width="204"
+                        height="218"
+                      >
+                        <path
+                          d="M102 16 C118 32, 146 38, 166 56 C181 70, 189 86, 189 108 L189 204 L15 204 L15 108 C15 86, 23 70, 38 56 C58 38, 86 32, 102 16 Z"
+                          fill="white"
+                          filter="url(#coverArchBlur)"
+                        />
+                      </mask>
+                      {/* Pure alpha dissolve along the lower base behind the RB crest seal */}
+                      <mask
+                        id="coverArchFadeMask"
+                        maskUnits="userSpaceOnUse"
+                        x="0"
+                        y="0"
+                        width="204"
+                        height="218"
+                      >
+                        <rect
+                          x="0"
+                          y="0"
+                          width="204"
+                          height="218"
+                          fill="url(#coverArchBottomFade)"
+                        />
+                      </mask>
+                    </defs>
+                    <g mask="url(#coverArchFadeMask)">
+                      <image
+                        href={COVER_SUNSET_PHOTO_URL}
+                        x="0"
+                        y="0"
+                        width="204"
+                        height="218"
+                        preserveAspectRatio="xMidYMin slice"
+                        mask="url(#coverArchShapeMask)"
+                      />
+                    </g>
+                  </svg>
+                </div>
+
+                {/* Enlarged ivory crest seal holding the RB monogram dead-center beneath the arch photo */}
+                <div className="-mt-8 relative z-20 w-[66px] h-[66px] sm:w-[74px] sm:h-[74px] rounded-full bg-[#fcfaf5]/95 border border-[#bfa568]/80 shadow-[0_7px_18px_-6px_rgba(78,56,48,0.28)] flex items-center justify-center">
+                  <BrandMonogram
+                    animate="bloom"
+                    sizeClass="w-[50px] sm:w-[56px]"
+                  />
+                </div>
+              </div>
+
+              {/* Symmetrical 3-column grid locking "weds" exactly under the RB crest seal center */}
+              <div
+                className="animate-fade-up-fast-1"
+                style={{
+                  width: 'min(352px, calc(var(--cover-w) - 24px))',
+                  marginTop: 'clamp(5px, 0.9vh, 10px)',
+                  display: 'grid',
+                  gridTemplateColumns: '1fr auto 1fr',
+                  alignItems: 'center',
+                  columnGap: '5px',
+                  flexShrink: 0,
+                  textShadow:
+                    '0 1px 8px rgba(253,251,249,0.98), 0 0 16px rgba(253,251,249,0.92)',
+                }}
+              >
+                <div className="flex items-center justify-end gap-1 min-w-0">
+                  <CornerBotanicalSprig side="left" className="shrink-0 w-6 h-8 sm:w-7 sm:h-9" />
                   <h1
-                    className="font-serif-caps font-semibold tracking-[0.18em] text-[var(--accent)] uppercase"
-                    style={{ fontSize: 'clamp(1.12rem, 4.1vw, 1.64rem)' }}
+                    className="font-serif-caps font-semibold tracking-[0.11em] text-[var(--accent)] uppercase leading-none whitespace-nowrap"
+                    style={{ fontSize: 'clamp(0.98rem, 3.4vw, 1.24rem)' }}
                   >
                     {meta.primaryName}
                   </h1>
-                  <span
-                    className="my-0.5 font-display italic tracking-[0.06em] text-[var(--sage)]"
-                    style={{ fontSize: 'clamp(0.88rem, 2.8vw, 1.04rem)' }}
-                  >
-                    weds
-                  </span>
+                </div>
+                <span
+                  className="font-display italic font-medium text-[var(--sage)] leading-none text-center px-0.5 translate-y-[1px]"
+                  style={{ fontSize: 'clamp(0.84rem, 2.6vw, 1rem)' }}
+                >
+                  weds
+                </span>
+                <div className="flex items-center justify-start gap-1 min-w-0">
                   <h1
-                    className="font-serif-caps font-semibold tracking-[0.18em] text-[var(--accent)] uppercase"
-                    style={{ fontSize: 'clamp(1.12rem, 4.1vw, 1.64rem)' }}
+                    className="font-serif-caps font-semibold tracking-[0.11em] text-[var(--accent)] uppercase leading-none whitespace-nowrap"
+                    style={{ fontSize: 'clamp(0.98rem, 3.4vw, 1.24rem)' }}
                   >
                     {meta.partnerName}
                   </h1>
+                  <CornerBotanicalSprig side="right" className="shrink-0 w-6 h-8 sm:w-7 sm:h-9" />
                 </div>
-                <CornerBotanicalSprig side="right" className="shrink-0" />
               </div>
 
               {/* Shared #TheJuneTheory note with subtle luminous pearl halo */}
               <div
-                className="animate-fade-up-delay-2"
+                className="animate-fade-up-fast-2"
                 style={{
-                  width: 'min(300px, calc(var(--cover-w) - 52px))',
-                  marginTop: 'clamp(8px, 1.4vh, 16px)',
+                  width: 'min(296px, calc(var(--cover-w) - 48px))',
+                  marginTop: 'clamp(6px, 1vh, 11px)',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
                   flexShrink: 0,
-                  textShadow: '0 1px 6px rgba(253,251,249,0.88)',
+                  textShadow:
+                    '0 1px 8px rgba(253,251,249,0.98), 0 0 16px rgba(253,251,249,0.92)',
                 }}
               >
                 <span
                   className="font-display italic font-bold gold-emblem-deep tracking-[0.03em] leading-none"
-                  style={{ fontSize: 'clamp(0.95rem, 3.2vw, 1.16rem)' }}
+                  style={{ fontSize: 'clamp(0.94rem, 3vw, 1.12rem)' }}
                 >
                   #TheJuneTheory
                 </span>
                 <p
                   className="font-display italic font-semibold text-[#2c211f]"
                   style={{
-                    width: 'min(296px, calc(var(--cover-w) - 52px))',
-                    marginTop: '5px',
-                    fontSize: 'clamp(12px, 2.8vw, 14px)',
-                    lineHeight: 1.36,
+                    width: 'min(288px, calc(var(--cover-w) - 48px))',
+                    marginTop: '3px',
+                    fontSize: 'clamp(11px, 2.5vw, 12.8px)',
+                    lineHeight: 1.32,
                     textAlign: 'center',
                   }}
                 >
@@ -480,10 +670,10 @@ export function GatefoldIntro({
               {/* Minimal hairline input & dead-center dusty mauve-rose CTA */}
               <form
                 onSubmit={handleSubmit}
-                className="animate-fade-up-delay-3"
+                className="animate-fade-up-fast-2"
                 style={{
-                  width: 'min(236px, calc(var(--cover-w) - 72px))',
-                  marginTop: 'clamp(8px, 1.6vh, 18px)',
+                  width: 'min(228px, calc(var(--cover-w) - 68px))',
+                  marginTop: 'clamp(8px, 1.3vh, 14px)',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -545,10 +735,14 @@ export function GatefoldIntro({
 
           {mode === 'disambiguate' && (
             <div
-              className="animate-fade-up-fast-1 flex flex-col items-center justify-between h-full py-2"
-              style={{ width: 'min(290px, calc(var(--cover-w) - 56px))' }}
+              className="animate-fade-up-fast-1 flex flex-col items-center justify-center gap-3 w-full max-h-full py-2"
+              style={{
+                width: 'min(290px, calc(var(--cover-w) - 56px))',
+                textShadow:
+                  '0 1px 8px rgba(253,251,249,0.98), 0 0 16px rgba(253,251,249,0.92)',
+              }}
             >
-              <div className="flex flex-col items-center">
+              <div className="flex flex-col items-center shrink-0">
                 <p className="font-serif-caps text-[9.5px] tracking-[0.24em] text-[var(--gold-text)] uppercase mb-1">
                   Confirm Your Name
                 </p>
@@ -564,7 +758,7 @@ export function GatefoldIntro({
                 <OrnateDivider className="mt-3" />
               </div>
 
-              <div className="w-full max-h-[250px] overflow-y-auto border-t border-[var(--border)] my-2">
+              <div className="w-full flex-1 min-h-0 max-h-[250px] overflow-y-auto border-t border-[var(--border)]">
                 {candidates.map(({ guest }) => (
                   <button
                     key={guest.id}

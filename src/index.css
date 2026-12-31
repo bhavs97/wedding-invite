@@ -380,7 +380,7 @@
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 }
 
@@ -412,13 +412,13 @@
       0 6px 18px -8px rgba(88, 66, 68, 0.12);
   }
   18% {
-    transform: translate3d(-24px, -2px, 0) rotate(-0.7deg);
+    transform: translate3d(-22px, 0, 0);
     box-shadow:
       12px 6px 26px -10px rgba(68, 50, 42, 0.28),
       0 24px 52px -24px rgba(88, 66, 68, 0.26);
   }
   32% {
-    transform: translate3d(-14px, -1px, 0) rotate(-0.35deg);
+    transform: translate3d(-10px, 0, 0);
     box-shadow:
       8px 4px 20px -10px rgba(68, 50, 42, 0.22),
       0 24px 52px -24px rgba(88, 66, 68, 0.24);
@@ -654,7 +654,7 @@
 
 .animate-page-peek {
   transform-origin: left bottom;
-  animation: pagePeek 4.2s cubic-bezier(0.32, 0.08, 0.22, 1) 900ms infinite;
+  animation: pagePeek 3.8s cubic-bezier(0.32, 0.08, 0.22, 1) 800ms 2 none;
 }
 
 .animate-swipe-chevron {

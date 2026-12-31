@@ -1,3 +1,5 @@
+import { resolvePublicAssetUrl } from './publicAsset';
+
 /**
  * Gentle ambient background music engine powered by the uploaded
  * Jashn-E-Bahaara instrumental flute track.
@@ -6,21 +8,7 @@ const UPLOADED_AUDIO_RELATIVE_PATH =
   'assets/aistudio/Naveen_Kumar_-_Jashn_E_Bahaara_Instrumental_-_Flute__mp3.pm__84842dba.mp3';
 const TARGET_AUDIO_VOLUME = 0.36;
 
-function resolveCustomAudioUrl(): string {
-  if (typeof window === 'undefined') {
-    return `./${UPLOADED_AUDIO_RELATIVE_PATH}`;
-  }
-  const path = window.location.pathname;
-  const sideMatch = path.match(/^(.*)\/(bhavya|rajvi)(\/|$)/i);
-  const base = sideMatch
-    ? `${sideMatch[1]}/`
-    : path.endsWith('/')
-      ? path
-      : path.replace(/[^/]*$/, '');
-  return `${base}${UPLOADED_AUDIO_RELATIVE_PATH}`;
-}
-
-const CUSTOM_AUDIO_URL: string | null = resolveCustomAudioUrl();
+const CUSTOM_AUDIO_URL: string | null = resolvePublicAssetUrl(UPLOADED_AUDIO_RELATIVE_PATH);
 
 // Warm F major 7 / Dm9 / Bb maj7 / C9 progression (gentle fallback if custom audio is absent)
 const CHORD_PROGRESSION: number[][] = [

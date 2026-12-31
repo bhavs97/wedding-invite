@@ -3,7 +3,9 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
 } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import type { CoupleMeta, GuestRecord, WeddingEvent } from '../types/invite';
@@ -14,12 +16,20 @@ import {
   INTRO_FRAME_URL,
   getEventTheme,
 } from '../lib/eventThemes';
+import { resolvePublicAssetUrl } from '../lib/publicAsset';
 import {
   BrandMonogram,
   JuneTheoryMark,
   OrnateDivider,
   PatrikaLeaf,
 } from './PatrikaShell';
+
+const INTRO_ARCH_PHOTO_URL = resolvePublicAssetUrl(
+  'assets/aistudio/1N5A1365_Large_e2cf0eb7.jpeg'
+);
+const CLOSING_PAVILION_PHOTO_URL = resolvePublicAssetUrl(
+  'assets/aistudio/1N5A1188_Large_844122a0.jpeg'
+);
 
 interface InviteDeckProps {
   meta: CoupleMeta;
@@ -41,6 +51,151 @@ const FLIP_DURATION_MS = 680;
 const DRAG_WIDTH_FACTOR = 0.92;
 const DRAG_EASING = 'cubic-bezier(0.25, 0.55, 0.35, 1)';
 const TAP_EASING = 'cubic-bezier(0.25, 0.65, 0.35, 1)';
+
+/**
+ * Ornate miniature Mughal jharokha / scalloped door-arch frame for the Page 0 portrait.
+ * Crisp vector gold molding, twin slender side columns, cusped arch crown, finial & stepped sill.
+ */
+function JharokhaArchFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative mt-2 inline-flex flex-col items-center">
+      {/* Outer decorative architectural housing with crisp ogee SVG fill & soft depth shadow */}
+      <div className="relative px-[11px] pt-[15px] pb-[9px] drop-shadow-[0_10px_18px_rgba(78,56,48,0.22)]">
+        {/* Crisp vector jharokha border: parchment fill, outer antique-gold arch, scalloped inner rim, twin pilasters & apex finial */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 164 176"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+        >
+          <defs>
+            <linearGradient id="jharokhaBg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#fdf9f0" stopOpacity="0.97" />
+              <stop offset="100%" stopColor="#f5ecdd" stopOpacity="0.96" />
+            </linearGradient>
+            <linearGradient id="jharokhaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#d8be80" />
+              <stop offset="35%" stopColor="#b89348" />
+              <stop offset="68%" stopColor="#e2cb92" />
+              <stop offset="100%" stopColor="#94702f" />
+            </linearGradient>
+          </defs>
+          {/* Outer arched door frame silhouette with parchment fill */}
+          <path
+            d="M82 3 C86 10, 96 14, 108 18 C134 28, 157 52, 157 84 L157 167 L7 167 L7 84 C7 52, 30 28, 56 18 C68 14, 78 10, 82 3 Z"
+            fill="url(#jharokhaBg)"
+            stroke="url(#jharokhaGold)"
+            strokeWidth="2.1"
+          />
+          {/* Inner delicate double hairline */}
+          <path
+            d="M82 9 C86 15, 95 19, 106 23 C129 32, 151 54, 151 84 L151 163 L13 163 L13 84 C13 54, 35 32, 58 23 C69 19, 78 15, 82 9 Z"
+            fill="none"
+            stroke="#c9ab67"
+            strokeWidth="0.9"
+            strokeOpacity="0.85"
+          />
+          {/* Delicate scalloped cusp accent tracing the arch peak */}
+          <path
+            d="M20 82 Q24 66 33 58 Q36 44 50 38 Q56 26 70 23 Q77 15 82 12 Q87 15 94 23 Q108 26 114 38 Q128 44 131 58 Q140 66 144 82"
+            fill="none"
+            stroke="#b89348"
+            strokeWidth="0.85"
+            strokeOpacity="0.72"
+          />
+          {/* Slender twin palace doorway pilasters on left & right */}
+          <line x1="16" y1="86" x2="16" y2="163" stroke="#b89348" strokeWidth="1" strokeOpacity="0.65" />
+          <line x1="148" y1="86" x2="148" y2="163" stroke="#b89348" strokeWidth="1" strokeOpacity="0.65" />
+          <line x1="10" y1="84" x2="18" y2="84" stroke="#9e7834" strokeWidth="1.2" />
+          <line x1="146" y1="84" x2="154" y2="84" stroke="#9e7834" strokeWidth="1.2" />
+          {/* Tiny kalash finial diamond at arch crown */}
+          <circle cx="82" cy="1.5" r="2.1" fill="#c9a556" />
+          <path d="M82 3.5 L84.5 7 L82 10 L79.5 7 Z" fill="#b89348" opacity="0.85" />
+          {/* Subtle blush-gold dot flourishes at column capitals */}
+          <circle cx="14" cy="89" r="1.4" fill="#c98e9d" opacity="0.8" />
+          <circle cx="150" cy="89" r="1.4" fill="#c98e9d" opacity="0.8" />
+          {/* Stepped palace sill plinth */}
+          <rect x="2" y="166.5" width="160" height="4.5" rx="1.5" fill="url(#jharokhaGold)" />
+          <rect x="6" y="171.5" width="152" height="2.2" rx="1" fill="#9a7533" opacity="0.55" />
+        </svg>
+
+        {/* Recessed ivory mat holding the arched photo */}
+        <div className="relative p-[2.5px] rounded-t-full rounded-b-[5px] border border-[#bfa262]/75 bg-[#fcfaf5] shadow-[inset_0_2px_6px_rgba(78,56,48,0.18)]">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Wide sculpted palace haveli doorway frame for the closing lakeside pavilion photograph.
+ * Echoes the white scalloped arches inside the photo with antique-gold molding & stepped sill.
+ */
+function PavilionDoorFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative mt-2 inline-flex flex-col items-center">
+      <div className="relative px-[11px] pt-[12px] pb-[9px] drop-shadow-[0_10px_18px_rgba(78,56,48,0.2)]">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 190 124"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+        >
+          <defs>
+            <linearGradient id="pavilionBg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#fdf9f0" stopOpacity="0.97" />
+              <stop offset="100%" stopColor="#f5ecdd" stopOpacity="0.96" />
+            </linearGradient>
+            <linearGradient id="pavilionGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#d8be80" />
+              <stop offset="40%" stopColor="#b89348" />
+              <stop offset="72%" stopColor="#e2cb92" />
+              <stop offset="100%" stopColor="#94702f" />
+            </linearGradient>
+          </defs>
+          {/* Outer arched lintel doorway border with crisp parchment fill */}
+          <path
+            d="M7 115 L7 25 Q7 11 22 11 L78 11 Q90 11 95 4 Q100 11 112 11 L168 11 Q183 11 183 25 L183 115 Z"
+            fill="url(#pavilionBg)"
+            stroke="url(#pavilionGold)"
+            strokeWidth="2"
+          />
+          {/* Inner delicate double border */}
+          <path
+            d="M12 111 L12 26 Q12 16 23 16 L79 16 Q90 16 95 10 Q100 16 111 16 L167 16 Q178 16 178 26 L178 111 Z"
+            fill="none"
+            stroke="#c9ab67"
+            strokeWidth="0.9"
+            strokeOpacity="0.82"
+          />
+          {/* Subtle triple-cusp lintel motif across top arch matching the pavilion photo */}
+          <path
+            d="M36 16 Q50 10 64 16 Q79 9 95 10 Q111 9 126 16 Q140 10 154 16"
+            fill="none"
+            stroke="#b89348"
+            strokeWidth="0.85"
+            strokeOpacity="0.7"
+          />
+          {/* Twin doorway side pilaster lines & corner rosettes */}
+          <line x1="15" y1="30" x2="15" y2="111" stroke="#b89348" strokeWidth="0.9" strokeOpacity="0.58" />
+          <line x1="175" y1="30" x2="175" y2="111" stroke="#b89348" strokeWidth="0.9" strokeOpacity="0.58" />
+          <circle cx="15" cy="24" r="1.5" fill="#c98e9d" opacity="0.8" />
+          <circle cx="175" cy="24" r="1.5" fill="#c98e9d" opacity="0.8" />
+          {/* Tiny crown pearl above apex */}
+          <circle cx="95" cy="2.2" r="1.8" fill="#c9a556" />
+          {/* Stepped marble/gold base sill */}
+          <rect x="2" y="114.5" width="186" height="4.2" rx="1.4" fill="url(#pavilionGold)" />
+          <rect x="6" y="119.2" width="178" height="2" rx="1" fill="#9a7533" opacity="0.52" />
+        </svg>
+
+        <div className="relative p-[2.5px] rounded-t-[13px] rounded-b-[4px] border border-[#bfa262]/70 bg-[#fcfaf5] shadow-[inset_0_2px_6px_rgba(78,56,48,0.16)]">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function InviteDeck({
   meta,
@@ -111,10 +266,14 @@ export function InviteDeck({
     []
   );
 
-  // Eagerly decode all stationery frames into GPU memory right on mount so flips never glitch or delay
+  // Eagerly decode all stationery frames and portraits into GPU memory right on mount so flips never glitch or delay
   useEffect(() => {
     const imgs: HTMLImageElement[] = [];
-    for (const url of ALL_INNER_FRAME_URLS) {
+    for (const url of [
+      ...ALL_INNER_FRAME_URLS,
+      INTRO_ARCH_PHOTO_URL,
+      CLOSING_PAVILION_PHOTO_URL,
+    ]) {
       const img = new Image();
       img.decoding = 'sync';
       img.src = url;
@@ -422,18 +581,65 @@ export function InviteDeck({
     return DEFAULT_INNER_FRAME_URL;
   };
 
-  const getLeafPadding = (idx: number) => {
-    // Tall 9:16 frames give generous clear ivory space between the short high lanterns and softly misted bottom palace
-    if (isSummaryPage(idx)) return 'pt-[21%] pb-[22%] px-[13%]';
-    if (idx === 0) return 'pt-[18%] pb-[19%] px-[11.5%]';
-    if (isFamilyPage(idx)) return 'pt-[21%] pb-[22%] px-[12.5%]';
+  // True height-based padding (CSS padding-top % resolves against WIDTH, not height!)
+  // Measured directly from each 768×1376 frame's exact lantern tips and palace baseline.
+  const getLeafContentStyle = (idx: number): CSSProperties => {
+    if (isSummaryPage(idx)) {
+      return {
+        paddingTop: 'calc(var(--arch-h) * 0.258)',
+        paddingBottom: 'calc(var(--arch-h) * 0.13)',
+        paddingLeft: '12.5%',
+        paddingRight: '12.5%',
+      };
+    }
+    if (idx === 0) {
+      return {
+        paddingTop: 'calc(var(--arch-h) * 0.265)',
+        paddingBottom: 'calc(var(--arch-h) * 0.145)',
+        paddingLeft: '12%',
+        paddingRight: '12%',
+      };
+    }
+    if (isFamilyPage(idx)) {
+      return {
+        paddingTop: 'calc(var(--arch-h) * 0.258)',
+        paddingBottom: 'calc(var(--arch-h) * 0.13)',
+        paddingLeft: '12.5%',
+        paddingRight: '12.5%',
+      };
+    }
 
     const ev = getEventAtPage(idx);
-    if (ev?.id === '1st-mar-sangeet') return 'pt-[20%] pb-[23%] px-[13%]';
-    if (ev?.id === '4th-mar-reception') return 'pt-[20%] pb-[23%] px-[13%]';
-    if (ev?.id === '2nd-mar-wedding') return 'pt-[22%] pb-[25%] px-[13%]';
-    if (ev?.id === '1st-mar-haldi') return 'pt-[20%] pb-[24%] px-[13%]';
-    return 'pt-[19%] pb-[22%] px-[13%]';
+    if (ev?.id === '2nd-mar-wedding') {
+      return {
+        paddingTop: 'calc(var(--arch-h) * 0.22)',
+        paddingBottom: 'calc(var(--arch-h) * 0.18)',
+        paddingLeft: '13%',
+        paddingRight: '13%',
+      };
+    }
+    if (ev?.id === '1st-mar-haldi') {
+      return {
+        paddingTop: 'calc(var(--arch-h) * 0.195)',
+        paddingBottom: 'calc(var(--arch-h) * 0.185)',
+        paddingLeft: '13%',
+        paddingRight: '13%',
+      };
+    }
+    if (ev?.id === '1st-mar-sangeet' || ev?.id === '4th-mar-reception') {
+      return {
+        paddingTop: 'calc(var(--arch-h) * 0.195)',
+        paddingBottom: 'calc(var(--arch-h) * 0.165)',
+        paddingLeft: '13%',
+        paddingRight: '13%',
+      };
+    }
+    return {
+      paddingTop: 'calc(var(--arch-h) * 0.175)',
+      paddingBottom: 'calc(var(--arch-h) * 0.16)',
+      paddingLeft: '13%',
+      paddingRight: '13%',
+    };
   };
 
   const compactEventDate = (dateLabel: string) =>
@@ -443,18 +649,13 @@ export function InviteDeck({
       .replace('February', 'Feb')
       .replace('March', 'Mar');
 
-  const compactEventName = (title: string) =>
-    title
-      .replace(/\s+(Function|Ceremony|Night)$/i, '')
-      .trim();
-
   const renderPageContent = (idx: number, isInteractiveLeaf = true) => {
     const cleanPrimaryName = guest.displayName.includes('/')
       ? guest.displayName.split('/')[0].trim()
       : guest.displayName;
     const greetingText = guest.greetingLine?.trim() || `Dear ${cleanPrimaryName},`;
 
-    // Page 0: Personalized Greeting Cover Leaf with unique guest note & tailored event preview
+    // Page 0: Personalized Greeting Cover Leaf with arched couple portrait & crisp short note
     if (idx === 0) {
       const firstDate = events.length > 0 ? compactEventDate(events[0].dateLabel) : null;
       const lastDate =
@@ -465,40 +666,37 @@ export function InviteDeck({
           : firstDate
             ? `${firstDate}, 2027`
             : null;
-      const eventSummaryLine = events.map((ev) => compactEventName(ev.title)).join(' · ');
 
       return (
         <div className="flex flex-col items-center justify-center w-full h-full">
           <BrandMonogram
             animate={isInteractiveLeaf && !hasTurnedOnce && !turn ? 'bloom' : 'none'}
-            className="mb-1"
-            sizeClass="w-[68px] sm:w-[86px]"
+            className="mb-0.5"
+            sizeClass="w-[46px] sm:w-[56px]"
           />
 
-          <JuneTheoryMark className="mb-1.5" />
-
-          <div className="flex items-center justify-center gap-2 font-serif-caps font-semibold text-[10.5px] sm:text-[11px] tracking-[0.2em] text-[#9b2735]">
+          <div className="flex items-center justify-center gap-1.5 font-serif-caps font-semibold text-[9px] sm:text-[10px] tracking-[0.2em] text-[#9b2735]">
             <span>{meta.primaryName}</span>
-            <span className="text-[10px] text-[#946b1a]">&amp;</span>
+            <span className="text-[9px] text-[#946b1a]">&amp;</span>
             <span>{meta.partnerName}</span>
           </div>
 
           {dateRangeLabel && (
-            <p className="mt-1 font-serif-caps font-medium text-[8.5px] sm:text-[9px] tracking-[0.2em] uppercase text-[#7c5c26]">
+            <p className="mt-0.5 font-serif-caps font-medium text-[7.5px] sm:text-[8px] tracking-[0.2em] uppercase text-[#7c5c26]">
               {dateRangeLabel}
             </p>
           )}
 
-          <OrnateDivider className="my-2.5" color="rgba(186, 142, 62, 0.75)" />
+          <OrnateDivider className="my-1" color="rgba(186, 142, 62, 0.72)" />
 
-          <p className="font-display text-[13.5px] sm:text-[15px] font-medium tracking-[0.015em] text-[#7c5310] leading-[1.35] max-w-[264px] text-balance mb-1.5">
+          <p className="font-display text-[11.5px] sm:text-[12.5px] font-medium tracking-[0.015em] text-[#7c5310] leading-[1.26] max-w-[252px] text-balance">
             {meta.hostLine}
           </p>
 
           <h1
-            className="font-display font-semibold text-[#8c1f2e] leading-[1.08]"
+            className="font-display font-semibold text-[#8c1f2e] leading-[1.06] mt-0.5"
             style={{
-              fontSize: 'clamp(1.68rem, 4.6vw, 2.25rem)',
+              fontSize: 'clamp(1.38rem, 3.8vw, 1.85rem)',
               textWrap: 'balance',
             }}
           >
@@ -506,32 +704,34 @@ export function InviteDeck({
           </h1>
 
           {guest.familyName && (
-            <p className="text-[9.5px] sm:text-[10px] font-semibold tracking-[0.18em] uppercase text-[#8a6114] mt-1">
+            <p className="text-[8px] sm:text-[9px] font-semibold tracking-[0.18em] uppercase text-[#8a6114] mt-0.5">
               {guest.familyName} Family
             </p>
           )}
 
-          <p className="mt-3 font-display italic font-medium text-[16.5px] sm:text-[18px] text-[#2a1f1c] leading-[1.44] max-w-[264px] text-balance">
+          <p className="mt-2.5 mb-1 font-display italic font-medium text-[15.5px] sm:text-[17.5px] text-[#2a1f1c] leading-[1.36] max-w-[264px] text-balance">
             &ldquo;{introMessage}&rdquo;
           </p>
 
-          {events.length > 0 && (
-            <>
-              <OrnateDivider className="my-2.5" color="rgba(186, 142, 62, 0.58)" />
-              <div className="flex flex-col items-center gap-0.5 max-w-[258px]">
-                <span className="font-serif-caps text-[8px] sm:text-[8.5px] font-semibold tracking-[0.24em] uppercase text-[var(--sage)]">
-                  Come Celebrate With Us
-                </span>
-                <p className="font-serif-caps font-medium text-[9px] sm:text-[9.5px] tracking-[0.14em] uppercase text-[#5c493e] leading-[1.55] text-balance">
-                  {eventSummaryLine}
-                </p>
-              </div>
-            </>
-          )}
+          {/* Ornate scalloped palace jharokha arch framing the couple portrait below the message */}
+          <JharokhaArchFrame>
+            <div className="w-[104px] h-[108px] sm:w-[120px] sm:h-[126px] rounded-t-full rounded-b-[3px] overflow-hidden bg-[#f4efe7]">
+              <img
+                src={INTRO_ARCH_PHOTO_URL}
+                alt={`${meta.primaryName} and ${meta.partnerName}`}
+                referrerPolicy="no-referrer"
+                loading="eager"
+                decoding="sync"
+                draggable={false}
+                className="block w-full h-full object-cover select-none"
+                style={{ objectPosition: '50% 20%' }}
+              />
+            </div>
+          </JharokhaArchFrame>
 
           {totalPages > 1 && (
             <div
-              className={`mt-3.5 inline-flex items-center gap-1.5 font-serif-caps font-semibold text-[9.5px] tracking-[0.2em] uppercase text-[#7c5310] ${
+              className={`mt-2 inline-flex items-center gap-1.5 font-serif-caps font-semibold text-[8.5px] tracking-[0.2em] uppercase text-[#7c5310] ${
                 !hasTurnedOnce ? 'animate-cue-drift' : 'opacity-85'
               }`}
             >
@@ -549,7 +749,7 @@ export function InviteDeck({
       );
     }
 
-    // Page 1 (Card 2): Dedicated Family & Couple Details (lifted above bottom minars with richer ink)
+    // Page 1 (Card 2): Dedicated Family & Couple Details (strictly below the 2 hanging lanterns)
     if (isFamilyPage(idx) && meta.familyCard) {
       const fam = meta.familyCard;
       return (
@@ -557,57 +757,57 @@ export function InviteDeck({
           className="flex flex-col items-center w-full"
           style={{ textShadow: '0 0 10px rgba(252,250,245,0.88)' }}
         >
-          <p className="font-display italic font-medium text-[10px] sm:text-[10.5px] tracking-[0.04em] text-[#785111] leading-relaxed max-w-[264px] text-balance">
+          <p className="font-display italic font-medium text-[9.5px] sm:text-[10px] tracking-[0.03em] text-[#785111] leading-snug max-w-[258px] text-balance">
             {fam.invocations}
           </p>
 
-          <OrnateDivider className="my-1.5" color="rgba(182, 140, 68, 0.72)" />
+          <OrnateDivider className="my-1" color="rgba(182, 140, 68, 0.72)" />
 
           <h2
             className="font-serif-caps font-semibold text-[#8a2e3e] tracking-[0.16em] uppercase leading-tight"
-            style={{ fontSize: 'clamp(1.02rem, 2.8vw, 1.22rem)' }}
+            style={{ fontSize: 'clamp(0.98rem, 2.7vw, 1.18rem)' }}
           >
             {fam.title}
           </h2>
 
-          <p className="mt-1 text-[11px] sm:text-[12px] text-[#3a2c29] leading-[1.42] max-w-[252px] text-balance">
+          <p className="mt-1 text-[10.5px] sm:text-[11.5px] text-[#3a2c29] leading-[1.36] max-w-[248px] text-balance">
             {fam.intro}
           </p>
 
-          <div className="mt-2 flex flex-col items-center w-full space-y-2">
+          <div className="mt-1.5 flex flex-col items-center w-full space-y-1.5">
             <div className="flex flex-col items-center">
-              <div className="font-serif-caps font-semibold text-[16px] sm:text-[17.5px] tracking-[0.16em] text-[#8a2e3e] uppercase leading-tight">
+              <div className="font-serif-caps font-semibold text-[15px] sm:text-[17px] tracking-[0.16em] text-[#8a2e3e] uppercase leading-tight">
                 {fam.primary.name}
               </div>
-              <p className="mt-0.5 font-display italic font-medium text-[12px] sm:text-[12.5px] text-[#4a3934] leading-snug">
+              <p className="mt-0.5 font-display italic font-medium text-[11.5px] sm:text-[12px] text-[#4a3934] leading-snug">
                 {fam.primary.relationLine}
               </p>
-              <p className="font-display font-medium text-[14px] sm:text-[15px] tracking-[0.015em] text-[#221916] leading-[1.28] max-w-[266px]">
+              <p className="font-display font-medium text-[13.5px] sm:text-[14.5px] tracking-[0.015em] text-[#221916] leading-[1.24] max-w-[260px]">
                 {fam.primary.parentsLine}
               </p>
               {fam.primary.originLine && (
-                <p className="text-[10px] font-medium tracking-[0.06em] text-[#785418] mt-0.5">
+                <p className="text-[9.5px] font-medium tracking-[0.06em] text-[#785418] mt-0.5">
                   {fam.primary.originLine}
                 </p>
               )}
             </div>
 
-            <span className="font-display italic font-medium text-[14.5px] text-[#8a6016] leading-none">
+            <span className="font-display italic font-medium text-[13.5px] text-[#8a6016] leading-none">
               weds
             </span>
 
             <div className="flex flex-col items-center">
-              <div className="font-serif-caps font-semibold text-[16px] sm:text-[17.5px] tracking-[0.16em] text-[#8a2e3e] uppercase leading-tight">
+              <div className="font-serif-caps font-semibold text-[15px] sm:text-[17px] tracking-[0.16em] text-[#8a2e3e] uppercase leading-tight">
                 {fam.partner.name}
               </div>
-              <p className="mt-0.5 font-display italic font-medium text-[12px] sm:text-[12.5px] text-[#4a3934] leading-snug">
+              <p className="mt-0.5 font-display italic font-medium text-[11.5px] sm:text-[12px] text-[#4a3934] leading-snug">
                 {fam.partner.relationLine}
               </p>
-              <p className="font-display font-medium text-[14px] sm:text-[15px] tracking-[0.015em] text-[#221916] leading-[1.28] max-w-[266px]">
+              <p className="font-display font-medium text-[13.5px] sm:text-[14.5px] tracking-[0.015em] text-[#221916] leading-[1.24] max-w-[260px]">
                 {fam.partner.parentsLine}
               </p>
               {fam.partner.originLine && (
-                <p className="text-[10px] font-medium tracking-[0.06em] text-[#785418] mt-0.5">
+                <p className="text-[9.5px] font-medium tracking-[0.06em] text-[#785418] mt-0.5">
                   {fam.partner.originLine}
                 </p>
               )}
@@ -616,33 +816,33 @@ export function InviteDeck({
 
           <OrnateDivider className="my-1.5" color="rgba(182, 140, 68, 0.72)" />
 
-          <p className="font-display italic font-medium text-[11.5px] sm:text-[12.5px] text-[#352622] leading-snug max-w-[244px] text-balance">
+          <p className="font-display italic font-medium text-[11px] sm:text-[12px] text-[#352622] leading-snug max-w-[244px] text-balance">
             {fam.closing}
           </p>
         </div>
       );
     }
 
-    // Final Page: Balanced Schedule Summary positioned cleanly below the hanging lanterns
+    // Final Page: Balanced Schedule Summary positioned strictly below the hanging lanterns
     if (isSummaryPage(idx)) {
       return (
         <div className="flex flex-col items-center w-full">
           <div className="flex flex-col items-center w-full">
-            <p className="font-serif-caps font-medium text-[9.5px] tracking-[0.22em] text-[var(--sage)] uppercase mb-0.5">
+            <p className="font-serif-caps font-medium text-[9px] tracking-[0.22em] text-[var(--sage)] uppercase mb-0.5">
               Schedule at a Glance
             </p>
 
             <h2
-              className="font-serif-caps font-semibold text-[var(--accent)] tracking-[0.12em] leading-[1.18]"
-              style={{ fontSize: 'clamp(1.02rem, 2.7vw, 1.24rem)' }}
+              className="font-serif-caps font-semibold text-[var(--accent)] tracking-[0.12em] leading-[1.16]"
+              style={{ fontSize: 'clamp(0.98rem, 2.6vw, 1.2rem)' }}
             >
               {meta.primaryName} &amp; {meta.partnerName}
             </h2>
 
-            <OrnateDivider className="my-1.5" />
+            <OrnateDivider className="my-1" />
           </div>
 
-          <ul className="w-full max-w-[274px] border-t border-[var(--border)] text-left mt-1">
+          <ul className="w-full max-w-[268px] border-t border-[var(--border)] text-left mt-0.5">
             {events.map((ev) => {
               const evTheme = getEventTheme(ev.id);
               const compactDate = ev.dateLabel
@@ -651,22 +851,22 @@ export function InviteDeck({
               return (
                 <li
                   key={ev.id}
-                  className="border-b border-[var(--border)] py-1.5 flex items-baseline justify-between gap-2.5"
+                  className="border-b border-[var(--border)] py-[3.5px] flex items-baseline justify-between gap-2.5"
                 >
                   <div className="min-w-0">
                     <div
-                      className="font-display text-[15px] sm:text-[16px] font-semibold leading-tight"
+                      className="font-display text-[13.5px] sm:text-[14.5px] font-semibold leading-tight"
                       style={{ color: evTheme.accent }}
                     >
                       {ev.title}
                     </div>
-                    <div className="text-[9.5px] sm:text-[10px] text-[var(--muted)] leading-snug truncate">
+                    <div className="text-[8.5px] sm:text-[9px] text-[var(--muted)] leading-snug truncate">
                       {ev.venue}
                     </div>
                   </div>
                   <div className="text-right shrink-0">
                     <div
-                      className="text-[9.5px] sm:text-[10px] font-semibold tabular-nums whitespace-nowrap"
+                      className="text-[8.5px] sm:text-[9px] font-semibold tabular-nums whitespace-nowrap"
                       style={{ color: evTheme.kicker }}
                     >
                       {compactDate}
@@ -677,8 +877,24 @@ export function InviteDeck({
             })}
           </ul>
 
-          <div className="pt-2 flex flex-col items-center">
-            <p className="text-[10px] sm:text-[10.5px] text-[var(--muted)] leading-snug max-w-[244px] text-balance">
+          {/* Ornate scalloped palace doorway framing the lakeside pavilion closing portrait */}
+          <PavilionDoorFrame>
+            <div className="w-[144px] h-[84px] sm:w-[162px] sm:h-[94px] rounded-t-[10px] rounded-b-[2px] overflow-hidden bg-[#f4efe7]">
+              <img
+                src={CLOSING_PAVILION_PHOTO_URL}
+                alt={`${meta.primaryName} and ${meta.partnerName} by the lake pavilion`}
+                referrerPolicy="no-referrer"
+                loading="eager"
+                decoding="sync"
+                draggable={false}
+                className="block w-full h-full object-cover select-none"
+                style={{ objectPosition: '50% 42%' }}
+              />
+            </div>
+          </PavilionDoorFrame>
+
+          <div className="pt-1.5 flex flex-col items-center">
+            <p className="text-[9px] sm:text-[9.5px] text-[var(--muted)] leading-snug max-w-[240px] text-balance">
               {meta.closingNote}
             </p>
           </div>
@@ -894,7 +1110,7 @@ export function InviteDeck({
           >
             <PatrikaLeaf
               frameUrl={getLeafFrame(1)}
-              contentClassName={getLeafPadding(1)}
+              contentStyle={getLeafContentStyle(1)}
             >
               {renderPageContent(1, false)}
             </PatrikaLeaf>
@@ -909,7 +1125,7 @@ export function InviteDeck({
           <PatrikaLeaf
             frameUrl={getLeafFrame(underIndex)}
             showCornerHint={showPagePeek}
-            contentClassName={getLeafPadding(underIndex)}
+            contentStyle={getLeafContentStyle(underIndex)}
           >
             {renderPageContent(underIndex, true)}
           </PatrikaLeaf>
@@ -959,7 +1175,7 @@ export function InviteDeck({
             >
               <PatrikaLeaf
                 frameUrl={getLeafFrame(turningIndex)}
-                contentClassName={getLeafPadding(turningIndex)}
+                contentStyle={getLeafContentStyle(turningIndex)}
               >
                 {renderPageContent(turningIndex, false)}
               </PatrikaLeaf>
