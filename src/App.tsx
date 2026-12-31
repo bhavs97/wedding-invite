@@ -11,7 +11,8 @@ import { assignUniqueIntroMessages, getPersonalIntroMessage } from './lib/introM
 import { ambientAudio } from './lib/audioEngine';
 import { ALL_INNER_FRAME_URLS } from './lib/eventThemes';
 import { resolvePublicAssetUrl } from './lib/publicAsset';
-import { AmbientBackdrop } from './components/PatrikaShell';
+import { AmbientBackdrop, patrikaCoverArchUrl } from './components/PatrikaShell';
+import rbMonogramUrl from './assets/images/rb_monogram.png';
 import { GatefoldIntro } from './components/GatefoldIntro';
 import { InviteDeck } from './components/InviteDeck';
 
@@ -116,12 +117,11 @@ export default function App() {
     };
   }, []);
 
-  // Attempt default-on playback shortly after first paint so the 4.9MB soundtrack never slows down
-  // the initial cover artwork; if autoplay is blocked, start on the very first interaction.
+  // Attempt default-on playback immediately on load; if the browser blocks unmuted autoplay,
+  // start seamlessly on the very first tap, click, or keypress anywhere on the page.
   useEffect(() => {
     if (!side) return;
     let cancelled = false;
-    let startTimer: number | null = null;
 
     const removeUnlockListeners = () => {
       window.removeEventListener('pointerdown', unlockAudio);
@@ -151,54 +151,71 @@ export default function App() {
       void tryStart();
     };
 
-    // Register unlock listeners immediately so even a super-fast tap starts music cleanly.
     window.addEventListener('pointerdown', unlockAudio, { passive: true });
     window.addEventListener('touchstart', unlockAudio, { passive: true });
     window.addEventListener('click', unlockAudio, { passive: true });
     window.addEventListener('keydown', unlockAudio);
 
-    startTimer = window.setTimeout(() => {
-      void tryStart();
-    }, 450);
+    void tryStart();
 
     return () => {
       cancelled = true;
-      if (startTimer !== null) window.clearTimeout(startTimer);
       removeUnlockListeners();
     };
   }, [side]);
 
-  // Silently warm inside stationery frames & portraits during idle time once the cover has painted,
-  // so opening the palace doors and flipping pages feels instantaneous.
+  // Eagerly load, decode, and cache every full-resolution frame, monogram, and couple portrait
+  // immediately on mount so the cover, palace doors, and every page flip stay instant and cached.
   useEffect(() => {
     if (!side) return;
-    const urls = [
-      ...ALL_INNER_FRAME_URLS,
-      resolvePublicAssetUrl('assets/aistudio/1N5A1365_Large_e2cf0eb7.jpeg'),
-      resolvePublicAssetUrl('assets/aistudio/1N5A1188_Large_844122a0.jpeg'),
-    ];
-    let cancelled = false;
-    const warm = () => {
-      if (cancelled) return;
-      for (const url of urls) {
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = url;
+    const urls = Array.from(
+      new Set([
+        patrikaCoverArchUrl,
+        rbMonogramUrl,
+        resolvePublicAssetUrl('assets/aistudio/1N5A1165_Large_33cc47e8.jpeg'),
+        resolvePublicAssetUrl('assets/aistudio/1N5A1365_Large_e2cf0eb7.jpeg'),
+        resolvePublicAssetUrl('assets/aistudio/1N5A1188_Large_844122a0.jpeg'),
+        ...ALL_INNER_FRAME_URLS,
+      ])
+    );
+
+    const imgs: HTMLImageElement[] = urls.map((url) => {
+      const img = new Image();
+      img.decoding = 'sync';
+      img.loading = 'eager';
+      if (
+        url === patrikaCoverArchUrl ||
+        url === rbMonogramUrl ||
+        url.includes('1N5A1165')
+      ) {
+        img.fetchPriority = 'high';
       }
-    };
-    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
-    const cancelRic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
-    if (ric) {
-      const id = ric(warm, { timeout: 1800 });
-      return () => {
-        cancelled = true;
-        cancelRic?.(id);
-      };
+      img.src = url;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+      return img;
+    });
+
+    // Warm the persistent Cache API immediately so repeat visits serve every image from disk.
+    if (typeof window !== 'undefined' && 'caches' in window) {
+      caches
+        .open('wedding-invite-media-v1')
+        .then((cache) =>
+          Promise.all(
+            urls.map((url) =>
+              cache.match(url).then((hit) => {
+                if (hit) return;
+                return cache.add(url).catch(() => {});
+              })
+            )
+          )
+        )
+        .catch(() => {});
     }
-    const timer = window.setTimeout(warm, 1100);
+
     return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
+      imgs.length = 0;
     };
   }, [side]);
 

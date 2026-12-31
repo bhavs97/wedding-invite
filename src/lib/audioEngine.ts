@@ -121,7 +121,7 @@ class AmbientAudioEngine {
       if (!this.audioEl) {
         this.audioEl = new Audio(CUSTOM_AUDIO_URL);
         this.audioEl.loop = true;
-        this.audioEl.preload = 'metadata';
+        this.audioEl.preload = 'auto';
         this.audioEl.setAttribute('playsinline', '');
         this.audioEl.volume = TARGET_AUDIO_VOLUME;
       }
