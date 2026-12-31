@@ -25,10 +25,10 @@ import {
 } from './PatrikaShell';
 
 const INTRO_ARCH_PHOTO_URL = resolvePublicAssetUrl(
-  'assets/aistudio/1N5A1365_Large_e2cf0eb7.jpeg'
+  'assets/aistudio/1N5A1365_Large_e2cf0eb7.webp'
 );
 const CLOSING_PAVILION_PHOTO_URL = resolvePublicAssetUrl(
-  'assets/aistudio/1N5A1188_Large_844122a0.jpeg'
+  'assets/aistudio/1N5A1188_Large_844122a0.webp'
 );
 
 interface InviteDeckProps {

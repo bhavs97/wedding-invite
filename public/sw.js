@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wedding-invite-media-v1';
+const CACHE_NAME = 'wedding-invite-media-v2';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

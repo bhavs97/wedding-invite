@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
-import patrikaCoverArchUrl from '../assets/images/refined/cover_arch.jpg';
-import rbMonogramUrl from '../assets/images/rb_monogram.png';
+import patrikaCoverArchUrl from '../assets/images/refined/cover_arch.webp';
+import rbMonogramUrl from '../assets/images/rb_monogram.webp';
 import { ALL_INNER_FRAME_URLS, DEFAULT_INNER_FRAME_URL } from '../lib/eventThemes';
 
 export { patrikaCoverArchUrl };

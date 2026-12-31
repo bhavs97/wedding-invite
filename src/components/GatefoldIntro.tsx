@@ -11,7 +11,7 @@ import {
 } from './PatrikaShell';
 
 const COVER_SUNSET_PHOTO_URL = resolvePublicAssetUrl(
-  'assets/aistudio/1N5A1165_Large_33cc47e8.jpeg'
+  'assets/aistudio/1N5A1165_Large_33cc47e8.webp'
 );
 
 interface GatefoldIntroProps {

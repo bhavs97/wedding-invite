@@ -1,10 +1,10 @@
-import introFrameUrl from '../assets/images/refined/inner_intro.jpg';
-import familyFrameUrl from '../assets/images/refined/inner_family.jpg';
-import preWeddingFrameUrl from '../assets/images/refined/inner_pre_wedding.jpg';
-import haldiFrameUrl from '../assets/images/refined/inner_haldi.jpg';
-import sangeetFrameUrl from '../assets/images/refined/inner_sangeet.jpg';
-import weddingFrameUrl from '../assets/images/refined/inner_wedding.jpg';
-import receptionFrameUrl from '../assets/images/refined/inner_reception.jpg';
+import introFrameUrl from '../assets/images/refined/inner_intro.webp';
+import familyFrameUrl from '../assets/images/refined/inner_family.webp';
+import preWeddingFrameUrl from '../assets/images/refined/inner_pre_wedding.webp';
+import haldiFrameUrl from '../assets/images/refined/inner_haldi.webp';
+import sangeetFrameUrl from '../assets/images/refined/inner_sangeet.webp';
+import weddingFrameUrl from '../assets/images/refined/inner_wedding.webp';
+import receptionFrameUrl from '../assets/images/refined/inner_reception.webp';
 
 export interface EventTheme {
   frameUrl: string;

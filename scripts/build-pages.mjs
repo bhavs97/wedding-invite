@@ -27,6 +27,29 @@ const pages = [
   },
 ];
 
+// Discover Vite-hashed WebP assets so direct subfolder links (/Bhavya/, /Rajvi/)
+// start downloading every stationery frame & monogram straight from HTML <head>.
+const distAssetsDir = path.join(distDir, 'assets');
+const hashedPreloads = fs.existsSync(distAssetsDir)
+  ? fs
+      .readdirSync(distAssetsDir)
+      .filter((name) => /\.(?:webp)$/i.test(name))
+      .sort()
+      .map((name) => {
+        const high = /^(?:cover_arch|rb_monogram)-/i.test(name);
+        return `  <link rel="preload" as="image" href="../assets/${name}"${high ? ' fetchpriority="high"' : ''} />`;
+      })
+  : [];
+
+const publicCouplePreloads = [
+  '1N5A1365_Large_e2cf0eb7.webp',
+  '1N5A1188_Large_844122a0.webp',
+]
+  .filter((name) => fs.existsSync(path.join(distAssetsDir, 'aistudio', name)))
+  .map((name) => `  <link rel="preload" as="image" href="../assets/aistudio/${name}" />`);
+
+const subUrlPreloadBlock = [...hashedPreloads, ...publicCouplePreloads].join('\n');
+
 for (const page of pages) {
   let html = rootHtml
     // Rewrite relative root asset URLs so subfolder pages resolve ../assets/... cleanly
@@ -46,7 +69,7 @@ for (const page of pages) {
     )
     .replace(
       '</head>',
-      `  <script>window.__INVITE_SIDE__=${JSON.stringify(page.side)};</script>\n  </head>`
+      `${subUrlPreloadBlock ? `${subUrlPreloadBlock}\n` : ''}  <script>window.__INVITE_SIDE__=${JSON.stringify(page.side)};</script>\n  </head>`
     );
 
   for (const folder of page.folders) {

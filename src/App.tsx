@@ -12,7 +12,7 @@ import { ambientAudio } from './lib/audioEngine';
 import { ALL_INNER_FRAME_URLS } from './lib/eventThemes';
 import { resolvePublicAssetUrl } from './lib/publicAsset';
 import { AmbientBackdrop, patrikaCoverArchUrl } from './components/PatrikaShell';
-import rbMonogramUrl from './assets/images/rb_monogram.png';
+import rbMonogramUrl from './assets/images/rb_monogram.webp';
 import { GatefoldIntro } from './components/GatefoldIntro';
 import { InviteDeck } from './components/InviteDeck';
 
@@ -57,6 +57,9 @@ export default function App() {
 
   const [musicOn, setMusicOn] = useState(false);
   const [musicMutedByUser, setMusicMutedByUser] = useState(false);
+  const [assetsReady, setAssetsReady] = useState(false);
+  const [minSplashDone, setMinSplashDone] = useState(false);
+  const [splashPhase, setSplashPhase] = useState<'visible' | 'fading' | 'gone'>('visible');
   const resumeOnVisibleRef = useRef(false);
   const musicMutedRef = useRef(false);
 
@@ -164,43 +167,76 @@ export default function App() {
     };
   }, [side]);
 
-  // Eagerly load, decode, and cache every full-resolution frame, monogram, and couple portrait
-  // immediately on mount so the cover, palace doors, and every page flip stay instant and cached.
+  // Guarantee at least 1.0s splash display so the spinner is unmistakably seen and unhurried.
   useEffect(() => {
-    if (!side) return;
+    const timer = window.setTimeout(() => setMinSplashDone(true), 1000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Eagerly load, decode, and cache every WebP stationery frame, monogram, and couple portrait
+  // immediately on mount; reveal the entire page all at once once loaded (with a 4s safety cap).
+  useEffect(() => {
+    let cancelled = false;
     const urls = Array.from(
       new Set([
         patrikaCoverArchUrl,
         rbMonogramUrl,
-        resolvePublicAssetUrl('assets/aistudio/1N5A1165_Large_33cc47e8.jpeg'),
-        resolvePublicAssetUrl('assets/aistudio/1N5A1365_Large_e2cf0eb7.jpeg'),
-        resolvePublicAssetUrl('assets/aistudio/1N5A1188_Large_844122a0.jpeg'),
-        ...ALL_INNER_FRAME_URLS,
+        ...(side
+          ? [
+              resolvePublicAssetUrl('assets/aistudio/1N5A1165_Large_33cc47e8.webp'),
+              resolvePublicAssetUrl('assets/aistudio/1N5A1365_Large_e2cf0eb7.webp'),
+              resolvePublicAssetUrl('assets/aistudio/1N5A1188_Large_844122a0.webp'),
+              ...ALL_INNER_FRAME_URLS,
+            ]
+          : []),
       ])
     );
 
-    const imgs: HTMLImageElement[] = urls.map((url) => {
-      const img = new Image();
-      img.decoding = 'sync';
-      img.loading = 'eager';
-      if (
-        url === patrikaCoverArchUrl ||
-        url === rbMonogramUrl ||
-        url.includes('1N5A1165')
-      ) {
-        img.fetchPriority = 'high';
-      }
-      img.src = url;
-      if (typeof img.decode === 'function') {
-        img.decode().catch(() => {});
-      }
-      return img;
+    const imgs: HTMLImageElement[] = [];
+    const loadPromises = urls.map(
+      (url) =>
+        new Promise<void>((resolve) => {
+          const img = new Image();
+          img.decoding = 'sync';
+          img.loading = 'eager';
+          if (
+            url === patrikaCoverArchUrl ||
+            url === rbMonogramUrl ||
+            url.includes('1N5A1165')
+          ) {
+            img.fetchPriority = 'high';
+          }
+          const done = () => {
+            if (typeof img.decode === 'function') {
+              img.decode().catch(() => {}).finally(resolve);
+            } else {
+              resolve();
+            }
+          };
+          img.onload = done;
+          img.onerror = () => resolve();
+          img.src = url;
+          imgs.push(img);
+        })
+    );
+
+    const fontsReady =
+      typeof document !== 'undefined' && document.fonts?.ready
+        ? document.fonts.ready.then(() => undefined).catch(() => undefined)
+        : Promise.resolve();
+
+    const safetyTimer = window.setTimeout(() => {
+      if (!cancelled) setAssetsReady(true);
+    }, 4000);
+
+    Promise.all([...loadPromises, fontsReady]).then(() => {
+      if (!cancelled) setAssetsReady(true);
     });
 
-    // Warm the persistent Cache API immediately so repeat visits serve every image from disk.
+    // Warm the persistent Cache API (v2) so repeat visits load every WebP image straight from disk.
     if (typeof window !== 'undefined' && 'caches' in window) {
       caches
-        .open('wedding-invite-media-v1')
+        .open('wedding-invite-media-v2')
         .then((cache) =>
           Promise.all(
             urls.map((url) =>
@@ -215,9 +251,21 @@ export default function App() {
     }
 
     return () => {
+      cancelled = true;
+      window.clearTimeout(safetyTimer);
       imgs.length = 0;
     };
   }, [side]);
+
+  // Fade the splash loader out smoothly only once the minimum 0.5s, all images/fonts,
+  // AND the side's guest snapshot have all finished loading.
+  const pageReady = assetsReady && minSplashDone && (!side || Boolean(snapshot));
+  useEffect(() => {
+    if (!pageReady || splashPhase !== 'visible') return;
+    setSplashPhase('fading');
+    const timer = window.setTimeout(() => setSplashPhase('gone'), 520);
+    return () => window.clearTimeout(timer);
+  }, [pageReady, splashPhase]);
 
   const startMusicIfAllowed = async () => {
     if (musicMutedByUser || ambientAudio.getIsPlaying()) return;
@@ -360,6 +408,48 @@ export default function App() {
           isOpening={view === 'opening'}
           onOpenComplete={handleGatefoldOpenComplete}
         />
+      )}
+
+      {/* Theme-matched blush-ivory splash screen matching index.html #boot-loader seamlessly */}
+      {splashPhase !== 'gone' && (
+        <div
+          aria-hidden={splashPhase === 'fading'}
+          aria-label="Loading invitation"
+          className={`fixed inset-0 z-[9999] flex items-center justify-center transition-opacity duration-500 ease-out ${
+            splashPhase === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 70% at 50% 48%, #fcfaf6 0%, #f9f1ee 58%, #f3e8e5 100%)',
+          }}
+        >
+          <div className="relative w-[72px] h-[72px] flex items-center justify-center">
+            <div className="absolute inset-0 rounded-full border-[1.5px] border-[#bfa059]/30" />
+            <div
+              className="absolute inset-0 rounded-full border-[2.25px] border-transparent border-t-[#9e762a] border-r-[#d6b872] animate-spin"
+              style={{ animationDuration: '1.1s' }}
+            />
+            <svg
+              viewBox="0 0 44 44"
+              aria-hidden="true"
+              className="w-[44px] h-[44px] animate-spin"
+              style={{ animationDuration: '6s', animationDirection: 'reverse' }}
+            >
+              <circle
+                cx="22"
+                cy="22"
+                r="14"
+                fill="none"
+                stroke="#bfa059"
+                strokeWidth="1"
+                strokeDasharray="2.5 4"
+              />
+              <path d="M22 13 L25.5 22 L22 31 L18.5 22 Z" fill="#c98e9d" opacity="0.65" />
+              <path d="M13 22 L22 18.5 L31 22 L22 25.5 Z" fill="#b89246" opacity="0.52" />
+              <circle cx="22" cy="22" r="2.4" fill="#9e762a" />
+            </svg>
+          </div>
+        </div>
       )}
     </div>
   );
